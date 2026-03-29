@@ -3,9 +3,13 @@ from typing import List
 import torch
 import json
 from torch.utils.data import Dataset, DataLoader
-from src.type import RebelDatasetItem, Triplet, Graph
+from src.type import Triplet, Graph
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 from datasets import Dataset as HfDataset
+
+class TripletExtractionDatasetItem(TypedDict):
+    input_ids: List[int]
+    prompt_length: int
 
 class TripletExtractionDataset(Dataset):
     """
@@ -35,7 +39,7 @@ class TripletExtractionDataset(Dataset):
     ):
         self.tokenizer = tokenizer
         self.max_seq_length = max_seq_length
-        self.examples = []
+        self.examples: List[TripletExtractionDatasetItem] = []
 
         raw_dataset: HfDataset = raw_dataset.shuffle(seed=42).select(
             range(min(num_samples, len(raw_dataset)))
@@ -49,7 +53,7 @@ class TripletExtractionDataset(Dataset):
 
         skipped = 0
         for item in raw_dataset:
-            triplets = RebelDatasetItem(**item).parse_triplets()
+            triplets = self._parse_triplets(item["triplets"])
             if not triplets:
                 skipped += 1
                 continue
@@ -92,15 +96,57 @@ class TripletExtractionDataset(Dataset):
                 skipped += 1
                 continue
 
-            self.examples.append({
-                "input_ids": full_ids,
-                "prompt_length": len(prompt_ids),
-            })
+            self.examples.append(TripletExtractionDatasetItem(
+                input_ids=full_ids,
+                prompt_length=len(prompt_ids),
+            ))
 
         print(f"Dataset: {len(self.examples)} examples, skipped {skipped}")
+
+    
+    @staticmethod
+    def _parse_triplets(rebel_triplets: str) -> List[Triplet]:
+        parsed = []
+        head, tail, relation = "", "", ""
+        current = "x"
+
+        for token in rebel_triplets.strip().split():
+            if token == "<triplet>":
+                if relation != "":
+                    parsed.append(Triplet(
+                        head=head.strip(),
+                        relation=relation.strip(),
+                        tail=tail.strip(),
+                    ))
+                current, head, relation, tail = "t", "", "", ""
+            elif token == "<subj>":
+                if relation != "":
+                    parsed.append(Triplet(
+                        head=head.strip(),
+                        relation=relation.strip(),
+                        tail=tail.strip(),
+                    ))
+                current, tail = "s", ""
+            elif token == "<obj>":
+                current, relation = "o", ""
+            else:
+                if current == "t":
+                    head += " " + token
+                elif current == "s":
+                    tail += " " + token
+                elif current == "o":
+                    relation += " " + token
+
+        if head and relation and tail:
+            parsed.append(Triplet(
+                head=head.strip(),
+                relation=relation.strip(),
+                tail=tail.strip(),
+            ))
+        return parsed
 
     def __len__(self):
         return len(self.examples)
 
-    def __getitem__(self, idx):
+    def __getitem__(self, idx) -> TripletExtractionDatasetItem:
         return self.examples[idx]
