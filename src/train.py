@@ -74,7 +74,8 @@ class Trainer:
             lr=self.lr,
         )
 
-        self.num_training_steps = int(self.batch_size * self.num_epochs)
+        num_optimizer_steps_per_epoch = len(self.train_loader) // self.grad_accum_steps
+        self.num_training_steps = num_optimizer_steps_per_epoch * self.num_epochs
         self.scheduler = self._setup_scheduler(
             optimizer=self.optimizer,
             num_warmup_steps=self.warmup_steps,
