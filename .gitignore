@@ -1,0 +1,7 @@
+__pycache__
+outputs/
+wandb/
+.vscode/
+unsloth_compiled_cache/
+.env
+.DS_Store

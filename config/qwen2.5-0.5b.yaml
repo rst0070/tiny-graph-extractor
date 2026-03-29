@@ -8,9 +8,9 @@ lora_alpha: 16
 num_train_samples: 5000
 num_epochs: 3
 learning_rate: 2e-4
-batch_size: 2
+batch_size: 32
 gradient_accumulation_steps: 4    # effective batch size = 8
 warmup_steps: 50
 log_every: 10
-output_dir: "./outputs/qwen05b-r16-n5k"
+output_dir: "./outputs/qwen2.5-0.5b-sft"
 wandb_project: "kg-entity-extraction"  # set to null to disable

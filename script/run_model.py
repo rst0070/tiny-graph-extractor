@@ -2,6 +2,8 @@ from unsloth import FastLanguageModel
 import time
 import argparse
 import torch
+from transformers.tokenization_utils_base import PreTrainedTokenizerBase
+from transformers.modeling_utils import PreTrainedModel
 
 sys_prompt = """System: Extract entities and relations from the given text.
 Respond with JSON only. Format:
@@ -15,6 +17,12 @@ def main():
         max_seq_length=1024,
         load_in_4bit=True,
     )
+    print(type(model))
+    print(type(tokenizer))
+    # print(assert isinstance(model, FastLanguageModel))
+    assert isinstance(tokenizer, PreTrainedTokenizerBase)
+    assert isinstance(model, PreTrainedModel)
+    return
     # FastLanguageModel.for_inference(model)
 
     text = "The New York Times reported that New York City will host the 2028 Olympic qualifying events."
