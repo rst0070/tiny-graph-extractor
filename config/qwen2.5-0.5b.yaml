@@ -2,15 +2,16 @@
 # Expected training time on RTX 4060 Ti: ~15-20 minutes
 
 model_name: "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit"
-max_seq_length: 1024
+max_seq_length: 4096
 lora_rank: 16
 lora_alpha: 16
 num_train_samples: 3130000
 num_epochs: 3
 learning_rate: 2e-4
 batch_size: 32
-gradient_accumulation_steps: 4    # effective batch size = 8
+gradient_accumulation_steps: 1    # effective: 4 with batch size = 8
 warmup_steps: 50
-log_every: 10
+log_every: 1
+save_every: 150
 output_dir: "./outputs/qwen2.5-0.5b-sft"
 wandb_project: "kg-entity-extraction"  # set to null to disable

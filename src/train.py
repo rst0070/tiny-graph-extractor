@@ -50,6 +50,7 @@ class Trainer:
         self.grad_accum_steps = int(config["gradient_accumulation_steps"])
         self.warmup_steps = int(config.get("warmup_steps", 50))
         self.log_every = int(config.get("log_every", 10))
+        self.save_every = int(config.get("save_every", 200))
         self.output_dir = config.get("output_dir", "./model_output")
 
         # ---- Wandb ----
@@ -84,6 +85,11 @@ class Trainer:
         )
 
     def train(self) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
+        """
+        Training loop
+
+        global_step: The number of optimizer steps taken.
+        """
         self.model.train()
         global_step = 0
         accumulated_loss = 0.0
@@ -183,6 +189,10 @@ class Trainer:
 
                         accumulated_loss = 0.0
 
+                    # ======== SAVING ========
+                    if global_step % self.save_every == 0:
+                        self._save_model_step(global_step)
+
             avg_epoch_loss = epoch_loss / num_batches if num_batches > 0 else 0
             epoch_time = time.time() - epoch_start
             print(
@@ -201,10 +211,7 @@ class Trainer:
                 )
 
         # ======== SAVING ========
-        print(f"Saving to {self.output_dir}")
-        Path(self.output_dir).mkdir(parents=True, exist_ok=True)
-        self.model.save_pretrained(self.output_dir)
-        self.tokenizer.save_pretrained(self.output_dir)
+        self._save_model_step(global_step)
 
         if self.wandb_project:
             wandb.finish()
@@ -387,6 +394,13 @@ class Trainer:
             return max(0.0, 0.5 * (1.0 + math.cos(math.pi * progress)))
 
         return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+
+    def _save_model_step(self, global_step: int):
+        output_dir = os.path.join(self.output_dir, f"step_{global_step}")
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        print(f"Saving to {output_dir}")
+        self.model.save_pretrained(output_dir)
+        self.tokenizer.save_pretrained(output_dir)
 
 
 # ============================================================
