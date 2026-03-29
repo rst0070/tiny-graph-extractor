@@ -16,6 +16,7 @@ What SFTTrainer hides from you:
 This script does all of that explicitly.
 """
 
+import os
 import json
 import math
 import time
@@ -24,7 +25,7 @@ import argparse
 from pathlib import Path
 
 import torch
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import DataLoader
 from datasets import load_dataset as hf_load_dataset
 
 from unsloth import FastLanguageModel
@@ -36,8 +37,8 @@ from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 from transformers.modeling_utils import PreTrainedModel
 from peft.peft_model import PeftModelForCausalLM
 
-class Trainer:
 
+class Trainer:
     def __init__(self, config: dict):
         self.model_name = config["model_name"]
         self.max_seq_length = int(config["max_seq_length"])
@@ -55,8 +56,9 @@ class Trainer:
         # ---- Wandb ----
         self.wandb_project = config.get("wandb_project")
         if self.wandb_project:
+            os.system(f"wandb login {os.getenv('WANDB_API_KEY')}")
             wandb.init(project=self.wandb_project, config=config)
-        
+
         self.model, self.tokenizer = self._setup_model(
             model_name=self.model_name,
             max_seq_length=self.max_seq_length,
@@ -81,7 +83,7 @@ class Trainer:
             num_warmup_steps=self.warmup_steps,
             num_training_steps=self.num_training_steps,
         )
-    
+
     def train(self) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
         self.model.train()
         global_step = 0
@@ -133,7 +135,6 @@ class Trainer:
                 # ======== OPTIMIZER STEP ========
                 # Only step after accumulating enough gradients
                 if (batch_idx + 1) % self.grad_accum_steps == 0:
-
                     # Gradient clipping: if gradient norm > 1.0, scale it down.
                     # Prevents "exploding gradients" which can happen when
                     # the model sees an unusual example and produces huge loss.
@@ -171,25 +172,34 @@ class Trainer:
                         )
 
                         if self.wandb_project:
-                            wandb.log({
-                                "train/loss": avg_loss,
-                                "train/learning_rate": current_lr,
-                                "train/epoch": epoch + (batch_idx / len(self.train_loader)),
-                            }, step=global_step)
+                            wandb.log(
+                                {
+                                    "train/loss": avg_loss,
+                                    "train/learning_rate": current_lr,
+                                    "train/epoch": epoch
+                                    + (batch_idx / len(self.train_loader)),
+                                },
+                                step=global_step,
+                            )
 
                         accumulated_loss = 0.0
 
             avg_epoch_loss = epoch_loss / num_batches if num_batches > 0 else 0
             epoch_time = time.time() - epoch_start
-            print(f"\nEpoch {epoch+1}/{self.num_epochs} | "
-                  f"Loss: {avg_epoch_loss:.4f} | "
-                  f"Time: {epoch_time:.0f}s\n")
+            print(
+                f"\nEpoch {epoch+1}/{self.num_epochs} | "
+                f"Loss: {avg_epoch_loss:.4f} | "
+                f"Time: {epoch_time:.0f}s\n"
+            )
 
             if self.wandb_project:
-                wandb.log({
-                    "train/loss": avg_epoch_loss,
-                    "train/epoch": epoch + 1,
-                }, step=global_step)
+                wandb.log(
+                    {
+                        "train/loss": avg_epoch_loss,
+                        "train/epoch": epoch + 1,
+                    },
+                    step=global_step,
+                )
 
         # ======== SAVING ========
         print(f"Saving to {self.output_dir}")
@@ -204,9 +214,9 @@ class Trainer:
 
     @staticmethod
     def _setup_model(
-        model_name: str, 
-        max_seq_length: int, 
-        lora_rank: int, 
+        model_name: str,
+        max_seq_length: int,
+        lora_rank: int,
         lora_alpha: int,
     ) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
         model, tokenizer = FastLanguageModel.from_pretrained(
@@ -225,8 +235,13 @@ class Trainer:
             lora_alpha=lora_alpha,
             lora_dropout=0,
             target_modules=[
-                "q_proj", "k_proj", "v_proj", "o_proj",
-                "gate_proj", "up_proj", "down_proj",
+                "q_proj",
+                "k_proj",
+                "v_proj",
+                "o_proj",
+                "gate_proj",
+                "up_proj",
+                "down_proj",
             ],
             bias="none",
             use_gradient_checkpointing="unsloth",
@@ -265,7 +280,6 @@ class Trainer:
 
         return train_loader
 
-    
     @staticmethod
     def _collate_fn(batch, pad_token_id: int):
         """
@@ -310,8 +324,7 @@ class Trainer:
             "attention_mask": torch.tensor(attention_mask, dtype=torch.long),
             "labels": torch.tensor(labels, dtype=torch.long),
         }
-    
-    
+
     @staticmethod
     def _setup_optimizer(
         model: PeftModelForCausalLM,
@@ -327,6 +340,7 @@ class Trainer:
         """
         try:
             import bitsandbytes as bnb
+
             optimizer = bnb.optim.AdamW8bit(
                 filter(lambda p: p.requires_grad, model.parameters()),
                 lr=lr,
@@ -342,7 +356,7 @@ class Trainer:
             print("Using standard AdamW")
         finally:
             return optimizer
-    
+
     @staticmethod
     def _setup_scheduler(
         optimizer: torch.optim.Optimizer,
@@ -375,6 +389,7 @@ class Trainer:
 
         return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
+
 # ============================================================
 # TRAINING LOOP
 # ============================================================
@@ -393,28 +408,39 @@ def run_test(model, tokenizer, test_sentences: list[str]):
     for sentence in test_sentences:
         messages = [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"Extract entities and relations from the following text:\n\n{sentence}"},
+            {
+                "role": "user",
+                "content": f"Extract entities and relations from the following text:\n\n{sentence}",
+            },
         ]
         inputs = tokenizer.apply_chat_template(
-            messages, tokenize=True,
-            add_generation_prompt=True, return_tensors="pt",
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
         ).to(model.device)
 
         with torch.no_grad():
             outputs = model.generate(
-                input_ids=inputs, max_new_tokens=512,
-                temperature=0.1, do_sample=True,
+                input_ids=inputs,
+                max_new_tokens=512,
+                temperature=0.1,
+                do_sample=True,
             )
 
-        generated = tokenizer.decode(outputs[0][inputs.shape[1]:], skip_special_tokens=True)
+        generated = tokenizer.decode(
+            outputs[0][inputs.shape[1] :], skip_special_tokens=True
+        )
 
         print(f"\n{'='*60}")
         print(f"INPUT:  {sentence}")
         print(f"OUTPUT: {generated}")
         try:
             parsed = json.loads(generated)
-            print(f"✓ Valid JSON: {len(parsed.get('entities', []))} entities, "
-                  f"{len(parsed.get('relations', []))} relations")
+            print(
+                f"✓ Valid JSON: {len(parsed.get('entities', []))} entities, "
+                f"{len(parsed.get('relations', []))} relations"
+            )
         except json.JSONDecodeError:
             print("✗ Not valid JSON")
 
@@ -424,6 +450,7 @@ def run_test(model, tokenizer, test_sentences: list[str]):
 # ============================================================
 # ENTRY POINT
 # ============================================================
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -448,7 +475,6 @@ def main():
         "The Eiffel Tower, designed by Gustave Eiffel, is located in Paris and was completed in 1889.",
     ]
     run_test(model, tokenizer, test_sentences)
-
 
 
 if __name__ == "__main__":
