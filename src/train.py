@@ -17,7 +17,6 @@ This script does all of that explicitly.
 """
 
 import os
-import json
 import math
 import time
 import yaml
@@ -391,63 +390,6 @@ class Trainer:
 
 
 # ============================================================
-# TRAINING LOOP
-# ============================================================
-
-
-def run_test(model, tokenizer, test_sentences: list[str]):
-    """Quick inference to verify the model works."""
-    FastLanguageModel.for_inference(model)
-
-    system_prompt = (
-        "You are a knowledge graph extraction assistant. "
-        "Given a text, extract all entities and their relations as JSON. "
-        "Output only valid JSON with no additional text."
-    )
-
-    for sentence in test_sentences:
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {
-                "role": "user",
-                "content": f"Extract entities and relations from the following text:\n\n{sentence}",
-            },
-        ]
-        inputs = tokenizer.apply_chat_template(
-            messages,
-            tokenize=True,
-            add_generation_prompt=True,
-            return_tensors="pt",
-        ).to(model.device)
-
-        with torch.no_grad():
-            outputs = model.generate(
-                input_ids=inputs,
-                max_new_tokens=512,
-                temperature=0.1,
-                do_sample=True,
-            )
-
-        generated = tokenizer.decode(
-            outputs[0][inputs.shape[1] :], skip_special_tokens=True
-        )
-
-        print(f"\n{'='*60}")
-        print(f"INPUT:  {sentence}")
-        print(f"OUTPUT: {generated}")
-        try:
-            parsed = json.loads(generated)
-            print(
-                f"✓ Valid JSON: {len(parsed.get('entities', []))} entities, "
-                f"{len(parsed.get('relations', []))} relations"
-            )
-        except json.JSONDecodeError:
-            print("✗ Not valid JSON")
-
-    model.train()
-
-
-# ============================================================
 # ENTRY POINT
 # ============================================================
 
@@ -467,14 +409,6 @@ def main():
 
     trainer = Trainer(config)
     model, tokenizer = trainer.train()
-
-    # ---- Quick sanity check ----
-    test_sentences = [
-        "Albert Einstein developed the theory of relativity while working at the University of Zurich in Switzerland.",
-        "Apple Inc. was founded by Steve Jobs and Steve Wozniak in Cupertino, California in 1976.",
-        "The Eiffel Tower, designed by Gustave Eiffel, is located in Paris and was completed in 1889.",
-    ]
-    run_test(model, tokenizer, test_sentences)
 
 
 if __name__ == "__main__":

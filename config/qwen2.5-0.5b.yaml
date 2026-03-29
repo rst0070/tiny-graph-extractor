@@ -5,7 +5,7 @@ model_name: "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit"
 max_seq_length: 1024
 lora_rank: 16
 lora_alpha: 16
-num_train_samples: 5000
+num_train_samples: 3130000
 num_epochs: 3
 learning_rate: 2e-4
 batch_size: 32
