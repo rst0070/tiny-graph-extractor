@@ -40,16 +40,16 @@ class Trainer:
 
     def __init__(self, config: dict):
         self.model_name = config["model_name"]
-        self.max_seq_length = config["max_seq_length"]
-        self.lora_rank = config["lora_rank"]
-        self.lora_alpha = config["lora_alpha"]
-        self.num_samples = config["num_train_samples"]
-        self.num_epochs = config["num_epochs"]
-        self.lr = config["learning_rate"]
-        self.batch_size = config["batch_size"]
-        self.grad_accum_steps = config["gradient_accumulation_steps"]
-        self.warmup_steps = config.get("warmup_steps", 50)
-        self.log_every = config.get("log_every", 10)
+        self.max_seq_length = int(config["max_seq_length"])
+        self.lora_rank = int(config["lora_rank"])
+        self.lora_alpha = int(config["lora_alpha"])
+        self.num_samples = int(config["num_train_samples"])
+        self.num_epochs = int(config["num_epochs"])
+        self.lr = float(config["learning_rate"])
+        self.batch_size = int(config["batch_size"])
+        self.grad_accum_steps = int(config["gradient_accumulation_steps"])
+        self.warmup_steps = int(config.get("warmup_steps", 50))
+        self.log_every = int(config.get("log_every", 10))
         self.output_dir = config.get("output_dir", "./model_output")
 
         # ---- Wandb ----
@@ -73,6 +73,8 @@ class Trainer:
             model=self.model,
             lr=self.lr,
         )
+
+        self.num_training_steps = int(self.batch_size * self.num_epochs)
         self.scheduler = self._setup_scheduler(
             optimizer=self.optimizer,
             num_warmup_steps=self.warmup_steps,
