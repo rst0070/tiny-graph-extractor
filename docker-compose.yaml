@@ -1,0 +1,18 @@
+services:
+  train:
+    build: .
+    command: make train
+    environment:
+      - WANDB_API_KEY=${WANDB_API_KEY}
+    volumes:
+      - ./outputs:/app/outputs
+      - ./config:/app/config
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - ./unsloth_compiled_cache:/app/unsloth_compiled_cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

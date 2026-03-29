@@ -1,0 +1,6 @@
+unsloth
+transformers
+datasets
+wandb
+datasets<4.0.0
+PyYAML
