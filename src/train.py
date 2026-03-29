@@ -245,7 +245,8 @@ class Trainer:
         raw_dataset = hf_load_dataset("Babelscape/rebel-dataset", split="train")
 
         train_dataset = TripletExtractionDataset(
-            raw_dataset, tokenizer,
+            raw_dataset=raw_dataset,
+            tokenizer=tokenizer,
             max_seq_length=max_seq_length,
             num_samples=num_samples,
         )
