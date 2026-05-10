@@ -203,6 +203,7 @@ class SFTTrainer(Trainer):
         train_dataset = SFTRebelDataset(
             raw_dataset=raw_dataset,
             tokenizer=self.tokenizer,
+            content_as_list=self.config.content_as_list,
             num_samples=self.config.num_train_samples,
         )
         pad_token_id = self.tokenizer.pad_token_id or self.tokenizer.eos_token_id

@@ -15,6 +15,7 @@ class FinetunedExtractor(Extractor):
         self,
         model_name: str,
         adapter_path: str,
+        content_as_list: bool,
         max_seq_length: int = 1024,
     ):
         from unsloth import FastLanguageModel
@@ -26,9 +27,10 @@ class FinetunedExtractor(Extractor):
             load_in_4bit=True,
         )
         self.model = PeftModel.from_pretrained(base, adapter_path)
+        self.content_as_list = content_as_list
 
     def extract(self, text: str) -> ExtractionResult:
-        messages = build_messages(text)
+        messages = build_messages(text, content_as_list=self.content_as_list)
         inputs = self.tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
         )

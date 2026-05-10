@@ -2,6 +2,7 @@
 # Expected training time on RTX 4060 Ti: ~30-40 minutes (~2x of 0.5B run)
 
 model_name: "unsloth/Qwen3.5-0.8B"
+content_as_list: true  # Qwen3.5 chat template requires list-of-typed-dicts content
 max_seq_length: 4096
 lora_rank: 16
 lora_alpha: 16

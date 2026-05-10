@@ -9,6 +9,7 @@ class BaseTrainerConfig(BaseModel):
     max_seq_length: int
     lora_rank: int
     lora_alpha: int
+    content_as_list: bool
 
     # Training loop
     num_train_samples: int

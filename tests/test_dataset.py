@@ -6,7 +6,10 @@ def test_sft_rebel_dataset_returns_input_ids_and_prompt_length(
     tokenizer, tiny_rebel_dataset
 ):
     ds = SFTRebelDataset(
-        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
     )
 
     item = ds[0]
@@ -23,7 +26,10 @@ def test_sft_rebel_dataset_returns_input_ids_and_prompt_length(
 
 def test_sft_rebel_dataset_caches_items(tokenizer, tiny_rebel_dataset):
     ds = SFTRebelDataset(
-        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
     )
 
     first = ds[0]
@@ -37,7 +43,10 @@ def test_grpo_rebel_dataset_returns_prompt_ids_and_graph(
     tokenizer, tiny_rebel_dataset
 ):
     ds = GRPORebelDataset(
-        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
     )
 
     item = ds[0]
@@ -54,7 +63,10 @@ def test_grpo_gold_output_matches_parsed_rebel(tokenizer, tiny_rebel_dataset):
     # num_samples=2 + seed=42 shuffle: not knowing the post-shuffle order,
     # we assert via set membership rather than positional access.
     ds = GRPORebelDataset(
-        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
     )
 
     seen_entity_sets = {tuple(ds[i]["gold_output"].entities) for i in range(len(ds))}

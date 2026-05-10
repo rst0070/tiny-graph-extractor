@@ -46,6 +46,12 @@ def main():
     parser.add_argument(
         "--adapter-path", default=None, help="LoRA adapter path (finetuned mode)"
     )
+    parser.add_argument(
+        "--content-as-list",
+        action=argparse.BooleanOptionalAction,
+        required=True,
+        help="True for Qwen3.5-style list-of-typed-dicts content, False for Qwen2.5 string content",
+    )
     parser.add_argument("--output", default="evaluation_results.json")
     args = parser.parse_args()
 
@@ -53,13 +59,17 @@ def main():
     print(f"Loaded {len(test_set)} test examples")
 
     if args.mode == "pretrained":
-        extractor = PretrainedExtractor(model_name=args.model_name)
+        extractor = PretrainedExtractor(
+            model_name=args.model_name, content_as_list=args.content_as_list
+        )
         method = f"pretrained:{args.model_name}"
     else:
         if not args.adapter_path:
             raise SystemExit("--adapter-path required for finetuned mode")
         extractor = FinetunedExtractor(
-            model_name=args.model_name, adapter_path=args.adapter_path
+            model_name=args.model_name,
+            adapter_path=args.adapter_path,
+            content_as_list=args.content_as_list,
         )
         method = f"finetuned:{args.adapter_path}"
 

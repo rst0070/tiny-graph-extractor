@@ -13,6 +13,7 @@ from src.util import extract_json
 class PretrainedExtractor(Extractor):
     def __init__(
         self,
+        content_as_list: bool,
         model_name: str = "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit",
         max_seq_length: int = 1024,
     ):
@@ -23,9 +24,10 @@ class PretrainedExtractor(Extractor):
             max_seq_length=max_seq_length,
             load_in_4bit=True,
         )
+        self.content_as_list = content_as_list
 
     def extract(self, text: str) -> ExtractionResult:
-        messages = build_messages(text)
+        messages = build_messages(text, content_as_list=self.content_as_list)
         inputs = self.tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
         )

@@ -2,6 +2,7 @@
 # Expected training time on RTX 4060 Ti: ~15-20 minutes
 
 model_name: "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit"
+content_as_list: false  # Qwen2.5-Instruct chat template uses string content
 max_seq_length: 4096
 lora_rank: 16
 lora_alpha: 16

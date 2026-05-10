@@ -25,9 +25,11 @@ class _RebelDatasetBase(Dataset):
         self,
         raw_dataset: HfDataset,
         tokenizer: PreTrainedTokenizerBase,
+        content_as_list: bool,
         num_samples: int = 5000,
     ):
         self.tokenizer = tokenizer
+        self.content_as_list = content_as_list
         self.raw_dataset: HfDataset = raw_dataset.shuffle(seed=42).select(
             range(min(num_samples, len(raw_dataset)))
         )
@@ -47,10 +49,14 @@ class SFTRebelDataset(_RebelDatasetBase):
         raw_item = self.raw_dataset[idx]
         graph = Graph.from_rebel(raw_item["triplets"])
 
-        prompt_messages = build_messages(raw_item["context"])
-        full_messages = prompt_messages + [
-            {"role": "assistant", "content": graph.to_json()},
-        ]
+        prompt_messages = build_messages(
+            raw_item["context"], content_as_list=self.content_as_list
+        )
+        full_messages = build_messages(
+            raw_item["context"],
+            content_as_list=self.content_as_list,
+            assistant_response=graph.to_json(),
+        )
 
         prompt_text = self.tokenizer.apply_chat_template(
             prompt_messages, tokenize=False, add_generation_prompt=True
@@ -80,7 +86,9 @@ class GRPORebelDataset(_RebelDatasetBase):
         raw_item = self.raw_dataset[idx]
         gold = Graph.from_rebel(raw_item["triplets"])
 
-        prompt_messages = build_messages(raw_item["context"])
+        prompt_messages = build_messages(
+            raw_item["context"], content_as_list=self.content_as_list
+        )
         prompt_text = self.tokenizer.apply_chat_template(
             prompt_messages, tokenize=False, add_generation_prompt=True
         )
