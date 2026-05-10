@@ -1,0 +1,98 @@
+"""CLI for running an evaluation against the test set."""
+
+import argparse
+import json
+
+from src.eval.base import EvalReport, run_evaluation
+from src.eval.finetuned import FinetunedExtractor
+from src.eval.pretrained import PretrainedExtractor
+from src.type import Graph, Triplet
+
+
+def load_test_set(path: str) -> list[tuple[str, Graph]]:
+    with open(path) as f:
+        data = json.load(f)
+    return [
+        (
+            item["text"],
+            Graph(
+                entities=item["answer"]["entities"],
+                relations=[Triplet(**r) for r in item["answer"]["relations"]],
+            ),
+        )
+        for item in data
+    ]
+
+
+def print_report(r: EvalReport) -> None:
+    print(f"\nMethod: {r.method}")
+    print(f"  Examples:        {r.n_examples}")
+    print(f"  Parse failures:  {r.n_parse_failures}")
+    print(f"  Entity F1:       {r.entity_f1:.3f}")
+    print(f"  Relation F1:     {r.relation_f1:.3f}")
+    print(f"  Avg latency:     {r.avg_latency_ms:.1f} ms")
+    print(f"  P95 latency:     {r.p95_latency_ms:.1f} ms")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test-file", default="data/evaluation_set.json")
+    parser.add_argument(
+        "--mode", choices=["pretrained", "finetuned"], required=True
+    )
+    parser.add_argument(
+        "--model-name", default="unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit"
+    )
+    parser.add_argument(
+        "--adapter-path", default=None, help="LoRA adapter path (finetuned mode)"
+    )
+    parser.add_argument("--output", default="evaluation_results.json")
+    args = parser.parse_args()
+
+    test_set = load_test_set(args.test_file)
+    print(f"Loaded {len(test_set)} test examples")
+
+    if args.mode == "pretrained":
+        extractor = PretrainedExtractor(model_name=args.model_name)
+        method = f"pretrained:{args.model_name}"
+    else:
+        if not args.adapter_path:
+            raise SystemExit("--adapter-path required for finetuned mode")
+        extractor = FinetunedExtractor(
+            model_name=args.model_name, adapter_path=args.adapter_path
+        )
+        method = f"finetuned:{args.adapter_path}"
+
+    report = run_evaluation(extractor, test_set, method=method)
+    print_report(report)
+
+    summary = {
+        "method": report.method,
+        "n_examples": report.n_examples,
+        "n_parse_failures": report.n_parse_failures,
+        "entity_f1": report.entity_f1,
+        "relation_f1": report.relation_f1,
+        "avg_latency_ms": report.avg_latency_ms,
+        "p95_latency_ms": report.p95_latency_ms,
+        "items": [
+            {
+                "text": it.text,
+                "predicted_raw": it.extraction.raw_output,
+                "predicted_parsed": it.extraction.graph.to_json()
+                if it.extraction.graph
+                else None,
+                "entity_f1": dict(it.entity_f1),
+                "relation_f1": dict(it.relation_f1),
+                "latency_ms": it.extraction.latency_ms,
+            }
+            for it in report.items
+        ],
+    }
+
+    with open(args.output, "w") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+    print(f"\nFull results saved to {args.output}")
+
+
+if __name__ == "__main__":
+    main()
