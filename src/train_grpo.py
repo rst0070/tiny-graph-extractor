@@ -5,14 +5,33 @@ from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 import json
 import torch
 import torch.nn.functional as F
+import torch.nn as nn
+from typing import List
+from torch.utils.data import DataLoader
+from datasets import load_dataset as hf_load_dataset
+
+from src.dataset import TripletExtractionDataset
+
+from peft.peft_model import PeftModelForCausalLM
+
+import os
+from pathlib import Path
+import math
 
 
-def get_per_token_logprobs(model, input_ids, response_start_idx, grad=False):
+def get_per_token_logprobs(
+    model: nn.Module,
+    input_ids: torch.Tensor,
+    response_start_idx: int,
+    grad: bool = False,
+) -> torch.Tensor:
     """
     Get log P(token_t | tokens_<t) for each token in the response.
 
     input_ids: [seq_len] — full sequence (prompt + response)
     response_start_idx: where the response begins
+
+    returns: [response_len] — log-prob of each token in the response
     """
     if not grad:
         with torch.no_grad():
@@ -35,7 +54,7 @@ def get_per_token_logprobs(model, input_ids, response_start_idx, grad=False):
     return token_logprobs
 
 
-def compute_group_advantages(rewards):
+def compute_group_advantages(rewards: List[float]) -> torch.Tensor:
     """
     rewards: [G] — scalar reward for each completion
     Returns: [G] — normalized advantages
@@ -51,7 +70,9 @@ def compute_group_advantages(rewards):
     return advantages
 
 
-def compute_ratio(new_logprobs, old_logprobs):
+def compute_ratio(
+    new_logprobs: torch.Tensor, old_logprobs: torch.Tensor
+) -> torch.Tensor:
     """
     Both are [response_len] tensors of per-token log-probs.
     """
@@ -236,5 +257,189 @@ class GRPOTrainer:
         self.tokenizer = tokenizer
         self.gold = gold
 
-    def train(self):
-        pass
+        self.G = 10
+
+    # def train(self):
+    #     global_step = 0
+    #     accumulated_loss = 0.0
+    #     for epoch in range(self.num_epochs):
+    #         epoch_start = time.time()
+    #         epoch_loss = 0.0
+    #         num_batches = 0
+
+    #         for batch_idx, batch in enumerate(self.train_loader):
+    #             prompt_ids = batch["prompt_ids"].to(self.model.device)
+    #             attention_mask = batch["attention_mask"].to(self.model.device)
+    #             gold_outputs = batch["gold_outputs"]
+
+    #             self.model.eval()
+    #             completions = []
+    #             old_logprobs_list = []
+    #             rewards = []
+
+    #             for _ in range(G):
+    #                 with torch.no_grad():
+    #                     output = self.model.generate(
+    #                         prompt_ids.unsqueeze(0),
+    #                     )
+
+    #             loss = self.model.forward(
+    #                 prompt_ids=prompt_ids,
+    #                 attention_mask=attention_mask,
+    #                 gold_outputs=gold_outputs,
+    #             )
+
+    @staticmethod
+    def _setup_optimizer(
+        model: PeftModelForCausalLM,
+        lr: float,
+    ) -> torch.optim.Optimizer:
+        """
+        AdamW with weight decay, 8-bit to save memory
+        Why AdamW over SGD?
+        Adam adapts the learning rate per-parameter based on gradient history.
+        This is critical for LLMs because different layers need very different
+        learning rates. SGD with a single LR would be too slow for some
+        parameters and too fast for others.
+        """
+        try:
+            import bitsandbytes as bnb
+
+            optimizer = bnb.optim.AdamW8bit(
+                filter(lambda p: p.requires_grad, model.parameters()),
+                lr=lr,
+                weight_decay=0.01,
+            )
+            print("Using 8-bit AdamW")
+        except ImportError:
+            optimizer = torch.optim.AdamW(
+                filter(lambda p: p.requires_grad, model.parameters()),
+                lr=lr,
+                weight_decay=0.01,
+            )
+            print("Using standard AdamW")
+        finally:
+            return optimizer
+
+    @staticmethod
+    def _setup_dataset(
+        tokenizer: PreTrainedTokenizerBase,
+        max_seq_length: int,
+        num_samples: int,
+        batch_size: int,
+    ) -> DataLoader:
+        raw_dataset = hf_load_dataset("Babelscape/rebel-dataset", split="train")
+
+        train_dataset = TripletExtractionDataset(
+            raw_dataset=raw_dataset,
+            tokenizer=tokenizer,
+            max_seq_length=max_seq_length,
+            num_samples=num_samples,
+        )
+
+        pad_token_id = tokenizer.pad_token_id or tokenizer.eos_token_id
+        train_loader = DataLoader(
+            train_dataset,
+            batch_size=batch_size,
+            shuffle=True,
+            collate_fn=lambda batch: GRPOTrainer._batch_collate_fn(batch, pad_token_id),
+            drop_last=True,
+        )
+
+        return train_loader
+
+    @staticmethod
+    def _batch_collate_fn(batch, pad_token_id: int):
+        max_len = max(len(item["prompt_ids"]) for item in batch)
+        prompt_ids = []
+        attention_mask = []
+        gold_outputs = []
+
+        for item in batch:
+            ids = item["prompt_ids"]
+            seq_len = len(ids)
+            pad_len = max_len - seq_len
+
+            padded_ids = ids + [pad_token_id] * pad_len
+            mask = [1] * seq_len + [0] * pad_len
+
+            prompt_ids.append(padded_ids)
+            attention_mask.append(mask)
+            gold_outputs.append(item["gold_output"])
+
+        return {
+            "prompt_ids": torch.tensor(prompt_ids, dtype=torch.long),
+            "attention_mask": torch.tensor(attention_mask, dtype=torch.long),
+            "gold_outputs": gold_outputs,
+        }
+
+    @staticmethod
+    def _setup_optimizer(
+        model: PeftModelForCausalLM,
+        lr: float,
+    ) -> torch.optim.Optimizer:
+        """
+        AdamW with weight decay, 8-bit to save memory
+        Why AdamW over SGD?
+        Adam adapts the learning rate per-parameter based on gradient history.
+        This is critical for LLMs because different layers need very different
+        learning rates. SGD with a single LR would be too slow for some
+        parameters and too fast for others.
+        """
+        try:
+            import bitsandbytes as bnb
+
+            optimizer = bnb.optim.AdamW8bit(
+                filter(lambda p: p.requires_grad, model.parameters()),
+                lr=lr,
+                weight_decay=0.01,
+            )
+            print("Using 8-bit AdamW")
+        except ImportError:
+            optimizer = torch.optim.AdamW(
+                filter(lambda p: p.requires_grad, model.parameters()),
+                lr=lr,
+                weight_decay=0.01,
+            )
+            print("Using standard AdamW")
+        finally:
+            return optimizer
+
+    @staticmethod
+    def _setup_scheduler(
+        optimizer: torch.optim.Optimizer,
+        num_warmup_steps: int,
+        num_training_steps: int,
+    ) -> torch.optim.lr_scheduler.LambdaLR:
+        """
+        LR schedule: linear warmup → cosine decay.
+
+        Why warmup?
+            At start, LoRA weights are random. High LR + random weights = unstable.
+            Warmup gradually increases LR so the model stabilizes first.
+
+        Why cosine decay?
+            Smoothly reduces LR toward 0. Better than constant LR because
+            early training needs big updates, late training needs fine adjustments.
+
+            Step 0 → LR = 0         (warmup start)
+            Step W → LR = max_lr    (warmup end, peak)
+            Step N → LR ≈ 0         (training end)
+        """
+
+        def lr_lambda(current_step):
+            if current_step < num_warmup_steps:
+                return float(current_step) / float(max(1, num_warmup_steps))
+            progress = float(current_step - num_warmup_steps) / float(
+                max(1, num_training_steps - num_warmup_steps)
+            )
+            return max(0.0, 0.5 * (1.0 + math.cos(math.pi * progress)))
+
+        return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+
+    def _save_model_step(self, global_step: int):
+        output_dir = os.path.join(self.output_dir, f"step_{global_step}")
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        print(f"Saving to {output_dir}")
+        self.model.save_pretrained(output_dir)
+        self.tokenizer.save_pretrained(output_dir)

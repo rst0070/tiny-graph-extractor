@@ -2,12 +2,8 @@ from unsloth import FastLanguageModel
 from peft import PeftModel
 
 
-from unsloth import FastLanguageModel
 import time
-import argparse
 import torch
-from transformers.tokenization_utils_base import PreTrainedTokenizerBase
-from transformers.modeling_utils import PreTrainedModel
 
 sys_prompt = """System: Extract entities and relations from the given text.
 Respond with JSON only. Format:
@@ -23,16 +19,19 @@ def main():
         load_in_4bit=True,
     )
     # Step 2: load your fine-tuned LoRA adapter on top
-    model = PeftModel.from_pretrained(model, "./outputs/qwen05b-r16-n5k")
+    model = PeftModel.from_pretrained(model, "./outputs/qwen2.5-0.5b-sft/step_300")
 
-    text = "The New York Times reported that New York City will host the 2028 Olympic qualifying events."
+    text = "Entity/relation extraction is fundamentally a pattern matching and comprehension task"
 
     messages = [
         {
             "role": "system",
             "content": sys_prompt,
         },
-        {"role": "user", "content": f"Extract entities and relations from the following text:\n\n{text}"},
+        {
+            "role": "user",
+            "content": f"Extract entities and relations from the following text:\n\n{text}",
+        },
     ]
 
     inputs = tokenizer.apply_chat_template(
@@ -44,24 +43,24 @@ def main():
     else:
         input_ids = inputs["input_ids"].to(model.device)
 
-
     start = time.perf_counter()
     with torch.no_grad():
         outputs = model.generate(
-            input_ids=input_ids, 
-            max_new_tokens=512, 
-            temperature=0.1, 
+            input_ids=input_ids,
+            max_new_tokens=512,
+            temperature=0.1,
             do_sample=True,
             use_cache=False,
             pad_token_id=tokenizer.eos_token_id,
         )
-    latency = (time.perf_counter() - start)  # seconds
+    latency = time.perf_counter() - start  # seconds
 
     prompt_len = input_ids.shape[1]
     raw = tokenizer.decode(outputs[0][prompt_len:], skip_special_tokens=True)
 
     print(raw)
     print(latency)
+
 
 if __name__ == "__main__":
     main()
