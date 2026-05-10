@@ -4,4 +4,5 @@ datasets
 wandb
 datasets<4.0.0
 PyYAML
+pydantic>=2
 pytest
