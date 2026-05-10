@@ -3,3 +3,6 @@ install:
 
 train-sft:
 	python -m src.train_sft --config config/qwen2.5-0.5b-sft.yaml
+
+test:
+	pytest tests/
