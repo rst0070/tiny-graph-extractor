@@ -6,11 +6,13 @@ import math
 import os
 import time
 from pathlib import Path
+import bitsandbytes as bnb
 
 import torch
 from torch.utils.data import DataLoader
 from datasets import load_dataset as hf_load_dataset
 
+from unsloth import FastLanguageModel
 from peft.peft_model import PeftModelForCausalLM
 from transformers.modeling_utils import PreTrainedModel
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
@@ -163,7 +165,6 @@ class SFTTrainer(Trainer):
     def _setup_model(
         self,
     ) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
-        from unsloth import FastLanguageModel
 
         cfg = self.config
         model, tokenizer = FastLanguageModel.from_pretrained(
@@ -215,7 +216,6 @@ class SFTTrainer(Trainer):
 
     def _setup_optimizer(self) -> torch.optim.Optimizer:
         try:
-            import bitsandbytes as bnb
 
             optimizer = bnb.optim.AdamW8bit(
                 filter(lambda p: p.requires_grad, self.model.parameters()),

@@ -4,3 +4,7 @@ wandb/
 .vscode/
 .env
 .DS_Store
+tests/
+docs/
+.pytest_cache/
+unsloth_compiled_cache/
