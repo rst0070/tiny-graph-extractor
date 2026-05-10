@@ -17,7 +17,6 @@ This script does all of that explicitly.
 """
 
 import os
-import json
 import math
 import time
 import yaml
@@ -51,6 +50,7 @@ class Trainer:
         self.grad_accum_steps = int(config["gradient_accumulation_steps"])
         self.warmup_steps = int(config.get("warmup_steps", 50))
         self.log_every = int(config.get("log_every", 10))
+        self.save_every = int(config.get("save_every", 200))
         self.output_dir = config.get("output_dir", "./model_output")
 
         # ---- Wandb ----
@@ -85,6 +85,11 @@ class Trainer:
         )
 
     def train(self) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
+        """
+        Training loop
+
+        global_step: The number of optimizer steps taken.
+        """
         self.model.train()
         global_step = 0
         accumulated_loss = 0.0
@@ -184,6 +189,10 @@ class Trainer:
 
                         accumulated_loss = 0.0
 
+                    # ======== SAVING ========
+                    if global_step % self.save_every == 0:
+                        self._save_model_step(global_step)
+
             avg_epoch_loss = epoch_loss / num_batches if num_batches > 0 else 0
             epoch_time = time.time() - epoch_start
             print(
@@ -202,10 +211,7 @@ class Trainer:
                 )
 
         # ======== SAVING ========
-        print(f"Saving to {self.output_dir}")
-        Path(self.output_dir).mkdir(parents=True, exist_ok=True)
-        self.model.save_pretrained(self.output_dir)
-        self.tokenizer.save_pretrained(self.output_dir)
+        self._save_model_step(global_step)
 
         if self.wandb_project:
             wandb.finish()
@@ -389,62 +395,12 @@ class Trainer:
 
         return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
-
-# ============================================================
-# TRAINING LOOP
-# ============================================================
-
-
-def run_test(model, tokenizer, test_sentences: list[str]):
-    """Quick inference to verify the model works."""
-    FastLanguageModel.for_inference(model)
-
-    system_prompt = (
-        "You are a knowledge graph extraction assistant. "
-        "Given a text, extract all entities and their relations as JSON. "
-        "Output only valid JSON with no additional text."
-    )
-
-    for sentence in test_sentences:
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {
-                "role": "user",
-                "content": f"Extract entities and relations from the following text:\n\n{sentence}",
-            },
-        ]
-        inputs = tokenizer.apply_chat_template(
-            messages,
-            tokenize=True,
-            add_generation_prompt=True,
-            return_tensors="pt",
-        ).to(model.device)
-
-        with torch.no_grad():
-            outputs = model.generate(
-                input_ids=inputs,
-                max_new_tokens=512,
-                temperature=0.1,
-                do_sample=True,
-            )
-
-        generated = tokenizer.decode(
-            outputs[0][inputs.shape[1] :], skip_special_tokens=True
-        )
-
-        print(f"\n{'='*60}")
-        print(f"INPUT:  {sentence}")
-        print(f"OUTPUT: {generated}")
-        try:
-            parsed = json.loads(generated)
-            print(
-                f"✓ Valid JSON: {len(parsed.get('entities', []))} entities, "
-                f"{len(parsed.get('relations', []))} relations"
-            )
-        except json.JSONDecodeError:
-            print("✗ Not valid JSON")
-
-    model.train()
+    def _save_model_step(self, global_step: int):
+        output_dir = os.path.join(self.output_dir, f"step_{global_step}")
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        print(f"Saving to {output_dir}")
+        self.model.save_pretrained(output_dir)
+        self.tokenizer.save_pretrained(output_dir)
 
 
 # ============================================================
@@ -467,14 +423,6 @@ def main():
 
     trainer = Trainer(config)
     model, tokenizer = trainer.train()
-
-    # ---- Quick sanity check ----
-    test_sentences = [
-        "Albert Einstein developed the theory of relativity while working at the University of Zurich in Switzerland.",
-        "Apple Inc. was founded by Steve Jobs and Steve Wozniak in Cupertino, California in 1976.",
-        "The Eiffel Tower, designed by Gustave Eiffel, is located in Paris and was completed in 1889.",
-    ]
-    run_test(model, tokenizer, test_sentences)
 
 
 if __name__ == "__main__":

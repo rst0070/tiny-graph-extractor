@@ -2,11 +2,16 @@ services:
   train:
     build: .
     command: make train
+    ipc: host # 
+    ulimits:
+      memlock: -1     # unlimited locked memory (needed for GPU pinned memory)
+      stack: 67108864 # 64MB stack size (deep function calls)
     environment:
       - WANDB_API_KEY=${WANDB_API_KEY}
     volumes:
       - ./outputs:/app/outputs
       - ./config:/app/config
+      - ./src:/app/src
       - ~/.cache/huggingface:/root/.cache/huggingface
       - ./unsloth_compiled_cache:/app/unsloth_compiled_cache
     deploy:
@@ -16,3 +21,4 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+
