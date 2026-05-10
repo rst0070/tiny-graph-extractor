@@ -1,8 +1,6 @@
 from src.type import Graph
-from src.util import validate_graph
 from unsloth import FastLanguageModel
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
-import json
 import torch
 import torch.nn.functional as F
 import torch.nn as nn
@@ -223,21 +221,18 @@ def normalize(entity: str) -> str:
 
 
 def compute_reward(pred_text: str, gold: Graph) -> float:
-    try:
-        pred = json.loads(pred_text)
-        if not validate_graph(pred):
-            return -1.0
-    except json.JSONDecodeError:
+    pred = Graph.from_json(pred_text)
+    if pred is None:
         return -1.0
 
-    pred_ents = set(normalize(e) for e in pred["entities"])
-    gold_ents = set(normalize(e) for e in gold["entities"])
+    pred_ents = set(normalize(e) for e in pred.entities)
+    gold_ents = set(normalize(e) for e in gold.entities)
 
     ent_precision = len(pred_ents & gold_ents) / len(pred_ents) if pred_ents else 1.0
     ent_recall = len(pred_ents & gold_ents) / len(gold_ents) if gold_ents else 1.0
 
-    pred_rels = set((r["head"], r["relation"], r["tail"]) for r in pred["relations"])
-    gold_rels = set((r["head"], r["relation"], r["tail"]) for r in gold["relations"])
+    pred_rels = set((r.head, r.relation, r.tail) for r in pred.relations)
+    gold_rels = set((r.head, r.relation, r.tail) for r in gold.relations)
 
     rel_precision = len(pred_rels & gold_rels) / len(pred_rels) if pred_rels else 1.0
     rel_recall = len(pred_rels & gold_rels) / len(gold_rels) if gold_rels else 1.0

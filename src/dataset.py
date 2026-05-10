@@ -1,5 +1,4 @@
 from typing import List, TypedDict, Dict
-import json
 from torch.utils.data import Dataset
 from src.type import Triplet, Graph
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
@@ -107,15 +106,8 @@ class TripletExtractionDataset(Dataset):
             return self.cache[idx]
 
         raw_item = self.raw_dataset[idx]
-        triplets = self._parse_triplets(raw_item["triplets"])
-
-        entities = sorted(
-            set([t["head"] for t in triplets] + [t["tail"] for t in triplets])
-        )
-        output = json.dumps(
-            {"entities": entities, "relations": triplets},
-            ensure_ascii=False,
-        )
+        graph = Graph.from_rebel(raw_item["triplets"])
+        output = graph.to_json()
 
         # Build messages WITHOUT assistant response
         # to find where "prompt" ends and "completion" begins
@@ -237,12 +229,7 @@ class GRPOTripletExtractionDataset(Dataset):
             return self.cache[idx]
 
         raw_item = self.raw_dataset[idx]
-        triplets = self._parse_triplets(raw_item["triplets"])
-
-        entities = sorted(
-            set([t["head"] for t in triplets] + [t["tail"] for t in triplets])
-        )
-        output: Graph = {"entities": entities, "relations": triplets}
+        output = Graph.from_rebel(raw_item["triplets"])
 
         # Build messages WITHOUT assistant response
         prompt_messages = [
