@@ -1,0 +1,69 @@
+from src.dataset import GRPORebelDataset, SFTRebelDataset
+from src.type import Graph
+
+
+def test_sft_rebel_dataset_returns_input_ids_and_prompt_length(
+    tokenizer, tiny_rebel_dataset
+):
+    ds = SFTRebelDataset(
+        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+    )
+
+    item = ds[0]
+
+    assert "input_ids" in item
+    assert "prompt_length" in item
+    assert isinstance(item["input_ids"], list)
+    assert all(isinstance(t, int) for t in item["input_ids"])
+    assert isinstance(item["prompt_length"], int)
+    # The prompt portion is non-empty AND smaller than the full sequence
+    # (assistant response tokens follow the prompt)
+    assert 0 < item["prompt_length"] < len(item["input_ids"])
+
+
+def test_sft_rebel_dataset_caches_items(tokenizer, tiny_rebel_dataset):
+    ds = SFTRebelDataset(
+        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+    )
+
+    first = ds[0]
+    second = ds[0]
+
+    # Cache returns the *same* object, not just an equal one
+    assert first is second
+
+
+def test_grpo_rebel_dataset_returns_prompt_ids_and_graph(
+    tokenizer, tiny_rebel_dataset
+):
+    ds = GRPORebelDataset(
+        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+    )
+
+    item = ds[0]
+
+    assert "prompt_ids" in item
+    assert "gold_output" in item
+    assert isinstance(item["prompt_ids"], list)
+    assert all(isinstance(t, int) for t in item["prompt_ids"])
+    assert isinstance(item["gold_output"], Graph)
+    assert len(item["prompt_ids"]) > 0
+
+
+def test_grpo_gold_output_matches_parsed_rebel(tokenizer, tiny_rebel_dataset):
+    # num_samples=2 + seed=42 shuffle: not knowing the post-shuffle order,
+    # we assert via set membership rather than positional access.
+    ds = GRPORebelDataset(
+        raw_dataset=tiny_rebel_dataset, tokenizer=tokenizer, num_samples=2
+    )
+
+    seen_entity_sets = {tuple(ds[i]["gold_output"].entities) for i in range(len(ds))}
+
+    assert ("Apple", "Steve Jobs") in seen_entity_sets
+    assert ("Bill Gates", "Microsoft") in seen_entity_sets
+
+    for i in range(len(ds)):
+        g = ds[i]["gold_output"]
+        # exactly one relation per fixture row
+        assert len(g.relations) == 1
+        assert g.relations[0].relation == "founded by"

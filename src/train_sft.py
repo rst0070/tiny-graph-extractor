@@ -30,7 +30,7 @@ from datasets import load_dataset as hf_load_dataset
 from unsloth import FastLanguageModel
 
 import wandb
-from src.dataset import TripletExtractionDataset
+from src.dataset import SFTRebelDataset
 
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 from transformers.modeling_utils import PreTrainedModel
@@ -268,10 +268,9 @@ class Trainer:
     ) -> DataLoader:
         raw_dataset = hf_load_dataset("Babelscape/rebel-dataset", split="train")
 
-        train_dataset = TripletExtractionDataset(
+        train_dataset = SFTRebelDataset(
             raw_dataset=raw_dataset,
             tokenizer=tokenizer,
-            max_seq_length=max_seq_length,
             num_samples=num_samples,
         )
 
