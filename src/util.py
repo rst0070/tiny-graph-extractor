@@ -1,4 +1,21 @@
+import re
+
 from src.type import F1Metrics, Graph
+
+_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)\n```", re.DOTALL)
+
+
+def extract_json(text: str) -> str:
+    """Extract a JSON object string from possibly-noisy model output.
+
+    Returns the input unchanged when nothing fence-like is found, so the
+    caller can hand it straight to a JSON parser.
+    """
+    match = _FENCE_RE.search(text)
+    if match:
+        return match.group(1)
+    return text
+
 
 
 def _set_f1(predicted: set, gold: set) -> F1Metrics:

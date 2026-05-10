@@ -1,7 +1,7 @@
 import pytest
 
 from src.type import Graph, Triplet
-from src.util import compute_f1
+from src.util import compute_f1, extract_json
 
 
 def _graph(entities, relations):
@@ -73,3 +73,33 @@ def test_compute_f1_empty_predicted_and_empty_gold_is_one():
 
     assert ent_f1 == {"precision": 1.0, "recall": 1.0, "f1": 1.0}
     assert rel_f1 == {"precision": 1.0, "recall": 1.0, "f1": 1.0}
+
+
+def test_extract_json_plain_passes_through_unchanged():
+    raw = '{"entities": ["Apple"], "relations": []}'
+
+    assert extract_json(raw) == raw
+
+
+def test_extract_json_strips_json_tagged_markdown_fence():
+    raw = '```json\n{"entities": ["Apple"], "relations": []}\n```'
+
+    assert extract_json(raw) == '{"entities": ["Apple"], "relations": []}'
+
+
+def test_extract_json_strips_untagged_markdown_fence():
+    raw = '```\n{"entities": ["Apple"], "relations": []}\n```'
+
+    assert extract_json(raw) == '{"entities": ["Apple"], "relations": []}'
+
+
+def test_extract_json_ignores_chatter_around_fence():
+    raw = (
+        "Sure! Here is the extracted graph:\n\n"
+        "```json\n"
+        '{"entities": ["Apple"], "relations": []}\n'
+        "```\n\n"
+        "Let me know if you need anything else."
+    )
+
+    assert extract_json(raw) == '{"entities": ["Apple"], "relations": []}'

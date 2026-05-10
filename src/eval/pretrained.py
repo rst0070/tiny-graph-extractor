@@ -7,6 +7,7 @@ import torch
 from src.eval.base import Extractor, ExtractionResult
 from src.prompt import build_messages
 from src.type import Graph
+from src.util import extract_json
 
 
 class PretrainedExtractor(Extractor):
@@ -48,5 +49,7 @@ class PretrainedExtractor(Extractor):
         prompt_len = input_ids.shape[1]
         raw = self.tokenizer.decode(outputs[0][prompt_len:], skip_special_tokens=True)
         return ExtractionResult(
-            graph=Graph.from_json(raw), latency_ms=latency, raw_output=raw
+            graph=Graph.from_json(extract_json(raw)),
+            latency_ms=latency,
+            raw_output=raw,
         )
