@@ -78,6 +78,20 @@ class Graph:
             ensure_ascii=False,
         )
 
+    def to_response(self) -> str:
+        body = json.dumps(
+            {
+                "entities": self.entities,
+                "relations": [
+                    {"head": t.head, "relation": t.relation, "tail": t.tail}
+                    for t in self.relations
+                ],
+            },
+            ensure_ascii=False,
+            indent=4,
+        )
+        return f"```json\n{body}\n```"
+
     @classmethod
     def from_json(cls, text: str) -> "Graph | None":
         try:

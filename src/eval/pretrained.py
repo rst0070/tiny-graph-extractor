@@ -5,7 +5,7 @@ import time
 import torch
 
 from src.eval.base import Extractor, ExtractionResult
-from src.prompt import build_messages
+from src.prompt import PromptVariant, build_messages
 from src.type import Graph
 from src.util import extract_json
 
@@ -14,6 +14,7 @@ class PretrainedExtractor(Extractor):
     def __init__(
         self,
         content_as_list: bool,
+        prompt_variant: PromptVariant = "schema_examples",
         model_name: str = "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit",
         max_seq_length: int = 1024,
     ):
@@ -25,9 +26,14 @@ class PretrainedExtractor(Extractor):
             load_in_4bit=True,
         )
         self.content_as_list = content_as_list
+        self.prompt_variant = prompt_variant
 
     def extract(self, text: str) -> ExtractionResult:
-        messages = build_messages(text, content_as_list=self.content_as_list)
+        messages = build_messages(
+            text,
+            content_as_list=self.content_as_list,
+            prompt_variant=self.prompt_variant,
+        )
         inputs = self.tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
         )
@@ -41,8 +47,7 @@ class PretrainedExtractor(Extractor):
             outputs = self.model.generate(
                 input_ids=input_ids,
                 max_new_tokens=512,
-                temperature=0.1,
-                do_sample=True,
+                do_sample=False,
                 use_cache=False,
                 pad_token_id=self.tokenizer.eos_token_id,
             )

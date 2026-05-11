@@ -5,7 +5,7 @@ import time
 import torch
 
 from src.eval.base import Extractor, ExtractionResult
-from src.prompt import build_messages
+from src.prompt import PromptVariant, build_messages
 from src.type import Graph
 from src.util import extract_json
 
@@ -16,6 +16,7 @@ class FinetunedExtractor(Extractor):
         model_name: str,
         adapter_path: str,
         content_as_list: bool,
+        prompt_variant: PromptVariant = "minimal",
         max_seq_length: int = 1024,
     ):
         from unsloth import FastLanguageModel
@@ -28,9 +29,14 @@ class FinetunedExtractor(Extractor):
         )
         self.model = PeftModel.from_pretrained(base, adapter_path)
         self.content_as_list = content_as_list
+        self.prompt_variant = prompt_variant
 
     def extract(self, text: str) -> ExtractionResult:
-        messages = build_messages(text, content_as_list=self.content_as_list)
+        messages = build_messages(
+            text,
+            content_as_list=self.content_as_list,
+            prompt_variant=self.prompt_variant,
+        )
         inputs = self.tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
         )
@@ -44,8 +50,7 @@ class FinetunedExtractor(Extractor):
             outputs = self.model.generate(
                 input_ids=input_ids,
                 max_new_tokens=512,
-                temperature=0.1,
-                do_sample=True,
+                do_sample=False,
                 use_cache=False,
                 pad_token_id=self.tokenizer.eos_token_id,
             )

@@ -55,7 +55,7 @@ class SFTRebelDataset(_RebelDatasetBase):
         full_messages = build_messages(
             raw_item["context"],
             content_as_list=self.content_as_list,
-            assistant_response=graph.to_json(),
+            assistant_response=graph.to_response(),
         )
 
         prompt_text = self.tokenizer.apply_chat_template(

@@ -24,6 +24,26 @@ def test_sft_rebel_dataset_returns_input_ids_and_prompt_length(
     assert 0 < item["prompt_length"] < len(item["input_ids"])
 
 
+def test_sft_rebel_dataset_assistant_target_is_fenced_json(
+    tokenizer, tiny_rebel_dataset
+):
+    """The assistant portion of the SFT sequence should be the fenced+indented
+    JSON form (the canonical training target), not naked compact JSON."""
+    ds = SFTRebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
+    )
+
+    item = ds[0]
+    assistant_ids = item["input_ids"][item["prompt_length"]:]
+    decoded = tokenizer.decode(assistant_ids, skip_special_tokens=True)
+
+    assert "```json" in decoded
+    assert "```" in decoded.rsplit("```json", 1)[1]  # closing fence present
+
+
 def test_sft_rebel_dataset_caches_items(tokenizer, tiny_rebel_dataset):
     ds = SFTRebelDataset(
         raw_dataset=tiny_rebel_dataset,

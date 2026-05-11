@@ -1,4 +1,5 @@
 from src.type import Graph, Triplet
+from src.util import extract_json
 
 
 def test_triplet_is_value_equal_and_hashable():
@@ -73,4 +74,26 @@ def test_graph_to_json_roundtrips_through_from_json():
 
     parsed = Graph.from_json(original.to_json())
 
+    assert parsed == original
+
+
+def test_graph_to_response_format():
+    """to_response wraps indented JSON in a ```json fenced code block and
+    round-trips through extract_json + Graph.from_json without loss.
+    """
+    original = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[Triplet(head="Apple", relation="founded_by", tail="Steve Jobs")],
+    )
+
+    rendered = original.to_response()
+
+    assert rendered.startswith("```json\n")
+    assert rendered.endswith("\n```")
+    # Indented form (the design pinned indent=4)
+    assert '\n    "entities":' in rendered
+    # Entities-first key order
+    assert rendered.index('"entities"') < rendered.index('"relations"')
+
+    parsed = Graph.from_json(extract_json(rendered))
     assert parsed == original

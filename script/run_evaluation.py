@@ -52,6 +52,13 @@ def main():
         required=True,
         help="True for Qwen3.5-style list-of-typed-dicts content, False for Qwen2.5 string content",
     )
+    parser.add_argument(
+        "--prompt-variant",
+        choices=["minimal", "schema", "schema_examples"],
+        required=True,
+        help="Prompt variant to use at eval time. 'minimal' matches SFT training "
+        "prompt; 'schema' adds schema text; 'schema_examples' adds 3 few-shot examples.",
+    )
     parser.add_argument("--output", default="evaluation_results.json")
     args = parser.parse_args()
 
@@ -60,9 +67,11 @@ def main():
 
     if args.mode == "pretrained":
         extractor = PretrainedExtractor(
-            model_name=args.model_name, content_as_list=args.content_as_list
+            model_name=args.model_name,
+            content_as_list=args.content_as_list,
+            prompt_variant=args.prompt_variant,
         )
-        method = f"pretrained:{args.model_name}"
+        method = f"pretrained:{args.model_name}:{args.prompt_variant}"
     else:
         if not args.adapter_path:
             raise SystemExit("--adapter-path required for finetuned mode")
@@ -70,8 +79,9 @@ def main():
             model_name=args.model_name,
             adapter_path=args.adapter_path,
             content_as_list=args.content_as_list,
+            prompt_variant=args.prompt_variant,
         )
-        method = f"finetuned:{args.adapter_path}"
+        method = f"finetuned:{args.adapter_path}:{args.prompt_variant}"
 
     report = run_evaluation(extractor, test_set, method=method)
     print_report(report)
