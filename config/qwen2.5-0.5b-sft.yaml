@@ -9,8 +9,8 @@ lora_alpha: 16
 num_train_samples: 3130000
 num_epochs: 3
 learning_rate: 2e-4
-batch_size: 32
-gradient_accumulation_steps: 1    # effective: 4 with batch size = 8
+token_budget: 131072                    # 32 examples * 4096 tokens, worst case
+min_examples_per_gradient_update: 32    # effective batch size
 warmup_steps: 50
 log_every: 1
 save_every: 150
