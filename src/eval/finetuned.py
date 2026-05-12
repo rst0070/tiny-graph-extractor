@@ -19,10 +19,11 @@ class FinetunedExtractor(Extractor):
         prompt_variant: PromptVariant = "minimal",
         max_seq_length: int = 1024,
     ):
-        from unsloth import FastLanguageModel
         from peft import PeftModel
 
-        base, self.tokenizer = FastLanguageModel.from_pretrained(
+        from src.util import load_unsloth_model
+
+        base, self.tokenizer = load_unsloth_model(
             model_name=model_name,
             max_seq_length=max_seq_length,
             load_in_4bit=True,

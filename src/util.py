@@ -1,5 +1,9 @@
 import re
 
+from transformers.modeling_utils import PreTrainedModel
+from transformers.processing_utils import ProcessorMixin
+from transformers.tokenization_utils_base import PreTrainedTokenizerBase
+
 from src.type import F1Metrics, Graph
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)\n```", re.DOTALL)
@@ -46,3 +50,44 @@ def compute_f1(predicted: Graph, gold: Graph) -> tuple[F1Metrics, F1Metrics]:
     ent_f1 = _set_f1(set(predicted.entities), set(gold.entities))
     rel_f1 = _set_f1(set(predicted.relations), set(gold.relations))
     return ent_f1, rel_f1
+
+
+def load_unsloth_model(
+    model_name: str,
+    max_seq_length: int,
+    load_in_4bit: bool = True,
+    dtype=None,
+) -> tuple[PreTrainedModel, PreTrainedTokenizerBase]:
+    """
+    Load a model via Unsloth and normalize the returned tokenizer.
+
+    Unsloth returns a `ProcessorMixin` for multimodal-capable checkpoints
+    (e.g. Qwen3.5 / Qwen*-VL) and a plain `PreTrainedTokenizerBase` for
+    text-only chat / instruct checkpoints. Every consumer in this repo only
+    needs the inner tokenizer (encode, pad_token_id, apply_chat_template
+    against the text chat template), so we unwrap `processor.tokenizer` here
+    and let the rest of the codebase keep a single tokenizer contract.
+    """
+    from unsloth import FastLanguageModel
+
+    model, tokenizer = FastLanguageModel.from_pretrained(
+        model_name=model_name,
+        max_seq_length=max_seq_length,
+        load_in_4bit=load_in_4bit,
+        dtype=dtype,
+    )
+
+    if isinstance(tokenizer, ProcessorMixin):
+        tokenizer = tokenizer.tokenizer
+
+    assert isinstance(
+        model, PreTrainedModel
+    ), f"Model is {type(model)}, expected {PreTrainedModel}"
+    assert isinstance(
+        tokenizer, PreTrainedTokenizerBase
+    ), f"Tokenizer is {type(tokenizer)}, expected {PreTrainedTokenizerBase}"
+    assert (
+        getattr(tokenizer, "chat_template", None) is not None
+    ), f"Tokenizer for {model_name} has no chat_template"
+
+    return model, tokenizer

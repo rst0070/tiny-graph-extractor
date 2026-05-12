@@ -14,13 +14,12 @@ from datasets import load_dataset as hf_load_dataset
 
 from unsloth import FastLanguageModel
 from peft.peft_model import PeftModelForCausalLM
-from transformers.modeling_utils import PreTrainedModel
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
-from transformers.processing_utils import ProcessorMixin
 
 from src.dataset import SFTRebelDataset
 from src.train.base import Trainer
 from src.train.config import SFTConfig
+from src.util import load_unsloth_model
 
 
 def sft_collate(batch: list[dict], pad_token_id: int) -> dict:
@@ -165,19 +164,12 @@ class SFTTrainer(Trainer):
         self,
     ) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
         cfg = self.config
-        model, tokenizer = FastLanguageModel.from_pretrained(
+        model, tokenizer = load_unsloth_model(
             model_name=cfg.model_name,
             max_seq_length=cfg.max_seq_length,
             load_in_4bit=True,
             dtype=None,
         )
-        assert isinstance(
-            model, PreTrainedModel
-        ), f"Model is {type(model)}, expected {PreTrainedModel}"
-        assert (
-            isinstance(tokenizer, PreTrainedTokenizerBase)
-            or isinstance(tokenizer, ProcessorMixin)
-        ), f"Tokenizer is {type(tokenizer)}, expected {PreTrainedTokenizerBase} or {ProcessorMixin}"
 
         model = FastLanguageModel.get_peft_model(
             model,
