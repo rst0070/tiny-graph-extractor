@@ -1,7 +1,7 @@
 services:
-  train:
+  train-sft-0.8:
     build: .
-    command: make train
+    command: make train-sft-0.8
     container_name: graph-extractor-train
     init: true
     ipc: host
