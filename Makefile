@@ -4,6 +4,9 @@ install:
 train-sft:
 	python -m src.train.sft --config config/qwen2.5-0.5b-sft.yaml
 
+train-sft-0.8:
+	python -m src.train.sft --config config/qwen3.5-0.8b-sft.yaml
+
 eval-0.5:
 	python \
 	  -m script.run_evaluation \

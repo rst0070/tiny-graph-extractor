@@ -16,6 +16,7 @@ from unsloth import FastLanguageModel
 from peft.peft_model import PeftModelForCausalLM
 from transformers.modeling_utils import PreTrainedModel
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
+from transformers.processing_utils import ProcessorMixin
 
 from src.dataset import SFTRebelDataset
 from src.train.base import Trainer
@@ -68,9 +69,7 @@ class SFTTrainer(Trainer):
         self.train_loader = self._setup_dataset()
         self.optimizer = self._setup_optimizer()
 
-        steps_per_epoch = (
-            len(self.train_loader) // config.gradient_accumulation_steps
-        )
+        steps_per_epoch = len(self.train_loader) // config.gradient_accumulation_steps
         self.num_training_steps = steps_per_epoch * config.num_epochs
         self.scheduler = self._setup_scheduler()
 
@@ -165,7 +164,6 @@ class SFTTrainer(Trainer):
     def _setup_model(
         self,
     ) -> tuple[PeftModelForCausalLM, PreTrainedTokenizerBase]:
-
         cfg = self.config
         model, tokenizer = FastLanguageModel.from_pretrained(
             model_name=cfg.model_name,
@@ -173,8 +171,13 @@ class SFTTrainer(Trainer):
             load_in_4bit=True,
             dtype=None,
         )
-        assert isinstance(model, PreTrainedModel)
-        assert isinstance(tokenizer, PreTrainedTokenizerBase)
+        assert isinstance(
+            model, PreTrainedModel
+        ), f"Model is {type(model)}, expected {PreTrainedModel}"
+        assert (
+            isinstance(tokenizer, PreTrainedTokenizerBase)
+            or isinstance(tokenizer, ProcessorMixin)
+        ), f"Tokenizer is {type(tokenizer)}, expected {PreTrainedTokenizerBase} or {ProcessorMixin}"
 
         model = FastLanguageModel.get_peft_model(
             model,
@@ -217,7 +220,6 @@ class SFTTrainer(Trainer):
 
     def _setup_optimizer(self) -> torch.optim.Optimizer:
         try:
-
             optimizer = bnb.optim.AdamW8bit(
                 filter(lambda p: p.requires_grad, self.model.parameters()),
                 lr=self.config.learning_rate,
