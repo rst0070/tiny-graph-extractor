@@ -1,24 +1,32 @@
 services:
-  train:
+  train-sft-0.8:
     build: .
-    command: make train
-    ipc: host # 
+    command: make train-sft-0.8
+    container_name: graph-extractor-train
+    init: true
+    ipc: host
+    restart: "no"
     ulimits:
       memlock: -1     # unlimited locked memory (needed for GPU pinned memory)
       stack: 67108864 # 64MB stack size (deep function calls)
     environment:
       - WANDB_API_KEY=${WANDB_API_KEY}
+      - PYTHONUNBUFFERED=1
     volumes:
       - ./outputs:/app/outputs
-      - ./config:/app/config
-      - ./src:/app/src
+      - ./config:/app/config:ro
+      - ./src:/app/src:ro
       - ~/.cache/huggingface:/root/.cache/huggingface
       - ./unsloth_compiled_cache:/app/unsloth_compiled_cache
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
     deploy:
       resources:
         reservations:
           devices:
             - driver: nvidia
-              count: all
+              count: 1
               capabilities: [gpu]
-
