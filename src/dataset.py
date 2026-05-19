@@ -42,6 +42,15 @@ class _RebelDatasetBase(Dataset):
 class SFTRebelDataset(_RebelDatasetBase):
     """Returns full prompt+response sequences for SFT, with the prompt boundary marked."""
 
+    def precompute_lengths(self) -> tuple[list[int], list[int]]:
+        total_lengths: list[int] = []
+        label_lengths: list[int] = []
+        for i in range(len(self)):
+            item = self[i]
+            total_lengths.append(len(item["input_ids"]))
+            label_lengths.append(len(item["input_ids"]) - item["prompt_length"])
+        return total_lengths, label_lengths
+
     def __getitem__(self, idx) -> SFTRebelItem:
         if idx in self.cache:
             return self.cache[idx]

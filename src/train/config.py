@@ -1,9 +1,11 @@
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class BaseTrainerConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     # Model & architecture
     model_name: str
     max_seq_length: int
@@ -15,8 +17,8 @@ class BaseTrainerConfig(BaseModel):
     num_train_samples: int
     num_epochs: int
     learning_rate: float
-    batch_size: int
-    gradient_accumulation_steps: int
+    token_budget: int
+    min_examples_per_gradient_update: int
     warmup_steps: int = 50
     log_every: int = 10
     save_every: int = 200

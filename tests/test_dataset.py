@@ -44,6 +44,42 @@ def test_sft_rebel_dataset_assistant_target_is_fenced_json(
     assert "```" in decoded.rsplit("```json", 1)[1]  # closing fence present
 
 
+def test_sft_precompute_lengths_matches_per_item_input_ids_and_label_span(
+    tokenizer, tiny_rebel_dataset
+):
+    ds = SFTRebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
+    )
+
+    total_lengths, label_lengths = ds.precompute_lengths()
+
+    assert len(total_lengths) == len(ds)
+    assert len(label_lengths) == len(ds)
+    for i in range(len(ds)):
+        item = ds[i]
+        assert total_lengths[i] == len(item["input_ids"])
+        assert label_lengths[i] == len(item["input_ids"]) - item["prompt_length"]
+
+
+def test_sft_precompute_lengths_warms_the_item_cache(tokenizer, tiny_rebel_dataset):
+    """precompute_lengths is also the eager warmup pass — Epoch 1 should not
+    re-tokenize. The cache must hold the actual returned objects after the call."""
+    ds = SFTRebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
+    )
+
+    ds.precompute_lengths()
+    # After the pre-pass, __getitem__ returns the *cached* object (identity, not equality).
+    for i in range(len(ds)):
+        assert ds[i] is ds.cache[i]
+
+
 def test_sft_rebel_dataset_caches_items(tokenizer, tiny_rebel_dataset):
     ds = SFTRebelDataset(
         raw_dataset=tiny_rebel_dataset,
