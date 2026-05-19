@@ -6,4 +6,3 @@ RUN pip install -r /app/requirements.txt
 
 COPY ./ /app/
 WORKDIR /app
-CMD ["make", "train"]
