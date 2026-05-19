@@ -17,9 +17,10 @@ class FinetunedExtractor(Extractor):
         adapter_path: str,
         content_as_list: bool,
         prompt_variant: PromptVariant = "minimal",
-        max_seq_length: int = 1024,
+        max_seq_length: int = 4096,
     ):
         from peft import PeftModel
+        from unsloth import FastLanguageModel
 
         from src.util import load_unsloth_model
 
@@ -29,6 +30,7 @@ class FinetunedExtractor(Extractor):
             load_in_4bit=True,
         )
         self.model = PeftModel.from_pretrained(base, adapter_path)
+        FastLanguageModel.for_inference(self.model)
         self.content_as_list = content_as_list
         self.prompt_variant = prompt_variant
 
@@ -52,7 +54,6 @@ class FinetunedExtractor(Extractor):
                 input_ids=input_ids,
                 max_new_tokens=512,
                 do_sample=False,
-                use_cache=False,
                 pad_token_id=self.tokenizer.eos_token_id,
             )
         latency = (time.perf_counter() - start) * 1000

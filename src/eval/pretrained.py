@@ -16,8 +16,10 @@ class PretrainedExtractor(Extractor):
         content_as_list: bool,
         prompt_variant: PromptVariant = "schema_examples",
         model_name: str = "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit",
-        max_seq_length: int = 1024,
+        max_seq_length: int = 4096,
     ):
+        from unsloth import FastLanguageModel
+
         from src.util import load_unsloth_model
 
         self.model, self.tokenizer = load_unsloth_model(
@@ -25,6 +27,7 @@ class PretrainedExtractor(Extractor):
             max_seq_length=max_seq_length,
             load_in_4bit=True,
         )
+        FastLanguageModel.for_inference(self.model)
         self.content_as_list = content_as_list
         self.prompt_variant = prompt_variant
 
@@ -48,7 +51,6 @@ class PretrainedExtractor(Extractor):
                 input_ids=input_ids,
                 max_new_tokens=512,
                 do_sample=False,
-                use_cache=False,
                 pad_token_id=self.tokenizer.eos_token_id,
             )
         latency = (time.perf_counter() - start) * 1000
