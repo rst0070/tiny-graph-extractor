@@ -1,28 +1,32 @@
-"""Merge the LoRA adapter into the base model and push it to the Hugging Face Hub."""
+"""Merge the LoRA adapter into the base model and push it to the Hugging Face Hub.
 
-import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
+Merging is done with the base still in 4-bit NF4 (the same precision used during
+SFT in src/train/sft.py), then dequantized to bf16 as part of the merge. This
+preserves training-time numerics: the merged weights equal what the forward
+pass actually computed during training, instead of (bf16 base + LoRA fit on a
+4-bit base), which would silently shift the model's output distribution.
+"""
 
-BASE_MODEL = "unsloth/Qwen3.5-0.8B"
+from unsloth import FastLanguageModel
+
 CHECKPOINT = "outputs/qwen3.5-0.8b-sft/step_20000"
 MERGED_DIR = "outputs/qwen3.5-0.8b-sft/step_20000-merged"
 REPO_ID = "rst0070/tiny-graph-extractor-qwen3.5-0.8b"
-DTYPE = torch.bfloat16
+MAX_SEQ_LENGTH = (
+    4096  # keep in sync with max_seq_length in config/qwen3.5-0.8b-sft.yaml
+)
 
 
 def main() -> None:
-    base = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL, dtype=DTYPE, low_cpu_mem_usage=True
+    model, tokenizer = FastLanguageModel.from_pretrained(
+        model_name=CHECKPOINT,
+        max_seq_length=MAX_SEQ_LENGTH,
+        load_in_4bit=True,
+        dtype=None,
     )
-    merged = PeftModel.from_pretrained(base, CHECKPOINT).merge_and_unload()
-    merged.save_pretrained(MERGED_DIR, safe_serialization=True)
 
-    tokenizer = AutoTokenizer.from_pretrained(CHECKPOINT)
-    tokenizer.save_pretrained(MERGED_DIR)
-
-    merged.push_to_hub(REPO_ID)
-    tokenizer.push_to_hub(REPO_ID)
+    model.save_pretrained_merged(MERGED_DIR, tokenizer, save_method="merged_16bit")
+    model.push_to_hub_merged(REPO_ID, tokenizer, save_method="merged_16bit")
 
 
 if __name__ == "__main__":
