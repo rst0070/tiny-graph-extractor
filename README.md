@@ -43,7 +43,7 @@ The model will be trained to output structured JSON:
 2. **Align target**: construct the SFT answer to deviate as little as possible from that observed output, while still being correct.
 3. **Train**: run SFT (QLoRA) against that aligned target.
   
-[Model on HF](https://huggingface.co/rst0070/tiny-graph-extractor-qwen3.5-0.8b).  
+[LoRA adapter on HF](https://huggingface.co/rst0070/tiny-graph-extractor-qwen3.5-0.8b-lora).  
 
 
 ## Experiment Design
