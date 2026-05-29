@@ -3,6 +3,8 @@
 import argparse
 import json
 
+from datasets import load_dataset as hf_load_dataset
+
 from src.eval.base import EvalReport, run_evaluation
 from src.eval.finetuned import FinetunedExtractor
 from src.eval.pretrained import PretrainedExtractor
@@ -24,6 +26,12 @@ def load_test_set(path: str) -> list[tuple[str, Graph]]:
     ]
 
 
+def load_validation_set(num_samples: int, seed: int = 42) -> list[tuple[str, Graph]]:
+    raw = hf_load_dataset("Babelscape/rebel-dataset", split="validation")
+    raw = raw.shuffle(seed=seed).select(range(min(num_samples, len(raw))))
+    return [(item["context"], Graph.from_rebel(item["triplets"])) for item in raw]
+
+
 def print_report(r: EvalReport) -> None:
     print(f"\nMethod: {r.method}")
     print(f"  Examples:        {r.n_examples}")
@@ -36,7 +44,22 @@ def print_report(r: EvalReport) -> None:
 
 def main():
     parser = argparse.ArgumentParser()
+
+    # source from Rebel valid set or file
+    parser.add_argument(
+        "--source",
+        choices=["file", "rebel-validation"],
+        default="file",
+        help="'file' loads --test-file; 'rebel-validation' loads the "
+        "Babelscape/rebel-dataset validation split.",
+    )
     parser.add_argument("--test-file", default="data/evaluation_set.json")
+    parser.add_argument(
+        "--num-validation-samples",
+        type=int,
+        default=100,
+        help="Number of examples to sample when --source=rebel-validation.",
+    )
     parser.add_argument(
         "--mode", choices=["pretrained", "finetuned"], required=True
     )
@@ -62,8 +85,12 @@ def main():
     parser.add_argument("--output", default="evaluation_results.json")
     args = parser.parse_args()
 
-    test_set = load_test_set(args.test_file)
-    print(f"Loaded {len(test_set)} test examples")
+    if args.source == "file":
+        test_set = load_test_set(args.test_file)
+        print(f"Loaded {len(test_set)} test examples from {args.test_file}")
+    else:
+        test_set = load_validation_set(args.num_validation_samples)
+        print(f"Loaded {len(test_set)} rebel-validation examples")
 
     if args.mode == "pretrained":
         extractor = PretrainedExtractor(
