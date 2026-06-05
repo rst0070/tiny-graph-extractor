@@ -1,7 +1,5 @@
 """Base Qwen extractor — no fine-tuning."""
 
-import time
-
 import torch
 
 from src.eval.base import Extractor, ExtractionResult
@@ -45,7 +43,6 @@ class PretrainedExtractor(Extractor):
         else:
             input_ids = inputs["input_ids"].to(self.model.device)
 
-        start = time.perf_counter()
         with torch.no_grad():
             outputs = self.model.generate(
                 input_ids=input_ids,
@@ -53,12 +50,10 @@ class PretrainedExtractor(Extractor):
                 do_sample=False,
                 pad_token_id=self.tokenizer.eos_token_id,
             )
-        latency = (time.perf_counter() - start) * 1000
 
         prompt_len = input_ids.shape[1]
         raw = self.tokenizer.decode(outputs[0][prompt_len:], skip_special_tokens=True)
         return ExtractionResult(
             graph=Graph.from_json(extract_json(raw)),
-            latency_ms=latency,
             raw_output=raw,
         )
