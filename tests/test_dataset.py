@@ -37,7 +37,7 @@ def test_sft_rebel_dataset_assistant_target_is_fenced_json(
     )
 
     item = ds[0]
-    assistant_ids = item["input_ids"][item["prompt_length"]:]
+    assistant_ids = item["input_ids"][item["prompt_length"] :]
     decoded = tokenizer.decode(assistant_ids, skip_special_tokens=True)
 
     assert "```json" in decoded
@@ -95,9 +95,7 @@ def test_sft_rebel_dataset_caches_items(tokenizer, tiny_rebel_dataset):
     assert first is second
 
 
-def test_grpo_rebel_dataset_returns_prompt_ids_and_graph(
-    tokenizer, tiny_rebel_dataset
-):
+def test_grpo_rebel_dataset_returns_prompt_ids_and_graph(tokenizer, tiny_rebel_dataset):
     ds = GRPORebelDataset(
         raw_dataset=tiny_rebel_dataset,
         tokenizer=tokenizer,

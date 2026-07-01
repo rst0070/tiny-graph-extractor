@@ -79,9 +79,7 @@ def test_build_messages_schema_examples_variant_inserts_few_shot_turns():
     )
 
     text = "Apple was founded by Steve Jobs."
-    msgs = build_messages(
-        text, content_as_list=False, prompt_variant="schema_examples"
-    )
+    msgs = build_messages(text, content_as_list=False, prompt_variant="schema_examples")
 
     n_few_shot = len(FEW_SHOT_EXAMPLES)
     # 1 system + N (user, assistant) + 1 final user

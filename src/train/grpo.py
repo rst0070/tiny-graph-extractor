@@ -78,10 +78,14 @@ def get_per_token_logprobs(
     log_probs = F.log_softmax(logits[0], dim=-1)
     response_ids = input_ids[response_start_idx:]
     response_logprobs = log_probs[response_start_idx - 1 : -1]
-    return response_logprobs.gather(dim=-1, index=response_ids.unsqueeze(-1)).squeeze(-1)
+    return response_logprobs.gather(dim=-1, index=response_ids.unsqueeze(-1)).squeeze(
+        -1
+    )
 
 
-def compute_ratio(new_logprobs: torch.Tensor, old_logprobs: torch.Tensor) -> torch.Tensor:
+def compute_ratio(
+    new_logprobs: torch.Tensor, old_logprobs: torch.Tensor
+) -> torch.Tensor:
     return torch.exp(new_logprobs - old_logprobs)
 
 

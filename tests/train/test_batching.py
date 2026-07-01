@@ -147,10 +147,7 @@ def test_trailing_partial_window_is_dropped():
     # Some batches may not belong to any window -- those are the dropped tail.
     assert examples_in_windows < n
     assert all(
-        sum(
-            len(b) for b in schedule.batches[w.start_batch : w.end_batch]
-        )
-        >= 12
+        sum(len(b) for b in schedule.batches[w.start_batch : w.end_batch]) >= 12
         for w in schedule.windows
     )
 
