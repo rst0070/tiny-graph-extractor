@@ -118,9 +118,9 @@ def test_few_shot_examples_have_valid_graphs():
         assert graph.relations, f"example {idx}: must have at least one relation"
         entities = set(graph.entities)
         for triplet in graph.relations:
-            assert triplet.head in entities, (
-                f"example {idx}: head {triplet.head!r} not in entities"
-            )
-            assert triplet.tail in entities, (
-                f"example {idx}: tail {triplet.tail!r} not in entities"
-            )
+            assert (
+                triplet.head in entities
+            ), f"example {idx}: head {triplet.head!r} not in entities"
+            assert (
+                triplet.tail in entities
+            ), f"example {idx}: tail {triplet.tail!r} not in entities"

@@ -79,14 +79,14 @@ def load_unsloth_model(
     if isinstance(tokenizer, ProcessorMixin):
         tokenizer = tokenizer.tokenizer
 
-    assert isinstance(model, PreTrainedModel), (
-        f"Model is {type(model)}, expected {PreTrainedModel}"
-    )
-    assert isinstance(tokenizer, PreTrainedTokenizerBase), (
-        f"Tokenizer is {type(tokenizer)}, expected {PreTrainedTokenizerBase}"
-    )
-    assert getattr(tokenizer, "chat_template", None) is not None, (
-        f"Tokenizer for {model_name} has no chat_template"
-    )
+    assert isinstance(
+        model, PreTrainedModel
+    ), f"Model is {type(model)}, expected {PreTrainedModel}"
+    assert isinstance(
+        tokenizer, PreTrainedTokenizerBase
+    ), f"Tokenizer is {type(tokenizer)}, expected {PreTrainedTokenizerBase}"
+    assert (
+        getattr(tokenizer, "chat_template", None) is not None
+    ), f"Tokenizer for {model_name} has no chat_template"
 
     return model, tokenizer
