@@ -114,9 +114,7 @@ class SFTTrainer(Trainer):
                 for _ in range(window.end_batch - window.start_batch):
                     batch = next(batch_iter)
                     window_examples += batch["input_ids"].shape[0]
-                    result = self._attempt_micro_step(
-                        batch, window.total_label_tokens
-                    )
+                    result = self._attempt_micro_step(batch, window.total_label_tokens)
                     if result is not None:
                         loss_value, tokens = result
                         window_loss += loss_value
@@ -164,7 +162,7 @@ class SFTTrainer(Trainer):
                     self._save_model_step(global_step)
 
             epoch_time = time.time() - epoch_start
-            print(f"\nEpoch {epoch+1}/{cfg.num_epochs} | Time: {epoch_time:.0f}s\n")
+            print(f"\nEpoch {epoch + 1}/{cfg.num_epochs} | Time: {epoch_time:.0f}s\n")
 
         self._save_model_step(global_step)
         if cfg.wandb_project:
@@ -174,9 +172,7 @@ class SFTTrainer(Trainer):
 
         return self.model, self.tokenizer
 
-    def _micro_step(
-        self, batch: dict, total_window_tokens: int
-    ) -> tuple[float, int]:
+    def _micro_step(self, batch: dict, total_window_tokens: int) -> tuple[float, int]:
         """One forward + backward with token-weighted loss. Returns
         (loss value for logging, label_tokens contributed)."""
         device = self.model.device

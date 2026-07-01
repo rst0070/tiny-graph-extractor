@@ -48,9 +48,9 @@ def test_no_batch_exceeds_token_budget_under_padded_cost():
 
     for batch in schedule.batches:
         padded_cost = len(batch) * max(total_lengths[i] for i in batch)
-        assert padded_cost <= token_budget, (
-            f"batch {batch} costs {padded_cost} > budget {token_budget}"
-        )
+        assert (
+            padded_cost <= token_budget
+        ), f"batch {batch} costs {padded_cost} > budget {token_budget}"
 
 
 def test_oversized_example_is_emitted_as_solo_batch():
@@ -71,9 +71,9 @@ def test_oversized_example_is_emitted_as_solo_batch():
     )
 
     solo_batches = [b for b in schedule.batches if b == [4]]
-    assert len(solo_batches) == 1, (
-        f"expected outlier index 4 as its own batch, got {schedule.batches}"
-    )
+    assert (
+        len(solo_batches) == 1
+    ), f"expected outlier index 4 as its own batch, got {schedule.batches}"
 
 
 def test_window_total_label_tokens_equals_sum_over_constituent_batches():
@@ -147,10 +147,7 @@ def test_trailing_partial_window_is_dropped():
     # Some batches may not belong to any window -- those are the dropped tail.
     assert examples_in_windows < n
     assert all(
-        sum(
-            len(b) for b in schedule.batches[w.start_batch : w.end_batch]
-        )
-        >= 12
+        sum(len(b) for b in schedule.batches[w.start_batch : w.end_batch]) >= 12
         for w in schedule.windows
     )
 

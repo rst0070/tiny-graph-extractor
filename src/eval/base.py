@@ -7,9 +7,9 @@ from src.util import compute_f1
 
 @dataclass(slots=True)
 class ExtractionResult:
-    graph: Graph | None     # None = parse failure
+    graph: Graph | None  # None = parse failure
     latency_ms: float
-    raw_output: str         # for debugging
+    raw_output: str  # for debugging
 
 
 @dataclass(slots=True)
@@ -24,8 +24,8 @@ class EvalItem:
 @dataclass(slots=True)
 class EvalReport:
     method: str
-    entity_f1: float          # mean across items
-    relation_f1: float        # mean across items
+    entity_f1: float  # mean across items
+    relation_f1: float  # mean across items
     avg_latency_ms: float
     p95_latency_ms: float
     n_examples: int

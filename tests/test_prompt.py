@@ -79,9 +79,7 @@ def test_build_messages_schema_examples_variant_inserts_few_shot_turns():
     )
 
     text = "Apple was founded by Steve Jobs."
-    msgs = build_messages(
-        text, content_as_list=False, prompt_variant="schema_examples"
-    )
+    msgs = build_messages(text, content_as_list=False, prompt_variant="schema_examples")
 
     n_few_shot = len(FEW_SHOT_EXAMPLES)
     # 1 system + N (user, assistant) + 1 final user
@@ -120,9 +118,9 @@ def test_few_shot_examples_have_valid_graphs():
         assert graph.relations, f"example {idx}: must have at least one relation"
         entities = set(graph.entities)
         for triplet in graph.relations:
-            assert triplet.head in entities, (
-                f"example {idx}: head {triplet.head!r} not in entities"
-            )
-            assert triplet.tail in entities, (
-                f"example {idx}: tail {triplet.tail!r} not in entities"
-            )
+            assert (
+                triplet.head in entities
+            ), f"example {idx}: head {triplet.head!r} not in entities"
+            assert (
+                triplet.tail in entities
+            ), f"example {idx}: tail {triplet.tail!r} not in entities"
