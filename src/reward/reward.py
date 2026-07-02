@@ -160,7 +160,7 @@ def compute_reward(
 
 class AlignScoreScorer:
     """Wraps the `alignscore` package behind the `NLIScorer` protocol so nothing
-    else in the codebase imports `alignscore` directly (see design doc 2.1)."""
+    else in the codebase imports `alignscore` directly."""
 
     def __init__(
         self,
