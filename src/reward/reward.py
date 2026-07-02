@@ -1,11 +1,3 @@
-"""
-Layered reward for GRPO training (issue #11 / docs/plan/26.07.02-reward-eval-redesign.md).
-
-L0 schema gate -> L1 deterministic penalties -> L2 NLI faithfulness + coverage ->
-anti-gaming guards, combined as a weighted sum. No REBEL/gold-relation-F1 term.
-Each layer is independently callable so `src/eval/*` can reuse them (Step 2, separate PR).
-"""
-
 import re
 
 from src.reward.type import NLIScorer, RewardWeights
@@ -134,11 +126,11 @@ def compute_reward(
     weights: RewardWeights | None = None,
 ) -> float:
     """
-    Score a model output string against the source text it was extracted from.
+    Score a model output string against the source text it was extracted from:
+    L0 schema gate -> L1 deterministic penalties -> L2 NLI faithfulness/coverage
+    -> anti-gaming guards, combined as a weighted sum.
 
-    Returns -1.0 on schema-gate failure (sentinel reward). Otherwise: weighted
-    sum of L1 deterministic penalties + L2 NLI faithfulness/coverage, minus
-    subtractive anti-gaming guards.
+    Returns -1.0 on schema-gate failure (sentinel reward).
     """
     pred = l0_schema_gate(pred_text)
     if pred is None:
