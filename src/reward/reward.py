@@ -4,6 +4,30 @@ from src.reward.type import NLIScorer, RewardWeights
 from src.type import Graph, Triplet
 
 
+class AlignScoreNLIScorer:
+    """Wraps the `alignscore` package behind the `NLIScorer` protocol so nothing
+    else in the codebase imports `alignscore` directly."""
+
+    def __init__(
+        self,
+        ckpt_path: str,
+        model: str = "roberta-large",
+        device: str = "cpu",
+    ) -> None:
+        from alignscore import AlignScore  # lazy: heavy optional dependency
+
+        self._scorer = AlignScore(
+            model=model,
+            batch_size=1,
+            device=device,
+            ckpt_path=ckpt_path,
+            evaluation_mode="nli_sp",
+        )
+
+    def score(self, premise: str, hypothesis: str) -> float:
+        return self._scorer.score(contexts=[premise], claims=[hypothesis])[0]
+
+
 def verbalize_triplet(t: Triplet) -> str:
     return f"{t.head} {t.relation} {t.tail}"
 
@@ -16,7 +40,7 @@ def _normalize(s: str) -> str:
     return " ".join(s.strip().lower().split())
 
 
-def _grounding_score(pred: Graph, source_text: str) -> float:
+def l1_grounding(pred: Graph, source_text: str) -> float:
     if not pred.relations:
         return 1.0
     source_norm = _normalize(source_text)
@@ -32,7 +56,7 @@ _CONJUNCTION_PATTERN = re.compile(r"\s+(and|or)\s+")
 _ATOMICITY_MAX_TOKENS = 6
 
 
-def _atomicity_score(pred: Graph) -> float:
+def l1_atomicity(pred: Graph) -> float:
     if not pred.relations:
         return 1.0
     atomic = 0
@@ -48,7 +72,7 @@ def _atomicity_score(pred: Graph) -> float:
     return atomic / len(pred.relations)
 
 
-def _consistency_score(pred: Graph) -> float:
+def l1_consistency(pred: Graph) -> float:
     if not pred.relations:
         return 1.0
     consistent = sum(
@@ -62,7 +86,7 @@ def _consistency_score(pred: Graph) -> float:
     return consistent / len(pred.relations)
 
 
-def _dedup_score(pred: Graph) -> float:
+def l1_dedup(pred: Graph) -> float:
     if not pred.relations:
         return 1.0
     normalized = [
@@ -71,15 +95,6 @@ def _dedup_score(pred: Graph) -> float:
     ]
     duplicate_count = len(normalized) - len(set(normalized))
     return 1.0 - (duplicate_count / len(normalized))
-
-
-def l1_penalties(pred: Graph, source_text: str) -> dict[str, float]:
-    return {
-        "grounding": _grounding_score(pred, source_text),
-        "atomicity": _atomicity_score(pred),
-        "consistency": _consistency_score(pred),
-        "dedup": _dedup_score(pred),
-    }
 
 
 def l2_faithfulness(pred: Graph, source_text: str, nli: NLIScorer) -> float:
@@ -112,7 +127,7 @@ def anti_gaming_guards(pred: Graph, weights: RewardWeights) -> float:
     else:
         length_penalty = 1.0
 
-    dup_ratio = 1.0 - _dedup_score(pred)
+    dup_ratio = 1.0 - l1_dedup(pred)
     dedup_penalty = max(0.0, dup_ratio - weights.dedup_penalty_threshold)
 
     return length_penalty + dedup_penalty
@@ -138,17 +153,15 @@ def compute_reward(
 
     w = weights or RewardWeights()
 
-    l1 = l1_penalties(pred, source_text)
+    l1_score = (
+        w.l1_grounding * l1_grounding(pred, source_text)
+        + w.l1_atomicity * l1_atomicity(pred)
+        + w.l1_consistency * l1_consistency(pred)
+        + w.l1_dedup * l1_dedup(pred)
+    )
     l2_faith = l2_faithfulness(pred, source_text, nli)
     l2_cov = l2_coverage(pred, source_text, nli, w)
     guard_penalty = anti_gaming_guards(pred, w)
-
-    l1_score = (
-        w.l1_grounding * l1["grounding"]
-        + w.l1_atomicity * l1["atomicity"]
-        + w.l1_consistency * l1["consistency"]
-        + w.l1_dedup * l1["dedup"]
-    )
 
     return (
         w.l1_weight * l1_score
@@ -156,27 +169,3 @@ def compute_reward(
         + w.l2_coverage_weight * l2_cov
         - w.guard_weight * guard_penalty
     )
-
-
-class AlignScoreScorer:
-    """Wraps the `alignscore` package behind the `NLIScorer` protocol so nothing
-    else in the codebase imports `alignscore` directly."""
-
-    def __init__(
-        self,
-        ckpt_path: str,
-        model: str = "roberta-large",
-        device: str = "cpu",
-    ) -> None:
-        from alignscore import AlignScore  # lazy: heavy optional dependency
-
-        self._scorer = AlignScore(
-            model=model,
-            batch_size=1,
-            device=device,
-            ckpt_path=ckpt_path,
-            evaluation_mode="nli_sp",
-        )
-
-    def score(self, premise: str, hypothesis: str) -> float:
-        return self._scorer.score(contexts=[premise], claims=[hypothesis])[0]

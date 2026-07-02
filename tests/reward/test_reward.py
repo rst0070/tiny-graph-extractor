@@ -4,7 +4,10 @@ from src.reward.reward import (
     anti_gaming_guards,
     compute_reward,
     l0_schema_gate,
-    l1_penalties,
+    l1_atomicity,
+    l1_consistency,
+    l1_dedup,
+    l1_grounding,
     l2_coverage,
     l2_faithfulness,
     verbalize_triplet,
@@ -48,7 +51,7 @@ def test_l0_schema_gate_malformed_or_missing_field_json_returns_none():
 def test_grounding_full_when_head_and_tail_in_source():
     pred = Graph(entities=[], relations=[Triplet("Apple", "founded_by", "Steve Jobs")])
     source = "Apple was founded by Steve Jobs in 1976."
-    assert l1_penalties(pred, source)["grounding"] == 1.0
+    assert l1_grounding(pred, source) == 1.0
 
 
 def test_grounding_partial_when_one_relation_not_grounded():
@@ -60,7 +63,7 @@ def test_grounding_partial_when_one_relation_not_grounded():
         ],
     )
     source = "Apple was founded by Steve Jobs."
-    assert l1_penalties(pred, source)["grounding"] == 0.5
+    assert l1_grounding(pred, source) == 0.5
 
 
 def test_grounding_is_case_and_whitespace_insensitive():
@@ -68,12 +71,12 @@ def test_grounding_is_case_and_whitespace_insensitive():
         entities=[], relations=[Triplet("apple", "founded_by", "steve   jobs")]
     )
     source = "APPLE was founded by Steve Jobs."
-    assert l1_penalties(pred, source)["grounding"] == 1.0
+    assert l1_grounding(pred, source) == 1.0
 
 
 def test_grounding_vacuous_true_on_empty_graph():
     pred = Graph(entities=[], relations=[])
-    assert l1_penalties(pred, "some text")["grounding"] == 1.0
+    assert l1_grounding(pred, "some text") == 1.0
 
 
 # --- L1: atomicity ---
@@ -87,7 +90,7 @@ def test_atomicity_flags_conjunction_relations():
             Triplet("C", "founded_by", "D"),
         ],
     )
-    assert l1_penalties(pred, "text")["atomicity"] == 0.5
+    assert l1_atomicity(pred) == 0.5
 
 
 def test_atomicity_flags_overlong_relation_strings():
@@ -97,12 +100,12 @@ def test_atomicity_flags_overlong_relation_strings():
             Triplet("A", "is the founder chief executive chairman president of", "B")
         ],
     )
-    assert l1_penalties(pred, "text")["atomicity"] == 0.0
+    assert l1_atomicity(pred) == 0.0
 
 
 def test_atomicity_vacuous_true_on_empty_graph():
     pred = Graph(entities=[], relations=[])
-    assert l1_penalties(pred, "text")["atomicity"] == 1.0
+    assert l1_atomicity(pred) == 1.0
 
 
 # --- L1: consistency ---
@@ -117,7 +120,7 @@ def test_consistency_flags_empty_and_self_referential_fields():
             Triplet("C", "relates_to", "D"),  # consistent
         ],
     )
-    assert l1_penalties(pred, "text")["consistency"] == pytest.approx(1 / 3)
+    assert l1_consistency(pred) == pytest.approx(1 / 3)
 
 
 # --- L1: dedup ---
@@ -132,7 +135,7 @@ def test_dedup_detects_exact_normalized_duplicates():
             Triplet("C", "relates_to", "D"),
         ],
     )
-    assert l1_penalties(pred, "text")["dedup"] == pytest.approx(2 / 3)
+    assert l1_dedup(pred) == pytest.approx(2 / 3)
 
 
 def test_dedup_no_duplicates_scores_one():
@@ -140,7 +143,7 @@ def test_dedup_no_duplicates_scores_one():
         entities=[],
         relations=[Triplet("A", "r", "B"), Triplet("C", "r", "D")],
     )
-    assert l1_penalties(pred, "text")["dedup"] == 1.0
+    assert l1_dedup(pred) == 1.0
 
 
 # --- L2: faithfulness ---
