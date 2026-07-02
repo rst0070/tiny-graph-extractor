@@ -11,20 +11,8 @@ import torch.nn.functional as F
 from peft.peft_model import PeftModelForCausalLM
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 
-from src.reward.reward import compute_reward
 from src.train.base import Trainer
 from src.train.config import GRPOConfig
-
-__all__ = [
-    "compute_reward",
-    "compute_group_advantages",
-    "get_per_token_logprobs",
-    "compute_ratio",
-    "clipped_surrogate",
-    "per_token_kl",
-    "grpo_loss",
-    "GRPOTrainer",
-]
 
 
 def compute_group_advantages(rewards: list[float]) -> torch.Tensor:
