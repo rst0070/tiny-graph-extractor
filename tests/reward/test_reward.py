@@ -12,11 +12,11 @@ from src.reward.reward import (
     l2_faithfulness,
     verbalize_triplet,
 )
-from src.reward.type import RewardWeights
+from src.reward.type import NLIScorer, RewardWeights
 from src.type import Graph, Triplet
 
 
-class FakeNLIScorer:
+class FakeNLIScorer(NLIScorer):
     """Fixed-return-value fake keyed by (premise, hypothesis); records calls."""
 
     def __init__(self, scores=None, default: float = 1.0):
@@ -34,15 +34,21 @@ class FakeNLIScorer:
 
 def test_l0_schema_gate_valid_json_returns_graph():
     graph = Graph(entities=["A"], relations=[])
-    assert l0_schema_gate(graph.to_json()) == graph
+    assert l0_schema_gate(graph.to_json()) == (graph, 0.0)
 
 
 def test_l0_schema_gate_malformed_or_missing_field_json_returns_none():
-    assert l0_schema_gate("not json at all") is None
-    assert l0_schema_gate("{broken") is None
-    assert l0_schema_gate("") is None
-    assert l0_schema_gate('{"entities": "not a list", "relations": []}') is None
-    assert l0_schema_gate('{"entities": [], "relations": [{"head": "A"}]}') is None
+    assert l0_schema_gate("not json at all") == (None, -1.0)
+    assert l0_schema_gate("{broken") == (None, -1.0)
+    assert l0_schema_gate("") == (None, -1.0)
+    assert l0_schema_gate('{"entities": "not a list", "relations": []}') == (
+        None,
+        -1.0,
+    )
+    assert l0_schema_gate('{"entities": [], "relations": [{"head": "A"}]}') == (
+        None,
+        -1.0,
+    )
 
 
 # --- L1: grounding ---

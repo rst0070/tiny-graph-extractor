@@ -1,9 +1,10 @@
-from typing import Protocol
+from abc import ABC, abstractmethod
 
 from pydantic import BaseModel
 
 
-class NLIScorer(Protocol):
+class NLIScorer(ABC):
+    @abstractmethod
     def score(self, premise: str, hypothesis: str) -> float: ...
 
 

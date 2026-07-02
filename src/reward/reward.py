@@ -4,7 +4,7 @@ from src.reward.type import NLIScorer, RewardWeights
 from src.type import Graph, Triplet
 
 
-class AlignScoreNLIScorer:
+class AlignScoreNLIScorer(NLIScorer):
     """Wraps the `alignscore` package behind the `NLIScorer` protocol so nothing
     else in the codebase imports `alignscore` directly."""
 
@@ -32,8 +32,12 @@ def verbalize_triplet(t: Triplet) -> str:
     return f"{t.head} {t.relation} {t.tail}"
 
 
-def l0_schema_gate(pred_text: str) -> Graph | None:
-    return Graph.from_json(pred_text)
+def l0_schema_gate(pred_text: str) -> tuple[Graph | None, float]:
+    """Reject predictions that aren't valid Graph JSON before any scoring runs."""
+    pred = Graph.from_json(pred_text)
+    if pred is None:
+        return None, -1.0
+    return pred, 0.0
 
 
 def _normalize(s: str) -> str:
@@ -41,6 +45,7 @@ def _normalize(s: str) -> str:
 
 
 def l1_grounding(pred: Graph, source_text: str) -> float:
+    """Reward relations whose head/tail entities are traceable to the source text."""
     if not pred.relations:
         return 1.0
     source_norm = _normalize(source_text)
@@ -57,6 +62,7 @@ _ATOMICITY_MAX_TOKENS = 6
 
 
 def l1_atomicity(pred: Graph) -> float:
+    """Reward relations that express a single atomic fact rather than a compound claim."""
     if not pred.relations:
         return 1.0
     atomic = 0
@@ -73,6 +79,7 @@ def l1_atomicity(pred: Graph) -> float:
 
 
 def l1_consistency(pred: Graph) -> float:
+    """Reward relations that are well-formed and non-trivial."""
     if not pred.relations:
         return 1.0
     consistent = sum(
@@ -87,6 +94,7 @@ def l1_consistency(pred: Graph) -> float:
 
 
 def l1_dedup(pred: Graph) -> float:
+    """Penalize relations extracted more than once."""
     if not pred.relations:
         return 1.0
     normalized = [
@@ -98,6 +106,7 @@ def l1_dedup(pred: Graph) -> float:
 
 
 def l2_faithfulness(pred: Graph, source_text: str, nli: NLIScorer) -> float:
+    """Score how well each relation is entailed by the source text via NLI."""
     if not pred.relations:
         return 0.0
     scores = [nli.score(source_text, verbalize_triplet(r)) for r in pred.relations]
@@ -107,6 +116,7 @@ def l2_faithfulness(pred: Graph, source_text: str, nli: NLIScorer) -> float:
 def l2_coverage(
     pred: Graph, source_text: str, nli: NLIScorer, weights: RewardWeights
 ) -> float:
+    """Reward extracting enough distinct, faithful facts, up to a target count."""
     if not pred.relations:
         return 0.0
     n_accepted = sum(
@@ -147,9 +157,9 @@ def compute_reward(
 
     Returns -1.0 on schema-gate failure (sentinel reward).
     """
-    pred = l0_schema_gate(pred_text)
+    pred, l0_score = l0_schema_gate(pred_text)
     if pred is None:
-        return -1.0
+        return l0_score
 
     w = weights or RewardWeights()
 
