@@ -2,6 +2,8 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from src.reward.type import RewardWeights
+
 
 class BaseTrainerConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -30,17 +32,6 @@ class SFTConfig(BaseTrainerConfig):
     pass
 
 
-class RewardWeights(BaseModel):
-    """Per-component weights used by GRPO's reward function."""
-
-    ent_precision: float = 0.3
-    ent_recall: float = 0.7
-    rel_precision: float = 0.3
-    rel_recall: float = 0.7
-    ent_score: float = 0.4
-    rel_score: float = 0.6
-
-
 class GRPOConfig(BaseTrainerConfig):
     beta: float = 0.04
     epsilon: float = 0.2
@@ -48,3 +39,5 @@ class GRPOConfig(BaseTrainerConfig):
     temperature: float = 0.7
     max_new_tokens: int = 512
     reward_weights: RewardWeights = Field(default_factory=RewardWeights)
+    nli_ckpt_path: Optional[str] = None
+    nli_ckpt_path_large: Optional[str] = None
