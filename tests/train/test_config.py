@@ -73,8 +73,6 @@ def test_grpo_config_has_grpo_specific_defaults():
     assert cfg.max_new_tokens == 512
     assert isinstance(cfg.reward_weights, RewardWeights)
     assert cfg.reward_weights.l2_faithfulness_weight == 0.5
-    assert cfg.nli_ckpt_path is None
-    assert cfg.nli_ckpt_path_large is None
 
 
 def test_grpo_config_accepts_reward_weights_override():
@@ -82,12 +80,10 @@ def test_grpo_config_accepts_reward_weights_override():
         **VALID_SFT_DICT,
         beta=0.1,
         reward_weights={"l1_weight": 0.5, "l2_faithfulness_weight": 0.3},
-        nli_ckpt_path="/tmp/alignscore-base.ckpt",
     )
 
     assert cfg.beta == 0.1
     assert cfg.reward_weights.l1_weight == 0.5
     assert cfg.reward_weights.l2_faithfulness_weight == 0.3
-    assert cfg.nli_ckpt_path == "/tmp/alignscore-base.ckpt"
     # Untouched defaults
     assert cfg.reward_weights.l2_coverage_weight == 0.2

@@ -1,31 +1,64 @@
 import re
 
+import torch
+from transformers import (
+    AutoConfig,
+    AutoModelForSequenceClassification,
+    AutoTokenizer,
+)
+
 from src.reward.type import NLIScorer, RewardWeights
 from src.type import Graph, Triplet
 
 
-class AlignScoreNLIScorer(NLIScorer):
-    """Wraps the `alignscore` package behind the `NLIScorer` protocol so nothing
-    else in the codebase imports `alignscore` directly."""
+class DeBERTaNLIScorer(NLIScorer):
+    """
+    A 2-class classifier (positive/consistent vs negative/inconsistent).
+    the score is the positive-class probability (softmax index 1).
 
-    def __init__(
-        self,
-        ckpt_path: str,
-        model: str = "roberta-large",
-        device: str = "cpu",
-    ) -> None:
-        from alignscore import AlignScore  # lazy: heavy optional dependency
+    Both texts go into a single FLAN-style prompt, matching the inference design by FactCG.
+    Reference:
+    - https://github.com/derenlei/FactCG/blob/main/factcg/utils.py
+    - https://github.com/google-research/FLAN/blob/main/flan/templates.py
+    """
 
-        self._scorer = AlignScore(
-            model=model,
-            batch_size=1,
-            device=device,
-            ckpt_path=ckpt_path,
-            evaluation_mode="nli_sp",
+    MODEL_ID = "yaxili96/FactCG-DeBERTa-v3-Large"
+
+    _INSTRUCTION_TEMPLATE = (
+        "{text_a}\n\nChoose your answer: based on the paragraph above can we "
+        'conclude that "{text_b}"?\n\nOPTIONS:\n- Yes\n- No\nI think the answer is '
+    )
+
+    def __init__(self, device: str | None = None, max_length: int = 2048) -> None:
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.max_length = max_length
+
+        config = AutoConfig.from_pretrained(
+            self.MODEL_ID, num_labels=2, finetuning_task="text-classification"
+        )
+        config.problem_type = "single_label_classification"
+
+        self._tokenizer = AutoTokenizer.from_pretrained(self.MODEL_ID, use_fast=True)
+        self._model = (
+            AutoModelForSequenceClassification.from_pretrained(
+                self.MODEL_ID, config=config
+            )
+            .to(self.device)
+            .eval()
         )
 
     def score(self, premise: str, hypothesis: str) -> float:
-        return self._scorer.score(contexts=[premise], claims=[hypothesis])[0]
+        prompt = self._INSTRUCTION_TEMPLATE.format(text_a=premise, text_b=hypothesis)
+        inputs = self._tokenizer(
+            prompt,
+            max_length=self.max_length,
+            return_tensors="pt",
+        ).to(self.device)
+
+        with torch.no_grad():
+            logits = self._model(**inputs).logits
+        # Index 1 == "Yes" == consistent. Index 0 would give the opposite score.
+        return torch.softmax(logits, dim=-1)[0, 1].item()
 
 
 def verbalize_triplet(t: Triplet) -> str:

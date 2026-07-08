@@ -39,5 +39,3 @@ class GRPOConfig(BaseTrainerConfig):
     temperature: float = 0.7
     max_new_tokens: int = 512
     reward_weights: RewardWeights = Field(default_factory=RewardWeights)
-    nli_ckpt_path: Optional[str] = None
-    nli_ckpt_path_large: Optional[str] = None
