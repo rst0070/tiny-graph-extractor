@@ -12,41 +12,7 @@ from peft.peft_model import PeftModelForCausalLM
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 
 from src.train.base import Trainer
-from src.train.config import GRPOConfig, RewardWeights
-from src.type import Graph
-
-
-def compute_reward(
-    pred_text: str,
-    gold: Graph,
-    weights: RewardWeights | None = None,
-) -> float:
-    """
-    Score a model output string against the gold Graph.
-
-    Returns -1.0 on parse failure (sentinel reward).
-    Otherwise: weighted combination of entity F1 and relation F1 components.
-    """
-    pred = Graph.from_json(pred_text)
-    if pred is None:
-        return -1.0
-
-    w = weights or RewardWeights()
-
-    pred_ents = set(pred.entities)
-    gold_ents = set(gold.entities)
-    ent_precision = len(pred_ents & gold_ents) / len(pred_ents) if pred_ents else 1.0
-    ent_recall = len(pred_ents & gold_ents) / len(gold_ents) if gold_ents else 1.0
-
-    pred_rels = set((r.head, r.relation, r.tail) for r in pred.relations)
-    gold_rels = set((r.head, r.relation, r.tail) for r in gold.relations)
-    rel_precision = len(pred_rels & gold_rels) / len(pred_rels) if pred_rels else 1.0
-    rel_recall = len(pred_rels & gold_rels) / len(gold_rels) if gold_rels else 1.0
-
-    ent_score = w.ent_precision * ent_precision + w.ent_recall * ent_recall
-    rel_score = w.rel_precision * rel_precision + w.rel_recall * rel_recall
-
-    return w.ent_score * ent_score + w.rel_score * rel_score
+from src.train.config import GRPOConfig
 
 
 def compute_group_advantages(rewards: list[float]) -> torch.Tensor:
