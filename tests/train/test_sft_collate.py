@@ -45,6 +45,6 @@ def test_sft_collate_labels_mask_prompt_and_padding():
     result = sft_collate(batch, pad_token_id=0)
 
     assert result["labels"].tolist() == [
-        [-100, -100, 20, 21],   # prompt masked, assistant visible
-        [-100, 22, 23, -100],   # prompt masked, assistant visible, padding masked
+        [-100, -100, 20, 21],  # prompt masked, assistant visible
+        [-100, 22, 23, -100],  # prompt masked, assistant visible, padding masked
     ]

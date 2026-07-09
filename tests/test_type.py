@@ -44,9 +44,7 @@ def test_graph_from_json_returns_none_on_malformed_json():
 
 def test_graph_from_json_returns_none_on_missing_keys():
     assert Graph.from_json('{"entities": ["Apple"]}') is None  # missing relations
-    assert (
-        Graph.from_json('{"relations": []}') is None
-    )  # missing entities
+    assert Graph.from_json('{"relations": []}') is None  # missing entities
     assert Graph.from_json("{}") is None
 
 
@@ -55,15 +53,11 @@ def test_graph_from_json_returns_none_on_wrong_types():
     assert Graph.from_json('{"entities": "Apple", "relations": []}') is None
     # relation item missing a key
     assert (
-        Graph.from_json(
-            '{"entities": [], "relations": [{"head": "A", "tail": "B"}]}'
-        )
+        Graph.from_json('{"entities": [], "relations": [{"head": "A", "tail": "B"}]}')
         is None
     )
     # relations not iterable of dicts
-    assert (
-        Graph.from_json('{"entities": [], "relations": "nope"}') is None
-    )
+    assert Graph.from_json('{"entities": [], "relations": "nope"}') is None
 
 
 def test_graph_to_json_roundtrips_through_from_json():

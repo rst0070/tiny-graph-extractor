@@ -20,6 +20,8 @@ def print_report(r: EvalReport) -> None:
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--test-file", default="data/evaluation_set.json")
+    parser.add_argument("--mode", choices=["pretrained", "finetuned"], required=True)
     parser.add_argument(
         "--predictions",
         default="predictions.jsonl",

@@ -18,14 +18,14 @@ import random
 
 @dataclass(frozen=True, slots=True)
 class MacroWindow:
-    start_batch: int           # inclusive
-    end_batch: int             # exclusive
-    total_label_tokens: int    # T_w -- sum of label_lengths over batches in the window
+    start_batch: int  # inclusive
+    end_batch: int  # exclusive
+    total_label_tokens: int  # T_w -- sum of label_lengths over batches in the window
 
 
 @dataclass(frozen=True, slots=True)
 class EpochSchedule:
-    batches: list[list[int]]   # batches[i] = dataset indices for batch i
+    batches: list[list[int]]  # batches[i] = dataset indices for batch i
     windows: list[MacroWindow]
 
 

@@ -114,7 +114,9 @@ def build_messages(
     prompt_variant: PromptVariant = "minimal",
     assistant_response: str | None = None,
 ) -> list[dict]:
-    system = SYSTEM_PROMPT_MINIMAL if prompt_variant == "minimal" else SYSTEM_PROMPT_SCHEMA
+    system = (
+        SYSTEM_PROMPT_MINIMAL if prompt_variant == "minimal" else SYSTEM_PROMPT_SCHEMA
+    )
     messages: list[dict] = [
         {"role": "system", "content": _wrap(system, content_as_list)},
     ]

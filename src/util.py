@@ -21,7 +21,6 @@ def extract_json(text: str) -> str:
     return text
 
 
-
 def _set_f1(predicted: set, gold: set) -> F1Metrics:
     """
     Precision / recall / F1 between two sets.
