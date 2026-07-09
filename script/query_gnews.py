@@ -6,9 +6,7 @@ from pathlib import Path
 
 from sqlalchemy import create_engine, text
 
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL"
-)
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
 OUTPUT_PATH = Path("data/evaluation_set_2.json")
 
@@ -30,8 +28,7 @@ def main() -> None:
     engine = create_engine(DATABASE_URL)
     with engine.connect() as conn:
         items = [
-            {"text": row.en_description, "answer": {}}
-            for row in conn.execute(QUERY)
+            {"text": row.en_description, "answer": {}} for row in conn.execute(QUERY)
         ]
 
     OUTPUT_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=4))
