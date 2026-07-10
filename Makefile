@@ -9,44 +9,80 @@ train-sft-0.8:
 
 eval-0.5:
 	python \
-	  -m script.run_evaluation \
+	  -m script.run_inference \
 	  --test-file data/evaluation_set.json \
 	  --mode pretrained \
 	  --model-name unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit \
 	  --no-content-as-list \
 	  --prompt-variant minimal \
+	  --predictions-out outputs/eval/qwen2.5-0.5b-pretrained-minimal.jsonl
+	python \
+	  -m script.run_evaluation \
+	  --predictions outputs/eval/qwen2.5-0.5b-pretrained-minimal.jsonl \
+	  --method pretrained:Qwen2.5-0.5B:minimal \
 	  --output outputs/eval/qwen2.5-0.5b-pretrained-minimal.json
 
 eval-0.8:
 	python \
-	  -m script.run_evaluation \
+	  -m script.run_inference \
 	  --test-file data/evaluation_set.json \
 	  --mode pretrained \
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --content-as-list \
 	  --prompt-variant minimal \
+	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-minimal.jsonl
+	python \
+	  -m script.run_evaluation \
+	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-minimal.jsonl \
+	  --method pretrained:Qwen3.5-0.8B:minimal \
 	  --output outputs/eval/qwen3.5-0.8b-pretrained-minimal.json
 
 eval-0.8-schema-examples:
 	python \
-	  -m script.run_evaluation \
+	  -m script.run_inference \
 	  --test-file data/evaluation_set.json \
 	  --mode pretrained \
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --content-as-list \
 	  --prompt-variant schema_examples \
+	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-schema-examples.jsonl
+	python \
+	  -m script.run_evaluation \
+	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-schema-examples.jsonl \
+	  --method pretrained:Qwen3.5-0.8B:schema_examples \
 	  --output outputs/eval/qwen3.5-0.8b-pretrained-schema-examples.json
 
 eval-0.8-finetuned-step20000:
 	python \
-	  -m script.run_evaluation \
+	  -m script.run_inference \
 	  --test-file data/evaluation_set.json \
 	  --mode finetuned \
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --adapter-path outputs/qwen3.5-0.8b-sft/step_20000 \
 	  --content-as-list \
 	  --prompt-variant minimal \
+	  --predictions-out outputs/eval/qwen3.5-0.8b-sft-step20000-minimal.jsonl
+	python \
+	  -m script.run_evaluation \
+	  --predictions outputs/eval/qwen3.5-0.8b-sft-step20000-minimal.jsonl \
+	  --method finetuned:step_20000:minimal \
 	  --output outputs/eval/qwen3.5-0.8b-sft-step20000-minimal.json
+
+eval-0.8-finetuned-step20000-validation:
+	python \
+	  -m script.run_inference \
+	  --source rebel-validation \
+	  --mode finetuned \
+	  --model-name unsloth/Qwen3.5-0.8B \
+	  --adapter-path outputs/qwen3.5-0.8b-sft/step_20000 \
+	  --content-as-list \
+	  --prompt-variant minimal \
+	  --predictions-out outputs/eval/qwen3.5-0.8b-sft-step20000-minimal-validation.jsonl
+	python \
+	  -m script.run_evaluation \
+	  --predictions outputs/eval/qwen3.5-0.8b-sft-step20000-minimal-validation.jsonl \
+	  --method finetuned:step_20000:minimal:validation \
+	  --output outputs/eval/qwen3.5-0.8b-sft-step20000-minimal-validation.json
 
 test:
 	pytest tests/

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tiny Entity Extractor — SFT Diagnosis &amp; Plan</title>
+<style>
+  :root {
+    --bg:#0f1117; --panel:#181b24; --panel-2:#1f2330; --border:#2a2f3d;
+    --text:#e6e8ef; --muted:#9aa3b2; --accent:#6ea8fe; --good:#4ade80;
+    --bad:#f87171; --warn:#fbbf24; --gold:#c084fc;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { padding:40px 24px 26px; text-align:center;
+    background:radial-gradient(ellipse at top,#1c2230 0%,var(--bg) 70%); border-bottom:1px solid var(--border); }
+  header h1 { margin:0 0 6px; font-size:27px; letter-spacing:-.5px; }
+  header p { margin:3px 0; color:var(--muted); font-size:14px; }
+  .wrap { max-width:940px; margin:0 auto; padding:0 24px 70px; }
+
+  .tldr { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:30px 0; }
+  .tldr .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .tldr .sym { font-size:12px; color:var(--bad); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+  .tldr .root { font-size:13.5px; margin-top:7px; }
+  .tldr .tag { font-size:11.5px; color:var(--muted); margin-top:9px; }
+
+  section { margin:40px 0; }
+  h2 { font-size:20px; margin:0 0 4px; display:flex; align-items:center; gap:10px; }
+  h2 .num { background:var(--accent); color:#0b1020; width:28px; height:28px; border-radius:8px;
+    display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex:none; }
+  h2 .sev { font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:20px; margin-left:auto; }
+  .sev.high { background:#3a1518; color:var(--bad); }
+  .sev.med  { background:#3a3015; color:var(--warn); }
+  .sev.ok   { background:#14321c; color:var(--good); }
+  .lead { color:var(--muted); margin:2px 0 14px; padding-left:38px; font-size:14px; }
+  .lead.flush { padding-left:0; }
+
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:12px 0; }
+  .panel h3 { margin:0 0 8px; font-size:14px; color:var(--accent); }
+
+  code,pre,.mono { font-family:var(--mono); }
+  pre { background:#0b0d13; border:1px solid var(--border); border-radius:8px; padding:12px;
+    overflow-x:auto; font-size:12px; margin:8px 0; color:#d7dbe6; }
+  .inline { background:#0b0d13; border:1px solid var(--border); border-radius:5px; padding:1px 6px; font-size:12px; }
+
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cmp.one { grid-template-columns:1fr; }
+  .col { background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .col .h { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:7px; }
+  .col.text .h { color:var(--muted); } .col.gold .h { color:var(--gold); }
+  .col.bad .h { color:var(--bad); } .col.good .h { color:var(--good); }
+  .quote { font-style:italic; color:#cdd3e0; border-left:3px solid var(--accent); padding-left:11px; margin:6px 0; font-size:13px; }
+  .sm { font-size:12px; color:var(--muted); margin:4px 0 0; }
+
+  ul.tight { margin:6px 0; padding-left:20px; font-size:13.5px; }
+  ul.tight li { margin:4px 0; }
+
+  .dup { background:rgba(248,113,113,.18); border-radius:3px; padding:0 3px; }
+  .miss { background:rgba(251,191,36,.18); border-radius:3px; padding:0 3px; }
+  .halluc { background:rgba(192,132,252,.20); border-radius:3px; padding:0 3px; }
+
+  .flow { display:flex; align-items:stretch; flex-wrap:wrap; margin:16px 0; }
+  .flow .step { flex:1; min-width:140px; background:var(--panel); border:1px solid var(--border);
+    border-radius:10px; padding:12px; text-align:center; }
+  .flow .step .t { font-size:12.5px; font-weight:700; }
+  .flow .step .d { font-size:11px; color:var(--muted); margin-top:3px; }
+  .flow .step.leak { border-color:var(--bad); } .flow .step.leak .t { color:var(--bad); }
+  .flow .arrow { display:flex; align-items:center; color:var(--muted); font-size:20px; padding:0 5px; }
+  .badge { display:inline-block; font-size:10.5px; padding:2px 7px; border-radius:5px; margin-left:5px; }
+  .badge.f { background:#3a1518; color:var(--bad); }
+
+  .bars { margin:10px 0; }
+  .bar-row { display:flex; align-items:center; gap:12px; margin:6px 0; font-size:12.5px; }
+  .bar-row .lbl { width:155px; flex:none; color:var(--muted); }
+  .bar-row .track { flex:1; background:#0b0d13; border-radius:5px; height:22px; overflow:hidden; border:1px solid var(--border); }
+  .bar-row .fill { height:100%; display:flex; align-items:center; padding-left:8px; font-size:11px;
+    color:#0b1020; font-weight:700; white-space:nowrap; }
+  .fill.train { background:linear-gradient(90deg,#4ade80,#22c55e); }
+  .fill.eval { background:linear-gradient(90deg,#f87171,#ef4444); color:#fff; }
+  .fill.fmt  { background:linear-gradient(90deg,#64748b,#475569); color:#fff; }
+  .fill.ent  { background:linear-gradient(90deg,#6ea8fe,#3b82f6); color:#fff; }
+  .fill.rel  { background:linear-gradient(90deg,#c084fc,#a855f7); color:#fff; }
+
+  /* decision cards */
+  .decide { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .dcard { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .dcard .q { font-size:14px; font-weight:700; }
+  .dcard .a { font-size:13px; color:var(--good); font-weight:700; margin:6px 0 8px; }
+  .dcard .a.warn { color:var(--warn); }
+
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13px; }
+  th,td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; }
+  tr td:first-child { font-weight:700; color:var(--accent); width:30px; }
+  .eff { font-size:10.5px; padding:2px 8px; border-radius:5px; font-weight:700; }
+  .eff.low { background:#14321c; color:var(--good); }
+  .eff.med { background:#3a3015; color:var(--warn); }
+  .eff.high{ background:#3a1518; color:var(--bad); }
+  .fixes { color:var(--muted); font-family:var(--mono); font-size:11.5px; }
+
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:26px; border-top:1px solid var(--border); }
+  code { font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SFT Diagnosis &amp; Training Plan</h1>
+  <p>Qwen3.5-0.8B (LoRA) · knowledge-graph extraction · trained on REBEL</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tldr">
+    <div class="card"><div class="sym">Symptom A</div><div class="root">Model repeats the same relations many times.</div><div class="tag">→ #2</div></div>
+    <div class="card"><div class="sym">Symptom B</div><div class="root">SFT items lack context ("He…"); subject is in the title column.</div><div class="tag">→ #1</div></div>
+    <div class="card"><div class="sym">Hidden</div><div class="root">Gold is sparse &amp; noisy; loss/metric/decoding all mask it.</div><div class="tag">→ #3 #5 #7</div></div>
+  </div>
+  <p class="lead flush">Nearly everything traces to <b>how REBEL is consumed in <span class="inline">src/dataset.py → Graph.from_rebel</span></b>, amplified by greedy decoding + exact-match F1. Low train loss hides it (#7).</p>
+
+  <!-- 1 -->
+  <section>
+    <h2><span class="num">1</span> The "he…" problem <span class="sev high">HIGH</span></h2>
+    <p class="lead">REBEL is sentence-level but its triples were aligned against the whole abstract; entities are reverse-engineered from relations.</p>
+    <div class="cmp">
+      <div class="col bad">
+        <div class="h">(a) lost context — item 722</div>
+        <div class="quote"><span class="halluc">"He"</span> was the second Swedish national manager … qualified the Swedish national football team for the FIFA World Cup in Mexico 1970.</div>
+        <p class="sm">Subject named only in the dropped <b>title</b> (<span class="inline">dataset.py:62</span> uses <code>context</code> only). Gold drops the manager → model learns to ignore the subject.</p>
+      </div>
+      <div class="col bad">
+        <div class="h">(b) entities derived, not annotated — item 2526</div>
+        <div class="quote"><span class="miss">Abacetus bipunctatus</span> is a species of ground beetle in subfamily Pterostichinae.</div>
+        <pre>entities = set(heads + tails)   <span style="color:var(--muted)"># type.py:64</span>
+gold: (Pterostichinae, parent taxon, ground beetle)</pre>
+        <p class="sm">The subject isn't a relation endpoint → not even an entity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2><span class="num">2</span> Repetition &amp; graph blow-up <span class="sev high">HIGH</span></h2>
+    <p class="lead">Duplicates are verbatim replays — an n-gram loop with three compounding causes.</p>
+    <div class="cmp">
+      <div class="col bad">
+        <div class="h">symptom — Apple output</div>
+        <pre>(Apple, founded by, Steve Jobs)
+(Apple, founded by, Steve Wozniak)
+(Apple, founded by, Ronald Wayne)
+(Apple, inception, 1976)
+<span class="dup">↑ all 4 emitted again, verbatim</span></pre>
+        <p class="sm">Tesla: 3 relations ×3.</p>
+      </div>
+      <div class="col bad">
+        <div class="h">(c) symmetric / cross-product spam</div>
+        <pre>(Cleopatra, spouse, Julius Caesar)
+(Cleopatra, spouse, Mark Antony)
+<span class="halluc">(Julius Caesar, spouse, Mark Antony) ← invented</span></pre>
+        <p class="sm">REBEL stores both directions → model emits near-complete graphs among all entities.</p>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span class="lbl">(a) train target len</span><div class="track"><div class="fill train" style="width:28%">1–4 relations</div></div></div>
+      <div class="bar-row"><span class="lbl">(a) eval input needs</span><div class="track"><div class="fill eval" style="width:90%">8–12 relations</div></div></div>
+    </div>
+    <p class="sm">(a) model never saw long outputs → loops once its short pattern is exhausted but EOS hasn't fired. (b) greedy decode, <b>no</b> <code>repetition_penalty</code>/<code>no_repeat_ngram_size</code> (<span class="inline">finetuned.py:53</span>).</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2><span class="num">3</span> Noisy &amp; sparse gold <span class="sev high">HIGH</span></h2>
+    <p class="lead">Distant supervision (Wikidata) → incomplete and sometimes wrong.</p>
+    <div class="cmp">
+      <div class="col bad"><div class="h">item 4860 — wrong</div><pre>gold: (XPath, part of, XSLT)</pre><p class="sm">False — sibling W3C standards.</p></div>
+      <div class="col bad"><div class="h">item 2038 — not in text</div><pre>"based in Linköping, Östergötland"
+gold: (Östergötland, capital, Linköping)</pre><p class="sm">"capital" is from Wikidata → teaches hallucination; recall capped.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 + 5 compact -->
+  <section>
+    <h2><span class="num">4·5</span> Distribution shift &amp; blind metrics <span class="sev med">MEDIUM</span></h2>
+    <div class="cmp">
+      <div class="col text"><div class="h">#4 train vs eval</div><p class="sm">Train = terse single sentences, niche topics, ≤4 triples. Eval = clean fact-dense paragraphs, famous entities. Eval is essentially <b>out-of-distribution</b>.</p></div>
+      <div class="col text"><div class="h">#5 metric hides it</div><p class="sm">Exact-string set-F1 (<span class="inline">util.py</span>): no credit for synonyms (<code>country</code> vs <code>country of citizenship</code>); set-based ⇒ <b>duplication is invisible</b>. Report dedup-rate + output length.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 NEW: loss curve -->
+  <section>
+    <h2><span class="num">7</span> Low train loss is misleading <span class="sev high">KEY</span></h2>
+    <p class="lead">Loss fell 0.86→0.02 in the first ~10% then flatlined. That measures <b>format</b>, not the task.</p>
+    <div class="panel">
+      <h3>Where the loss budget goes</h3>
+      <div class="bars">
+        <div class="bar-row"><span class="lbl">structural boilerplate</span><div class="track"><div class="fill fmt" style="width:75%">trivial — fixed template</div></div></div>
+        <div class="bar-row"><span class="lbl">entity strings</span><div class="track"><div class="fill ent" style="width:20%">easy — copy from input</div></div></div>
+        <div class="bar-row"><span class="lbl">relation labels</span><div class="track"><div class="fill rel" style="width:8%">hard — small share</div></div></div>
+      </div>
+      <p class="sm">Aggregate token CE is dominated by <code>{…"entities"…"head"…"relation"…"tail"…}</code> + copied entity spans. Both saturate fast. The genuinely hard part — relation semantics — is too small a token share to move the mean. <b>So 0.02 loss coexists with the bad eval you saw.</b></p>
+    </div>
+    <div class="cmp">
+      <div class="col good">
+        <div class="h">✓ your instinct is right</div>
+        <p class="sm">You don't need 3.13M samples. Format + copy are learned in a few thousand items; the knee is far below 3.13M.</p>
+      </div>
+      <div class="col bad">
+        <div class="h">✗ but not from this curve</div>
+        <p class="sm">Size by a held-out <b>eval-F1-vs-size</b> ablation, not train loss. Loss is blind to the long-tail relations that exact extraction needs.</p>
+      </div>
+    </div>
+    <ul class="tight">
+      <li><b>Trap:</b> uniform <code>shuffle().select(N)</code> drops rare relations when N is small; loss never notices. <b>Stratify/balance by relation type.</b></li>
+      <li><b>Spikes to 0.2–0.3 are signal, not a batching bug.</b> The token-weighting in <span class="inline">sft.py:196</span> is correct; spikes are hard / <b>noisy-gold</b> targets. Dump per-example loss → free detector for #3's bad triples.</li>
+    </ul>
+  </section>
+
+  <!-- STRATEGY -->
+  <section>
+    <h2><span class="num">⮕</span> Training-strategy decisions</h2>
+    <div class="decide">
+      <div class="dcard">
+        <div class="q">Continue v0, or train fresh?</div>
+        <div class="a">→ Train FRESH</div>
+        <ul class="tight">
+          <li>You must <b>unlearn</b> dup/cross-product priors, not extend them.</li>
+          <li>Data distribution changes (title-merge, dedup, filter) — it's a correction, not a superset.</li>
+          <li>LoRA is cheap (~30–40 min) → no saving from warm start. Keep v0 as a clean baseline.</li>
+        </ul>
+      </div>
+      <div class="dcard">
+        <div class="q">GRPO now, or stay on SFT?</div>
+        <div class="a warn">→ SFT now, GRPO later</div>
+        <ul class="tight">
+          <li>RL needs a competent base; parse-fail reward = noisy gradient.</li>
+          <li>RL <b>amplifies</b> noisy gold (#3) → would hurt recall. SFT averages noise out.</li>
+          <li><span class="inline">GRPOTrainer.train()</span> = <code>NotImplementedError</code>; loop not built.</li>
+          <li><b>Long-input handling is an SFT data change</b> — RL can't teach a distribution SFT never saw.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section>
+    <h2 style="font-size:17px"><span class="num" style="background:var(--muted)">↯</span> Where it breaks</h2>
+    <div class="flow">
+      <div class="step"><div class="t">REBEL row</div><div class="d">title + context + triplets</div></div>
+      <div class="arrow">→</div>
+      <div class="step leak"><div class="t">dataset.py:62<span class="badge f">drops title</span></div><div class="d">"He…" unresolved (#1a)</div></div>
+      <div class="arrow">→</div>
+      <div class="step leak"><div class="t">from_rebel<span class="badge f">derives ents</span></div><div class="d">subject lost (#1b), inverses kept (#2c)</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">SFT target</div><div class="d">short, noisy, dup-prone</div></div>
+      <div class="arrow">→</div>
+      <div class="step leak"><div class="t">greedy decode</div><div class="d">loops on long inputs (#2a,b)</div></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <h2 style="font-size:19px">Roadmap — train each version fresh</h2>
+    <p class="lead flush">Iterate on a small balanced set (~50–100k); compare vs v0 with dedup-aware metrics. Scale only the winner.</p>
+    <table>
+      <thead><tr><th>v</th><th>Change</th><th>Fixes</th><th>Effort</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Merge <code>title</code> into context + canonicalize targets (dedup, drop inverses, deterministic order)</td><td class="fixes">#1a #2c</td><td><span class="eff low">LOW</span></td></tr>
+        <tr><td>1</td><td>Inference guards: <code>no_repeat_ngram_size</code>, <code>repetition_penalty</code>, dedup post-process</td><td class="fixes">#2b</td><td><span class="eff low">TRIVIAL</span></td></tr>
+        <tr><td>1</td><td>Dedup-aware + normalized eval metric; report output length</td><td class="fixes">#5</td><td><span class="eff low">LOW</span></td></tr>
+        <tr><td>2</td><td>Grounding filter: drop triples whose head/tail aren't in the text; per-example loss dump to find noise</td><td class="fixes">#3 #7</td><td><span class="eff med">MED</span></td></tr>
+        <tr><td>2</td><td>Eval-F1-vs-size ablation + relation-stratified sampling → pick dataset size</td><td class="fixes">#7</td><td><span class="eff med">MED</span></td></tr>
+        <tr><td>3</td><td>Independent entity annotation (NER) + multi-line / long-input examples</td><td class="fixes">#1b #2a #4</td><td><span class="eff high">HIGH</span></td></tr>
+        <tr><td>4</td><td>GRPO on best SFT, cleaned gold, precision-weighted reward (<span class="inline">type.py:146</span>)</td><td class="fixes">#2c #6</td><td><span class="eff high">HIGH</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>sources: <span class="mono">data/exp/*.md</span>, <span class="mono">src/{dataset,type,prompt,util}.py</span>, <span class="mono">src/eval/finetuned.py</span>, <span class="mono">src/train/{sft,grpo}.py</span></footer>
+</body>
+</html>
