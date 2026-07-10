@@ -1,5 +1,3 @@
-import re
-
 import torch
 from transformers import (
     AutoConfig,
@@ -65,57 +63,29 @@ def verbalize_triplet(t: Triplet) -> str:
     return f"{t.head} {t.relation} {t.tail}"
 
 
-def l0_schema_gate(pred_text: str) -> tuple[Graph | None, float]:
-    """Reject predictions that aren't valid Graph JSON before any scoring runs."""
-    pred = Graph.from_json(pred_text)
-    if pred is None:
-        return None, -1.0
-    return pred, 0.0
-
-
 def _normalize(s: str) -> str:
     return " ".join(s.strip().lower().split())
 
 
-def l1_grounding(pred: Graph, source_text: str) -> float:
-    """Reward relations whose head/tail entities are traceable to the source text."""
-    if not pred.relations:
+def _dedup_score(items: list) -> float:
+    if not items:
         return 1.0
-    source_norm = _normalize(source_text)
-    grounded = sum(
-        1
-        for r in pred.relations
-        if _normalize(r.head) in source_norm and _normalize(r.tail) in source_norm
-    )
-    return grounded / len(pred.relations)
+    return len(set(items)) / len(items)
 
 
-_CONJUNCTION_PATTERN = re.compile(r"\s+(and|or)\s+")
-_ATOMICITY_MAX_TOKENS = 6
+def r_structure(pred_text: str) -> tuple[Graph | None, float]:
+    """Is the output structured well?
 
-
-def l1_atomicity(pred: Graph) -> float:
-    """Reward relations that express a single atomic fact rather than a compound claim."""
+    Gate: invalid JSON/schema -> (None, -1.0) sentinel, no further scoring.
+    Score: fraction of relations that are well-formed -- non-empty
+    head/relation/tail and head != tail after stripping whitespace.
+    """
+    pred = Graph.from_json(pred_text)
+    if pred is None:
+        return None, -1.0
     if not pred.relations:
-        return 1.0
-    atomic = 0
-    for r in pred.relations:
-        relation = r.relation.strip()
-        if _CONJUNCTION_PATTERN.search(relation.lower()):
-            continue
-        if relation.count(",") > 1:
-            continue
-        if len(relation.split()) > _ATOMICITY_MAX_TOKENS:
-            continue
-        atomic += 1
-    return atomic / len(pred.relations)
-
-
-def l1_consistency(pred: Graph) -> float:
-    """Reward relations that are well-formed and non-trivial."""
-    if not pred.relations:
-        return 1.0
-    consistent = sum(
+        return pred, 1.0
+    well_formed = sum(
         1
         for r in pred.relations
         if r.head.strip()
@@ -123,57 +93,76 @@ def l1_consistency(pred: Graph) -> float:
         and r.tail.strip()
         and r.head.strip() != r.tail.strip()
     )
-    return consistent / len(pred.relations)
+    return pred, well_formed / len(pred.relations)
 
 
-def l1_dedup(pred: Graph) -> float:
-    """Penalize relations extracted more than once."""
+def r_entity_dedup(pred: Graph) -> float:
+    """Are entities not duplicated? 1 - duplicate ratio over normalized entities."""
+    return _dedup_score([_normalize(e) for e in pred.entities])
+
+
+def r_relation_dedup(pred: Graph) -> float:
+    """Are relations not duplicated? 1 - duplicate ratio over normalized triples."""
+    return _dedup_score(
+        [
+            (_normalize(r.head), _normalize(r.relation), _normalize(r.tail))
+            for r in pred.relations
+        ]
+    )
+
+
+def r_entity_grounding(pred: Graph, source_text: str) -> float:
+    """Do the entities exist in the source text? Normalized substring match.
+
+    Vacuously 1.0 for an empty entity list -- an empty list emitted alongside
+    relations is punished by r_relation_grounding instead.
+    """
+    if not pred.entities:
+        return 1.0
+    source_norm = _normalize(source_text)
+    grounded = sum(1 for e in pred.entities if _normalize(e) in source_norm)
+    return grounded / len(pred.entities)
+
+
+def r_relation_grounding(pred: Graph) -> float:
+    """Are relation endpoints grounded in the entity list?
+
+    Exact string equality, no normalization: both sides are the model's own
+    output in the same response, so this rewards self-consistency. Combined
+    with r_entity_grounding, endpoints are transitively tied to the source.
+    """
     if not pred.relations:
         return 1.0
-    normalized = [
-        (_normalize(r.head), _normalize(r.relation), _normalize(r.tail))
-        for r in pred.relations
-    ]
-    duplicate_count = len(normalized) - len(set(normalized))
-    return 1.0 - (duplicate_count / len(normalized))
-
-
-def l2_faithfulness(pred: Graph, source_text: str, nli: NLIScorer) -> float:
-    """Score how well each relation is entailed by the source text via NLI."""
-    if not pred.relations:
-        return 0.0
-    scores = [nli.score(source_text, verbalize_triplet(r)) for r in pred.relations]
-    return sum(scores) / len(scores)
-
-
-def l2_coverage(
-    pred: Graph, source_text: str, nli: NLIScorer, weights: RewardWeights
-) -> float:
-    """Reward extracting enough distinct, faithful facts, up to a target count."""
-    if not pred.relations:
-        return 0.0
-    n_accepted = sum(
-        1
-        for r in pred.relations
-        if nli.score(source_text, verbalize_triplet(r))
-        > weights.faithfulness_accept_threshold
+    entities = set(pred.entities)
+    grounded = sum(
+        1 for r in pred.relations if r.head in entities and r.tail in entities
     )
-    return min(n_accepted / weights.coverage_target_triples, 1.0)
+    return grounded / len(pred.relations)
 
 
-def anti_gaming_guards(pred: Graph, weights: RewardWeights) -> float:
-    over_cap = max(0, len(pred.relations) - weights.length_cap)
-    if over_cap <= 0:
-        length_penalty = 0.0
-    elif weights.length_cap > 0:
-        length_penalty = min(over_cap / weights.length_cap, 1.0)
-    else:
-        length_penalty = 1.0
+def per_triplet_nli_scores(
+    pred: Graph, source_text: str, nli: NLIScorer
+) -> list[float]:
+    """NLI entailment probability per relation; each triple is scored once and
+    the result list is shared by r_relation_correctness and r_relation_coverage."""
+    return [nli.score(source_text, verbalize_triplet(r)) for r in pred.relations]
 
-    dup_ratio = 1.0 - l1_dedup(pred)
-    dedup_penalty = max(0.0, dup_ratio - weights.dedup_penalty_threshold)
 
-    return length_penalty + dedup_penalty
+def r_relation_correctness(nli_scores: list[float]) -> float:
+    """Are the relations right? Mean NLI score; empty -> 0.0, not vacuous 1.0,
+    because an empty extraction is uninformative, not correct."""
+    if not nli_scores:
+        return 0.0
+    return sum(nli_scores) / len(nli_scores)
+
+
+def r_relation_coverage(nli_scores: list[float], weights: RewardWeights) -> float:
+    """Anti-collapse counterweight: without it every other component is a mean
+    or a gate, maximized by extracting a single safe triple. Counts relations
+    whose NLI score clears accept_threshold, saturating at coverage_target so
+    over-generation past the target pays nothing."""
+    n_accepted = sum(1 for s in nli_scores if s > weights.accept_threshold)
+    return min(n_accepted / weights.coverage_target, 1.0)
 
 
 def compute_reward(
@@ -185,30 +174,24 @@ def compute_reward(
 ) -> float:
     """
     Score a model output string against the source text it was extracted from:
-    L0 schema gate -> L1 deterministic penalties -> L2 NLI faithfulness/coverage
-    -> anti-gaming guards, combined as a weighted sum.
+    structure gate, then a weighted sum of dedup, grounding, NLI correctness
+    and coverage components, each in [0, 1].
 
-    Returns -1.0 on schema-gate failure (sentinel reward).
+    Returns -1.0 on structure-gate failure (sentinel reward).
     """
-    pred, l0_score = l0_schema_gate(pred_text)
+    pred, structure = r_structure(pred_text)
     if pred is None:
-        return l0_score
+        return structure
 
     w = weights or RewardWeights()
-
-    l1_score = (
-        w.l1_grounding * l1_grounding(pred, source_text)
-        + w.l1_atomicity * l1_atomicity(pred)
-        + w.l1_consistency * l1_consistency(pred)
-        + w.l1_dedup * l1_dedup(pred)
-    )
-    l2_faith = l2_faithfulness(pred, source_text, nli)
-    l2_cov = l2_coverage(pred, source_text, nli, w)
-    guard_penalty = anti_gaming_guards(pred, w)
+    nli_scores = per_triplet_nli_scores(pred, source_text, nli)
 
     return (
-        w.l1_weight * l1_score
-        + w.l2_faithfulness_weight * l2_faith
-        + w.l2_coverage_weight * l2_cov
-        - w.guard_weight * guard_penalty
+        w.w_structure * structure
+        + w.w_entity_dedup * r_entity_dedup(pred)
+        + w.w_relation_dedup * r_relation_dedup(pred)
+        + w.w_entity_grounding * r_entity_grounding(pred, source_text)
+        + w.w_relation_grounding * r_relation_grounding(pred)
+        + w.w_relation_correctness * r_relation_correctness(nli_scores)
+        + w.w_relation_coverage * r_relation_coverage(nli_scores, w)
     )

@@ -72,18 +72,18 @@ def test_grpo_config_has_grpo_specific_defaults():
     assert cfg.temperature == 0.7
     assert cfg.max_new_tokens == 512
     assert isinstance(cfg.reward_weights, RewardWeights)
-    assert cfg.reward_weights.l2_faithfulness_weight == 0.5
+    assert cfg.reward_weights.w_relation_correctness == 0.35
 
 
 def test_grpo_config_accepts_reward_weights_override():
     cfg = GRPOConfig(
         **VALID_SFT_DICT,
         beta=0.1,
-        reward_weights={"l1_weight": 0.5, "l2_faithfulness_weight": 0.3},
+        reward_weights={"w_structure": 0.2, "w_relation_correctness": 0.5},
     )
 
     assert cfg.beta == 0.1
-    assert cfg.reward_weights.l1_weight == 0.5
-    assert cfg.reward_weights.l2_faithfulness_weight == 0.3
+    assert cfg.reward_weights.w_structure == 0.2
+    assert cfg.reward_weights.w_relation_correctness == 0.5
     # Untouched defaults
-    assert cfg.reward_weights.l2_coverage_weight == 0.2
+    assert cfg.reward_weights.w_relation_coverage == 0.15

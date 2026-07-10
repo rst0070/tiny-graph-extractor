@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class NLIScorer(ABC):
@@ -9,25 +9,24 @@ class NLIScorer(ABC):
 
 
 class RewardWeights(BaseModel):
-    """Per-layer weights used by the reward's weighted-sum combination.
+    """Per-component weights used by compute_reward's weighted sum.
 
-    `l1_weight + l2_faithfulness_weight + l2_coverage_weight` is expected to
-    sum to 1.0 by convention of the defaults below; `guard_weight` is purely
-    subtractive on top (see compute_reward), so it isn't part of that sum.
+    The `w_*` weights sum to 1.0 by convention of the defaults below, so the
+    reward lives in [0, 1]; -1.0 is reserved as the structure-gate sentinel.
+    `extra="forbid"` makes a stale config using pre-refactor field names
+    (l1_*, l2_*, guard_weight, ...) fail loudly instead of being silently
+    ignored.
     """
 
-    l1_weight: float = 0.3
-    l1_grounding: float = 0.4
-    l1_atomicity: float = 0.2
-    l1_consistency: float = 0.2
-    l1_dedup: float = 0.2
+    model_config = ConfigDict(extra="forbid")
 
-    l2_faithfulness_weight: float = 0.5
-    l2_coverage_weight: float = 0.2
+    w_structure: float = 0.10
+    w_entity_dedup: float = 0.10
+    w_relation_dedup: float = 0.10
+    w_entity_grounding: float = 0.10
+    w_relation_grounding: float = 0.10
+    w_relation_correctness: float = 0.35
+    w_relation_coverage: float = 0.15
 
-    guard_weight: float = 0.3
-
-    faithfulness_accept_threshold: float = 0.5
-    coverage_target_triples: int = 3
-    length_cap: int = 20
-    dedup_penalty_threshold: float = 0.2
+    accept_threshold: float = 0.5
+    coverage_target: int = Field(default=3, ge=1)
