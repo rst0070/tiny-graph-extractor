@@ -1,0 +1,1491 @@
+{
+  "eval_set": "data/evaluation_set.json",
+  "n_examples": 106,
+  "mean_reward": 0.8761023455201034,
+  "items": [
+    {
+      "text": "Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in 1976. Steve Jobs served as the CEO of Apple.",
+      "answer": "{\"entities\": [\"Apple\", \"Steve Jobs\", \"Steve Wozniak\", \"Ronald Wayne\"], \"relations\": [{\"head\": \"Steve Jobs\", \"relation\": \"founded\", \"tail\": \"Apple\"}, {\"head\": \"Steve Wozniak\", \"relation\": \"founded\", \"tail\": \"Apple\"}, {\"head\": \"Ronald Wayne\", \"relation\": \"founded\", \"tail\": \"Apple\"}, {\"head\": \"Steve Jobs\", \"relation\": \"was CEO of\", \"tail\": \"Apple\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.28286105394363403,
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.6490013688802719
+      }
+    },
+    {
+      "text": "Marie Curie was born in Warsaw and later moved to Paris, where she conducted her research at the University of Paris. She discovered polonium and radium.",
+      "answer": "{\"entities\": [\"Marie Curie\", \"Warsaw\", \"Paris\", \"University of Paris\", \"polonium\", \"radium\"], \"relations\": [{\"head\": \"Marie Curie\", \"relation\": \"was born in\", \"tail\": \"Warsaw\"}, {\"head\": \"Marie Curie\", \"relation\": \"moved to\", \"tail\": \"Paris\"}, {\"head\": \"Marie Curie\", \"relation\": \"conducted research at\", \"tail\": \"University of Paris\"}, {\"head\": \"Marie Curie\", \"relation\": \"discovered\", \"tail\": \"polonium\"}, {\"head\": \"Marie Curie\", \"relation\": \"discovered\", \"tail\": \"radium\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7375919938087463,
+        "relation_coverage": 1.0,
+        "total_score": 0.9081571978330613
+      }
+    },
+    {
+      "text": "Tesla is headquartered in Austin, Texas. Elon Musk is the CEO of Tesla. Tesla manufactures electric vehicles.",
+      "answer": "{\"entities\": [\"Tesla\", \"Austin\", \"Texas\", \"Elon Musk\", \"electric vehicles\"], \"relations\": [{\"head\": \"Tesla\", \"relation\": \"is headquartered in\", \"tail\": \"Austin\"}, {\"head\": \"Austin\", \"relation\": \"is located in\", \"tail\": \"Texas\"}, {\"head\": \"Elon Musk\", \"relation\": \"is CEO of\", \"tail\": \"Tesla\"}, {\"head\": \"Tesla\", \"relation\": \"manufactures\", \"tail\": \"electric vehicles\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6852450221776962,
+        "relation_coverage": 1.0,
+        "total_score": 0.8898357577621937
+      }
+    },
+    {
+      "text": "Harry Potter is a novel written by J.K. Rowling. It was published by Bloomsbury Publishing in 1997. The story is set in Hogwarts School of Witchcraft and Wizardry.",
+      "answer": "{\"entities\": [\"Harry Potter\", \"J.K. Rowling\", \"Bloomsbury Publishing\", \"Hogwarts School of Witchcraft and Wizardry\"], \"relations\": [{\"head\": \"J.K. Rowling\", \"relation\": \"wrote\", \"tail\": \"Harry Potter\"}, {\"head\": \"Bloomsbury Publishing\", \"relation\": \"published\", \"tail\": \"Harry Potter\"}, {\"head\": \"Harry Potter\", \"relation\": \"is set in\", \"tail\": \"Hogwarts School of Witchcraft and Wizardry\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7043570876121521,
+        "relation_coverage": 1.0,
+        "total_score": 0.8965249806642532
+      }
+    },
+    {
+      "text": "The Amazon River flows through Brazil and empties into the Atlantic Ocean. It is the largest river in the world by discharge volume.",
+      "answer": "{\"entities\": [\"Amazon River\", \"Brazil\", \"Atlantic Ocean\"], \"relations\": [{\"head\": \"Amazon River\", \"relation\": \"flows through\", \"tail\": \"Brazil\"}, {\"head\": \"Amazon River\", \"relation\": \"empties into\", \"tail\": \"Atlantic Ocean\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8385894298553467,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8935063004493713
+      }
+    },
+    {
+      "text": "Albert Einstein developed the theory of relativity. He was born in Ulm, Germany and later became a professor at Princeton University.",
+      "answer": "{\"entities\": [\"Albert Einstein\", \"theory of relativity\", \"Ulm\", \"Germany\", \"Princeton University\"], \"relations\": [{\"head\": \"Albert Einstein\", \"relation\": \"developed\", \"tail\": \"theory of relativity\"}, {\"head\": \"Albert Einstein\", \"relation\": \"was born in\", \"tail\": \"Ulm\"}, {\"head\": \"Ulm\", \"relation\": \"is located in\", \"tail\": \"Germany\"}, {\"head\": \"Albert Einstein\", \"relation\": \"was professor at\", \"tail\": \"Princeton University\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.678485706448555,
+        "relation_coverage": 1.0,
+        "total_score": 0.8874699972569943
+      }
+    },
+    {
+      "text": "Google was founded by Larry Page and Sergey Brin while they were students at Stanford University. Google's parent company is Alphabet Inc.",
+      "answer": "{\"entities\": [\"Google\", \"Larry Page\", \"Sergey Brin\", \"Stanford University\", \"Alphabet Inc.\"], \"relations\": [{\"head\": \"Larry Page\", \"relation\": \"founded\", \"tail\": \"Google\"}, {\"head\": \"Sergey Brin\", \"relation\": \"founded\", \"tail\": \"Google\"}, {\"head\": \"Larry Page\", \"relation\": \"was student at\", \"tail\": \"Stanford University\"}, {\"head\": \"Sergey Brin\", \"relation\": \"was student at\", \"tail\": \"Stanford University\"}, {\"head\": \"Alphabet Inc.\", \"relation\": \"is parent company of\", \"tail\": \"Google\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.48251586556434634,
+        "relation_coverage": 1.0,
+        "total_score": 0.8188805529475213
+      }
+    },
+    {
+      "text": "Leonardo da Vinci painted the Mona Lisa and The Last Supper. He was born in Vinci, Italy, in 1452.",
+      "answer": "{\"entities\": [\"Leonardo da Vinci\", \"Mona Lisa\", \"The Last Supper\", \"Vinci\", \"Italy\"], \"relations\": [{\"head\": \"Leonardo da Vinci\", \"relation\": \"painted\", \"tail\": \"Mona Lisa\"}, {\"head\": \"Leonardo da Vinci\", \"relation\": \"painted\", \"tail\": \"The Last Supper\"}, {\"head\": \"Leonardo da Vinci\", \"relation\": \"was born in\", \"tail\": \"Vinci\"}, {\"head\": \"Vinci\", \"relation\": \"is located in\", \"tail\": \"Italy\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.41744907200336456,
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.6961071752011776
+      }
+    },
+    {
+      "text": "The Eiffel Tower is located in Paris, France. It was designed by Gustave Eiffel and completed in 1889.",
+      "answer": "{\"entities\": [\"Eiffel Tower\", \"Paris\", \"France\", \"Gustave Eiffel\"], \"relations\": [{\"head\": \"Eiffel Tower\", \"relation\": \"is located in\", \"tail\": \"Paris\"}, {\"head\": \"Paris\", \"relation\": \"is located in\", \"tail\": \"France\"}, {\"head\": \"Gustave Eiffel\", \"relation\": \"designed\", \"tail\": \"Eiffel Tower\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.804854174455007,
+        "relation_coverage": 1.0,
+        "total_score": 0.9316989610592524
+      }
+    },
+    {
+      "text": "William Shakespeare was an English playwright born in Stratford-upon-Avon. He wrote Hamlet, Macbeth, and Romeo and Juliet.",
+      "answer": "{\"entities\": [\"William Shakespeare\", \"Stratford-upon-Avon\", \"Hamlet\", \"Macbeth\", \"Romeo and Juliet\"], \"relations\": [{\"head\": \"William Shakespeare\", \"relation\": \"was born in\", \"tail\": \"Stratford-upon-Avon\"}, {\"head\": \"William Shakespeare\", \"relation\": \"wrote\", \"tail\": \"Hamlet\"}, {\"head\": \"William Shakespeare\", \"relation\": \"wrote\", \"tail\": \"Macbeth\"}, {\"head\": \"William Shakespeare\", \"relation\": \"wrote\", \"tail\": \"Romeo and Juliet\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6041031181812286,
+        "relation_coverage": 1.0,
+        "total_score": 0.86143609136343
+      }
+    },
+    {
+      "text": "Microsoft was founded by Bill Gates and Paul Allen in 1975. The company is headquartered in Redmond, Washington.",
+      "answer": "{\"entities\": [\"Microsoft\", \"Bill Gates\", \"Paul Allen\", \"Redmond\", \"Washington\"], \"relations\": [{\"head\": \"Bill Gates\", \"relation\": \"founded\", \"tail\": \"Microsoft\"}, {\"head\": \"Paul Allen\", \"relation\": \"founded\", \"tail\": \"Microsoft\"}, {\"head\": \"Microsoft\", \"relation\": \"is headquartered in\", \"tail\": \"Redmond\"}, {\"head\": \"Redmond\", \"relation\": \"is located in\", \"tail\": \"Washington\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5004051700234413,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7751418095082044
+      }
+    },
+    {
+      "text": "The Great Wall of China was built during the Ming Dynasty. It stretches across northern China and was constructed to protect against invasions.",
+      "answer": "{\"entities\": [\"Great Wall of China\", \"Ming Dynasty\", \"China\"], \"relations\": [{\"head\": \"Great Wall of China\", \"relation\": \"was built during\", \"tail\": \"Ming Dynasty\"}, {\"head\": \"Great Wall of China\", \"relation\": \"stretches across\", \"tail\": \"China\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7159445881843567,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8505806058645248
+      }
+    },
+    {
+      "text": "Isaac Newton formulated the laws of motion and the law of universal gravitation. He studied at the University of Cambridge.",
+      "answer": "{\"entities\": [\"Isaac Newton\", \"laws of motion\", \"law of universal gravitation\", \"University of Cambridge\"], \"relations\": [{\"head\": \"Isaac Newton\", \"relation\": \"formulated\", \"tail\": \"laws of motion\"}, {\"head\": \"Isaac Newton\", \"relation\": \"formulated\", \"tail\": \"law of universal gravitation\"}, {\"head\": \"Isaac Newton\", \"relation\": \"studied at\", \"tail\": \"University of Cambridge\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5689426859219869,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7991299400726953
+      }
+    },
+    {
+      "text": "Amazon.com was founded by Jeff Bezos in 1994 in Seattle, Washington. The company started as an online bookstore and later expanded to sell a wide variety of products.",
+      "answer": "{\"entities\": [\"Amazon.com\", \"Jeff Bezos\", \"Seattle\", \"Washington\"], \"relations\": [{\"head\": \"Jeff Bezos\", \"relation\": \"founded\", \"tail\": \"Amazon.com\"}, {\"head\": \"Amazon.com\", \"relation\": \"was founded in\", \"tail\": \"Seattle\"}, {\"head\": \"Seattle\", \"relation\": \"is located in\", \"tail\": \"Washington\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8816086848576864,
+        "relation_coverage": 1.0,
+        "total_score": 0.9585630397001902
+      }
+    },
+    {
+      "text": "Charles Darwin developed the theory of evolution by natural selection. His book On the Origin of Species was published in 1859.",
+      "answer": "{\"entities\": [\"Charles Darwin\", \"theory of evolution by natural selection\", \"On the Origin of Species\"], \"relations\": [{\"head\": \"Charles Darwin\", \"relation\": \"developed\", \"tail\": \"theory of evolution by natural selection\"}, {\"head\": \"Charles Darwin\", \"relation\": \"wrote\", \"tail\": \"On the Origin of Species\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.4483698830008507,
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.7069294590502978
+      }
+    },
+    {
+      "text": "The Colosseum is an ancient amphitheater located in Rome, Italy. It was built by the Roman Empire and could seat up to 80,000 spectators.",
+      "answer": "{\"entities\": [\"Colosseum\", \"Rome\", \"Italy\", \"Roman Empire\"], \"relations\": [{\"head\": \"Colosseum\", \"relation\": \"is located in\", \"tail\": \"Rome\"}, {\"head\": \"Rome\", \"relation\": \"is located in\", \"tail\": \"Italy\"}, {\"head\": \"Roman Empire\", \"relation\": \"built\", \"tail\": \"Colosseum\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8733187516530355,
+        "relation_coverage": 1.0,
+        "total_score": 0.9556615630785624
+      }
+    },
+    {
+      "text": "Barack Obama was the 44th President of the United States. He was born in Honolulu, Hawaii, and graduated from Harvard Law School.",
+      "answer": "{\"entities\": [\"Barack Obama\", \"United States\", \"Honolulu\", \"Hawaii\", \"Harvard Law School\"], \"relations\": [{\"head\": \"Barack Obama\", \"relation\": \"was president of\", \"tail\": \"United States\"}, {\"head\": \"Barack Obama\", \"relation\": \"was born in\", \"tail\": \"Honolulu\"}, {\"head\": \"Honolulu\", \"relation\": \"is located in\", \"tail\": \"Hawaii\"}, {\"head\": \"Barack Obama\", \"relation\": \"graduated from\", \"tail\": \"Harvard Law School\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7419878989458084,
+        "relation_coverage": 1.0,
+        "total_score": 0.909695764631033
+      }
+    },
+    {
+      "text": "Beethoven composed Symphony No. 9 and Moonlight Sonata. He was born in Bonn, Germany, and lived most of his adult life in Vienna, Austria.",
+      "answer": "{\"entities\": [\"Beethoven\", \"Symphony No. 9\", \"Moonlight Sonata\", \"Bonn\", \"Germany\", \"Vienna\", \"Austria\"], \"relations\": [{\"head\": \"Beethoven\", \"relation\": \"composed\", \"tail\": \"Symphony No. 9\"}, {\"head\": \"Beethoven\", \"relation\": \"composed\", \"tail\": \"Moonlight Sonata\"}, {\"head\": \"Beethoven\", \"relation\": \"was born in\", \"tail\": \"Bonn\"}, {\"head\": \"Bonn\", \"relation\": \"is located in\", \"tail\": \"Germany\"}, {\"head\": \"Beethoven\", \"relation\": \"lived in\", \"tail\": \"Vienna\"}, {\"head\": \"Vienna\", \"relation\": \"is located in\", \"tail\": \"Austria\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7540917992591858,
+        "relation_coverage": 1.0,
+        "total_score": 0.913932129740715
+      }
+    },
+    {
+      "text": "The Nile River flows through Egypt and empties into the Mediterranean Sea. Cairo, the capital of Egypt, is located along its banks.",
+      "answer": "{\"entities\": [\"Nile River\", \"Egypt\", \"Mediterranean Sea\", \"Cairo\"], \"relations\": [{\"head\": \"Nile River\", \"relation\": \"flows through\", \"tail\": \"Egypt\"}, {\"head\": \"Nile River\", \"relation\": \"empties into\", \"tail\": \"Mediterranean Sea\"}, {\"head\": \"Cairo\", \"relation\": \"is capital of\", \"tail\": \"Egypt\"}, {\"head\": \"Cairo\", \"relation\": \"is located along\", \"tail\": \"Nile River\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.83373162150383,
+        "relation_coverage": 1.0,
+        "total_score": 0.9418060675263406
+      }
+    },
+    {
+      "text": "SpaceX was founded by Elon Musk in 2002. The company is based in Hawthorne, California, and develops rockets and spacecraft.",
+      "answer": "{\"entities\": [\"SpaceX\", \"Elon Musk\", \"Hawthorne\", \"California\"], \"relations\": [{\"head\": \"Elon Musk\", \"relation\": \"founded\", \"tail\": \"SpaceX\"}, {\"head\": \"SpaceX\", \"relation\": \"is based in\", \"tail\": \"Hawthorne\"}, {\"head\": \"Hawthorne\", \"relation\": \"is located in\", \"tail\": \"California\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8170926173528036,
+        "relation_coverage": 1.0,
+        "total_score": 0.9359824160734812
+      }
+    },
+    {
+      "text": "Cleopatra was the last active ruler of the Ptolemaic Kingdom of Egypt. She formed political alliances with Julius Caesar and later with Mark Antony.",
+      "answer": "{\"entities\": [\"Cleopatra\", \"Ptolemaic Kingdom of Egypt\", \"Julius Caesar\", \"Mark Antony\"], \"relations\": [{\"head\": \"Cleopatra\", \"relation\": \"was ruler of\", \"tail\": \"Ptolemaic Kingdom of Egypt\"}, {\"head\": \"Cleopatra\", \"relation\": \"formed alliance with\", \"tail\": \"Julius Caesar\"}, {\"head\": \"Cleopatra\", \"relation\": \"formed alliance with\", \"tail\": \"Mark Antony\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5721647143363953,
+        "relation_coverage": 1.0,
+        "total_score": 0.8502576500177383
+      }
+    },
+    {
+      "text": "The human heart pumps blood through the circulatory system. It consists of four chambers: the left atrium, right atrium, left ventricle, and right ventricle.",
+      "answer": "{\"entities\": [\"human heart\", \"blood\", \"circulatory system\", \"left atrium\", \"right atrium\", \"left ventricle\", \"right ventricle\"], \"relations\": [{\"head\": \"human heart\", \"relation\": \"pumps\", \"tail\": \"blood\"}, {\"head\": \"human heart\", \"relation\": \"is part of\", \"tail\": \"circulatory system\"}, {\"head\": \"human heart\", \"relation\": \"consists of\", \"tail\": \"left atrium\"}, {\"head\": \"human heart\", \"relation\": \"consists of\", \"tail\": \"right atrium\"}, {\"head\": \"human heart\", \"relation\": \"consists of\", \"tail\": \"left ventricle\"}, {\"head\": \"human heart\", \"relation\": \"consists of\", \"tail\": \"right ventricle\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5547229796648026,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7941530428826808
+      }
+    },
+    {
+      "text": "The Python programming language was created by Guido van Rossum and first released in 1991. It is widely used in data science, web development, and artificial intelligence.",
+      "answer": "{\"entities\": [\"Python\", \"Guido van Rossum\", \"data science\", \"web development\", \"artificial intelligence\"], \"relations\": [{\"head\": \"Guido van Rossum\", \"relation\": \"created\", \"tail\": \"Python\"}, {\"head\": \"Python\", \"relation\": \"is used in\", \"tail\": \"data science\"}, {\"head\": \"Python\", \"relation\": \"is used in\", \"tail\": \"web development\"}, {\"head\": \"Python\", \"relation\": \"is used in\", \"tail\": \"artificial intelligence\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8288564831018448,
+        "relation_coverage": 1.0,
+        "total_score": 0.9400997690856457
+      }
+    },
+    {
+      "text": "Mahatma Gandhi led the Indian independence movement against British rule. He was born in Porbandar, Gujarat, and studied law in London.",
+      "answer": "{\"entities\": [\"Mahatma Gandhi\", \"Indian independence movement\", \"British rule\", \"Porbandar\", \"Gujarat\", \"London\"], \"relations\": [{\"head\": \"Mahatma Gandhi\", \"relation\": \"led\", \"tail\": \"Indian independence movement\"}, {\"head\": \"Indian independence movement\", \"relation\": \"was against\", \"tail\": \"British rule\"}, {\"head\": \"Mahatma Gandhi\", \"relation\": \"was born in\", \"tail\": \"Porbandar\"}, {\"head\": \"Porbandar\", \"relation\": \"is located in\", \"tail\": \"Gujarat\"}, {\"head\": \"Mahatma Gandhi\", \"relation\": \"studied law in\", \"tail\": \"London\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7202039361000061,
+        "relation_coverage": 1.0,
+        "total_score": 0.9020713776350021
+      }
+    },
+    {
+      "text": "Mount Everest is the highest peak in the world, located in the Himalayas on the border between Nepal and Tibet. It was first summited by Edmund Hillary and Tenzing Norgay in 1953.",
+      "answer": "{\"entities\": [\"Mount Everest\", \"Himalayas\", \"Nepal\", \"Tibet\", \"Edmund Hillary\", \"Tenzing Norgay\"], \"relations\": [{\"head\": \"Mount Everest\", \"relation\": \"is located in\", \"tail\": \"Himalayas\"}, {\"head\": \"Mount Everest\", \"relation\": \"is on the border of\", \"tail\": \"Nepal\"}, {\"head\": \"Mount Everest\", \"relation\": \"is on the border of\", \"tail\": \"Tibet\"}, {\"head\": \"Edmund Hillary\", \"relation\": \"first summited\", \"tail\": \"Mount Everest\"}, {\"head\": \"Tenzing Norgay\", \"relation\": \"first summited\", \"tail\": \"Mount Everest\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5211027145385743,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.782385950088501
+      }
+    },
+    {
+      "text": "The World Health Organization (WHO) is a specialized agency of the United Nations. It is headquartered in Geneva, Switzerland, and is responsible for international public health.",
+      "answer": "{\"entities\": [\"World Health Organization\", \"United Nations\", \"Geneva\", \"Switzerland\", \"international public health\"], \"relations\": [{\"head\": \"World Health Organization\", \"relation\": \"is agency of\", \"tail\": \"United Nations\"}, {\"head\": \"World Health Organization\", \"relation\": \"is headquartered in\", \"tail\": \"Geneva\"}, {\"head\": \"Geneva\", \"relation\": \"is located in\", \"tail\": \"Switzerland\"}, {\"head\": \"World Health Organization\", \"relation\": \"is responsible for\", \"tail\": \"international public health\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7351417541503906,
+        "relation_coverage": 1.0,
+        "total_score": 0.9072996139526367
+      }
+    },
+    {
+      "text": "The Milky Way is the galaxy that contains our Solar System. It is a barred spiral galaxy located in the Local Group of galaxies.",
+      "answer": "{\"entities\": [\"Milky Way\", \"Solar System\", \"Local Group\"], \"relations\": [{\"head\": \"Milky Way\", \"relation\": \"contains\", \"tail\": \"Solar System\"}, {\"head\": \"Milky Way\", \"relation\": \"is located in\", \"tail\": \"Local Group\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6650239527225494,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8327583834528923
+      }
+    },
+    {
+      "text": "Pablo Picasso co-founded the Cubism art movement alongside Georges Braque. He was born in Málaga, Spain, and spent much of his adult life in Paris, France.",
+      "answer": "{\"entities\": [\"Pablo Picasso\", \"Cubism\", \"Georges Braque\", \"Málaga\", \"Spain\", \"Paris\", \"France\"], \"relations\": [{\"head\": \"Pablo Picasso\", \"relation\": \"co-founded\", \"tail\": \"Cubism\"}, {\"head\": \"Georges Braque\", \"relation\": \"co-founded\", \"tail\": \"Cubism\"}, {\"head\": \"Pablo Picasso\", \"relation\": \"was born in\", \"tail\": \"Málaga\"}, {\"head\": \"Málaga\", \"relation\": \"is located in\", \"tail\": \"Spain\"}, {\"head\": \"Pablo Picasso\", \"relation\": \"lived in\", \"tail\": \"Paris\"}, {\"head\": \"Paris\", \"relation\": \"is located in\", \"tail\": \"France\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.722238098581632,
+        "relation_coverage": 1.0,
+        "total_score": 0.9027833345035713
+      }
+    },
+    {
+      "text": "The International Space Station (ISS) orbits Earth and is a collaborative project between NASA, Roscosmos, ESA, JAXA, and CSA.",
+      "answer": "{\"entities\": [\"International Space Station\", \"Earth\", \"NASA\", \"Roscosmos\", \"ESA\", \"JAXA\", \"CSA\"], \"relations\": [{\"head\": \"International Space Station\", \"relation\": \"orbits\", \"tail\": \"Earth\"}, {\"head\": \"NASA\", \"relation\": \"collaborates on\", \"tail\": \"International Space Station\"}, {\"head\": \"Roscosmos\", \"relation\": \"collaborates on\", \"tail\": \"International Space Station\"}, {\"head\": \"ESA\", \"relation\": \"collaborates on\", \"tail\": \"International Space Station\"}, {\"head\": \"JAXA\", \"relation\": \"collaborates on\", \"tail\": \"International Space Station\"}, {\"head\": \"CSA\", \"relation\": \"collaborates on\", \"tail\": \"International Space Station\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7671890954176585,
+        "relation_coverage": 1.0,
+        "total_score": 0.9185161833961805
+      }
+    },
+    {
+      "text": "Sigmund Freud founded psychoanalysis. He was born in Freiberg, Moravia, and worked most of his life in Vienna, Austria. His key works include The Interpretation of Dreams.",
+      "answer": "{\"entities\": [\"Sigmund Freud\", \"psychoanalysis\", \"Freiberg\", \"Moravia\", \"Vienna\", \"Austria\", \"The Interpretation of Dreams\"], \"relations\": [{\"head\": \"Sigmund Freud\", \"relation\": \"founded\", \"tail\": \"psychoanalysis\"}, {\"head\": \"Sigmund Freud\", \"relation\": \"was born in\", \"tail\": \"Freiberg\"}, {\"head\": \"Freiberg\", \"relation\": \"is located in\", \"tail\": \"Moravia\"}, {\"head\": \"Sigmund Freud\", \"relation\": \"worked in\", \"tail\": \"Vienna\"}, {\"head\": \"Vienna\", \"relation\": \"is located in\", \"tail\": \"Austria\"}, {\"head\": \"Sigmund Freud\", \"relation\": \"wrote\", \"tail\": \"The Interpretation of Dreams\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7285940845807394,
+        "relation_coverage": 1.0,
+        "total_score": 0.9050079296032588
+      }
+    },
+    {
+      "text": "The Rhine River originates in the Swiss Alps and flows through Germany and the Netherlands before emptying into the North Sea.",
+      "answer": "{\"entities\": [\"Rhine River\", \"Swiss Alps\", \"Germany\", \"Netherlands\", \"North Sea\"], \"relations\": [{\"head\": \"Rhine River\", \"relation\": \"originates in\", \"tail\": \"Swiss Alps\"}, {\"head\": \"Rhine River\", \"relation\": \"flows through\", \"tail\": \"Germany\"}, {\"head\": \"Rhine River\", \"relation\": \"flows through\", \"tail\": \"Netherlands\"}, {\"head\": \"Rhine River\", \"relation\": \"empties into\", \"tail\": \"North Sea\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7291755378246307,
+        "relation_coverage": 1.0,
+        "total_score": 0.9052114382386208
+      }
+    },
+    {
+      "text": "Facebook was founded by Mark Zuckerberg along with Eduardo Saverin, Andrew McCollum, Dustin Moskovitz, and Chris Hughes while they were students at Harvard University.",
+      "answer": "{\"entities\": [\"Facebook\", \"Mark Zuckerberg\", \"Eduardo Saverin\", \"Andrew McCollum\", \"Dustin Moskovitz\", \"Chris Hughes\", \"Harvard University\"], \"relations\": [{\"head\": \"Mark Zuckerberg\", \"relation\": \"founded\", \"tail\": \"Facebook\"}, {\"head\": \"Eduardo Saverin\", \"relation\": \"co-founded\", \"tail\": \"Facebook\"}, {\"head\": \"Andrew McCollum\", \"relation\": \"co-founded\", \"tail\": \"Facebook\"}, {\"head\": \"Dustin Moskovitz\", \"relation\": \"co-founded\", \"tail\": \"Facebook\"}, {\"head\": \"Chris Hughes\", \"relation\": \"co-founded\", \"tail\": \"Facebook\"}, {\"head\": \"Mark Zuckerberg\", \"relation\": \"was student at\", \"tail\": \"Harvard University\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5780680179595947,
+        "relation_coverage": 1.0,
+        "total_score": 0.8523238062858581
+      }
+    },
+    {
+      "text": "The Black Death was a devastating pandemic that swept through Europe in the 14th century. It was caused by the bacterium Yersinia pestis and killed an estimated one-third of Europe's population.",
+      "answer": "{\"entities\": [\"Black Death\", \"Europe\", \"Yersinia pestis\"], \"relations\": [{\"head\": \"Black Death\", \"relation\": \"swept through\", \"tail\": \"Europe\"}, {\"head\": \"Black Death\", \"relation\": \"was caused by\", \"tail\": \"Yersinia pestis\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8345605432987213,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8920961901545524
+      }
+    },
+    {
+      "text": "The Taj Mahal is a mausoleum located in Agra, India. It was commissioned by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal.",
+      "answer": "{\"entities\": [\"Taj Mahal\", \"Agra\", \"India\", \"Shah Jahan\", \"Mumtaz Mahal\", \"Mughal Empire\"], \"relations\": [{\"head\": \"Taj Mahal\", \"relation\": \"is located in\", \"tail\": \"Agra\"}, {\"head\": \"Agra\", \"relation\": \"is located in\", \"tail\": \"India\"}, {\"head\": \"Shah Jahan\", \"relation\": \"commissioned\", \"tail\": \"Taj Mahal\"}, {\"head\": \"Shah Jahan\", \"relation\": \"was emperor of\", \"tail\": \"Mughal Empire\"}, {\"head\": \"Taj Mahal\", \"relation\": \"was built in memory of\", \"tail\": \"Mumtaz Mahal\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.8333333333333334,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7849984526634216,
+        "relation_coverage": 1.0,
+        "total_score": 0.908082791765531
+      }
+    },
+    {
+      "text": "The Boeing 747 is a wide-body commercial airliner developed by Boeing. It was first introduced to service with Pan Am in 1970 and is nicknamed the 'Jumbo Jet'.",
+      "answer": "{\"entities\": [\"Boeing 747\", \"Boeing\", \"Pan Am\"], \"relations\": [{\"head\": \"Boeing\", \"relation\": \"developed\", \"tail\": \"Boeing 747\"}, {\"head\": \"Pan Am\", \"relation\": \"first introduced\", \"tail\": \"Boeing 747\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7367070019245148,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8578474506735801
+      }
+    },
+    {
+      "text": "Homer is the ancient Greek author credited with writing the Iliad and the Odyssey. These epic poems are foundational works of ancient Greek literature.",
+      "answer": "{\"entities\": [\"Homer\", \"Iliad\", \"Odyssey\", \"ancient Greek literature\"], \"relations\": [{\"head\": \"Homer\", \"relation\": \"wrote\", \"tail\": \"Iliad\"}, {\"head\": \"Homer\", \"relation\": \"wrote\", \"tail\": \"Odyssey\"}, {\"head\": \"Iliad\", \"relation\": \"is part of\", \"tail\": \"ancient Greek literature\"}, {\"head\": \"Odyssey\", \"relation\": \"is part of\", \"tail\": \"ancient Greek literature\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5634359233081341,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7972025731578469
+      }
+    },
+    {
+      "text": "Nikola Tesla invented the alternating current (AC) electrical system. He worked for a time at Edison Machine Works, which was run by Thomas Edison.",
+      "answer": "{\"entities\": [\"Nikola Tesla\", \"alternating current\", \"Edison Machine Works\", \"Thomas Edison\"], \"relations\": [{\"head\": \"Nikola Tesla\", \"relation\": \"invented\", \"tail\": \"alternating current\"}, {\"head\": \"Nikola Tesla\", \"relation\": \"worked at\", \"tail\": \"Edison Machine Works\"}, {\"head\": \"Thomas Edison\", \"relation\": \"ran\", \"tail\": \"Edison Machine Works\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7908491094907125,
+        "relation_coverage": 1.0,
+        "total_score": 0.9267971883217494
+      }
+    },
+    {
+      "text": "The FIFA World Cup is the most prestigious association football tournament in the world. It is organized by FIFA and held every four years.",
+      "answer": "{\"entities\": [\"FIFA World Cup\", \"association football\", \"FIFA\"], \"relations\": [{\"head\": \"FIFA\", \"relation\": \"organizes\", \"tail\": \"FIFA World Cup\"}, {\"head\": \"FIFA World Cup\", \"relation\": \"is tournament of\", \"tail\": \"association football\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8389529883861542,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.893633545935154
+      }
+    },
+    {
+      "text": "Vincent van Gogh painted The Starry Night and Sunflowers. He was born in Zundert, Netherlands, and suffered from severe mental illness throughout his life.",
+      "answer": "{\"entities\": [\"Vincent van Gogh\", \"The Starry Night\", \"Sunflowers\", \"Zundert\", \"Netherlands\"], \"relations\": [{\"head\": \"Vincent van Gogh\", \"relation\": \"painted\", \"tail\": \"The Starry Night\"}, {\"head\": \"Vincent van Gogh\", \"relation\": \"painted\", \"tail\": \"Sunflowers\"}, {\"head\": \"Vincent van Gogh\", \"relation\": \"was born in\", \"tail\": \"Zundert\"}, {\"head\": \"Zundert\", \"relation\": \"is located in\", \"tail\": \"Netherlands\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6317392140626907,
+        "relation_coverage": 1.0,
+        "total_score": 0.8711087249219418
+      }
+    },
+    {
+      "text": "The Roman Empire was ruled by Augustus Caesar after he defeated Mark Antony and Cleopatra at the Battle of Actium.",
+      "answer": "{\"entities\": [\"Roman Empire\", \"Augustus Caesar\", \"Mark Antony\", \"Cleopatra\", \"Battle of Actium\"], \"relations\": [{\"head\": \"Augustus Caesar\", \"relation\": \"ruled\", \"tail\": \"Roman Empire\"}, {\"head\": \"Augustus Caesar\", \"relation\": \"defeated\", \"tail\": \"Mark Antony\"}, {\"head\": \"Augustus Caesar\", \"relation\": \"defeated\", \"tail\": \"Cleopatra\"}, {\"head\": \"Augustus Caesar\", \"relation\": \"defeated at\", \"tail\": \"Battle of Actium\"}, {\"head\": \"Mark Antony\", \"relation\": \"lost at\", \"tail\": \"Battle of Actium\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5407485917210579,
+        "relation_coverage": 1.0,
+        "total_score": 0.8392620071023703
+      }
+    },
+    {
+      "text": "DNA is a molecule that carries the genetic instructions for the development and functioning of all living organisms. It was discovered by James Watson and Francis Crick, building on the X-ray crystallography work of Rosalind Franklin.",
+      "answer": "{\"entities\": [\"DNA\", \"James Watson\", \"Francis Crick\", \"Rosalind Franklin\", \"X-ray crystallography\"], \"relations\": [{\"head\": \"James Watson\", \"relation\": \"discovered\", \"tail\": \"DNA\"}, {\"head\": \"Francis Crick\", \"relation\": \"discovered\", \"tail\": \"DNA\"}, {\"head\": \"Rosalind Franklin\", \"relation\": \"contributed to discovery of\", \"tail\": \"DNA\"}, {\"head\": \"Rosalind Franklin\", \"relation\": \"used\", \"tail\": \"X-ray crystallography\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6410589292645454,
+        "relation_coverage": 1.0,
+        "total_score": 0.8743706252425909
+      }
+    },
+    {
+      "text": "The European Union was established by the Maastricht Treaty in 1993. Its headquarters are in Brussels, Belgium, and it has its own currency, the Euro.",
+      "answer": "{\"entities\": [\"European Union\", \"Maastricht Treaty\", \"Brussels\", \"Belgium\", \"Euro\"], \"relations\": [{\"head\": \"European Union\", \"relation\": \"was established by\", \"tail\": \"Maastricht Treaty\"}, {\"head\": \"European Union\", \"relation\": \"has headquarters in\", \"tail\": \"Brussels\"}, {\"head\": \"Brussels\", \"relation\": \"is located in\", \"tail\": \"Belgium\"}, {\"head\": \"European Union\", \"relation\": \"uses currency\", \"tail\": \"Euro\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7109998762607574,
+        "relation_coverage": 1.0,
+        "total_score": 0.8988499566912651
+      }
+    },
+    {
+      "text": "Christopher Columbus sailed from Spain in 1492 and reached the Caribbean. His voyage was funded by Queen Isabella I and King Ferdinand II of Spain.",
+      "answer": "{\"entities\": [\"Christopher Columbus\", \"Spain\", \"Caribbean\", \"Queen Isabella I\", \"King Ferdinand II\"], \"relations\": [{\"head\": \"Christopher Columbus\", \"relation\": \"sailed from\", \"tail\": \"Spain\"}, {\"head\": \"Christopher Columbus\", \"relation\": \"reached\", \"tail\": \"Caribbean\"}, {\"head\": \"Queen Isabella I\", \"relation\": \"funded voyage of\", \"tail\": \"Christopher Columbus\"}, {\"head\": \"King Ferdinand II\", \"relation\": \"funded voyage of\", \"tail\": \"Christopher Columbus\"}, {\"head\": \"Queen Isabella I\", \"relation\": \"ruled\", \"tail\": \"Spain\"}, {\"head\": \"King Ferdinand II\", \"relation\": \"ruled\", \"tail\": \"Spain\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6787402778863907,
+        "relation_coverage": 1.0,
+        "total_score": 0.8875590972602367
+      }
+    },
+    {
+      "text": "The Great Barrier Reef is the world's largest coral reef system, located in the Coral Sea off the coast of Queensland, Australia. It is a UNESCO World Heritage Site.",
+      "answer": "{\"entities\": [\"Great Barrier Reef\", \"Coral Sea\", \"Queensland\", \"Australia\", \"UNESCO World Heritage Site\"], \"relations\": [{\"head\": \"Great Barrier Reef\", \"relation\": \"is located in\", \"tail\": \"Coral Sea\"}, {\"head\": \"Coral Sea\", \"relation\": \"is off the coast of\", \"tail\": \"Queensland\"}, {\"head\": \"Queensland\", \"relation\": \"is located in\", \"tail\": \"Australia\"}, {\"head\": \"Great Barrier Reef\", \"relation\": \"is designated as\", \"tail\": \"UNESCO World Heritage Site\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8110520541667938,
+        "relation_coverage": 1.0,
+        "total_score": 0.9338682189583779
+      }
+    },
+    {
+      "text": "The Linux operating system was created by Linus Torvalds in 1991. It is based on the Unix operating system and is widely used in servers and mobile devices.",
+      "answer": "{\"entities\": [\"Linux\", \"Linus Torvalds\", \"Unix\", \"servers\", \"mobile devices\"], \"relations\": [{\"head\": \"Linus Torvalds\", \"relation\": \"created\", \"tail\": \"Linux\"}, {\"head\": \"Linux\", \"relation\": \"is based on\", \"tail\": \"Unix\"}, {\"head\": \"Linux\", \"relation\": \"is used in\", \"tail\": \"servers\"}, {\"head\": \"Linux\", \"relation\": \"is used in\", \"tail\": \"mobile devices\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8404088020324707,
+        "relation_coverage": 1.0,
+        "total_score": 0.9441430807113648
+      }
+    },
+    {
+      "text": "Confucius was a Chinese philosopher born in the state of Lu. His teachings emphasized morality, social relationships, and justice, and became the foundation of Confucianism.",
+      "answer": "{\"entities\": [\"Confucius\", \"Lu\", \"Confucianism\", \"morality\", \"social relationships\", \"justice\"], \"relations\": [{\"head\": \"Confucius\", \"relation\": \"was born in\", \"tail\": \"Lu\"}, {\"head\": \"Confucius\", \"relation\": \"founded\", \"tail\": \"Confucianism\"}, {\"head\": \"Confucianism\", \"relation\": \"emphasizes\", \"tail\": \"morality\"}, {\"head\": \"Confucianism\", \"relation\": \"emphasizes\", \"tail\": \"social relationships\"}, {\"head\": \"Confucianism\", \"relation\": \"emphasizes\", \"tail\": \"justice\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6959523797035218,
+        "relation_coverage": 1.0,
+        "total_score": 0.8935833328962326
+      }
+    },
+    {
+      "text": "The Hubble Space Telescope was launched in 1990 and is operated jointly by NASA and the European Space Agency. It orbits Earth and has provided images of distant galaxies.",
+      "answer": "{\"entities\": [\"Hubble Space Telescope\", \"NASA\", \"European Space Agency\", \"Earth\"], \"relations\": [{\"head\": \"NASA\", \"relation\": \"operates\", \"tail\": \"Hubble Space Telescope\"}, {\"head\": \"European Space Agency\", \"relation\": \"operates\", \"tail\": \"Hubble Space Telescope\"}, {\"head\": \"Hubble Space Telescope\", \"relation\": \"orbits\", \"tail\": \"Earth\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5378876775503159,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7882606871426105
+      }
+    },
+    {
+      "text": "Jane Austen wrote Pride and Prejudice and Sense and Sensibility. She was born in Steventon, Hampshire, England.",
+      "answer": "{\"entities\": [\"Jane Austen\", \"Pride and Prejudice\", \"Sense and Sensibility\", \"Steventon\", \"Hampshire\", \"England\"], \"relations\": [{\"head\": \"Jane Austen\", \"relation\": \"wrote\", \"tail\": \"Pride and Prejudice\"}, {\"head\": \"Jane Austen\", \"relation\": \"wrote\", \"tail\": \"Sense and Sensibility\"}, {\"head\": \"Jane Austen\", \"relation\": \"was born in\", \"tail\": \"Steventon\"}, {\"head\": \"Steventon\", \"relation\": \"is located in\", \"tail\": \"Hampshire\"}, {\"head\": \"Hampshire\", \"relation\": \"is located in\", \"tail\": \"England\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6078998684883118,
+        "relation_coverage": 1.0,
+        "total_score": 0.8627649539709091
+      }
+    },
+    {
+      "text": "The Panama Canal connects the Atlantic Ocean and the Pacific Ocean. It runs through the country of Panama and was officially opened in 1914.",
+      "answer": "{\"entities\": [\"Panama Canal\", \"Atlantic Ocean\", \"Pacific Ocean\", \"Panama\"], \"relations\": [{\"head\": \"Panama Canal\", \"relation\": \"connects\", \"tail\": \"Atlantic Ocean\"}, {\"head\": \"Panama Canal\", \"relation\": \"connects\", \"tail\": \"Pacific Ocean\"}, {\"head\": \"Panama Canal\", \"relation\": \"runs through\", \"tail\": \"Panama\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6676307519276937,
+        "relation_coverage": 1.0,
+        "total_score": 0.8836707631746928
+      }
+    },
+    {
+      "text": "Wolfgang Amadeus Mozart was born in Salzburg, Austria, and composed over 800 works, including The Magic Flute and Symphony No. 40. He died in Vienna at the age of 35.",
+      "answer": "{\"entities\": [\"Wolfgang Amadeus Mozart\", \"Salzburg\", \"Austria\", \"The Magic Flute\", \"Symphony No. 40\", \"Vienna\"], \"relations\": [{\"head\": \"Wolfgang Amadeus Mozart\", \"relation\": \"was born in\", \"tail\": \"Salzburg\"}, {\"head\": \"Salzburg\", \"relation\": \"is located in\", \"tail\": \"Austria\"}, {\"head\": \"Wolfgang Amadeus Mozart\", \"relation\": \"composed\", \"tail\": \"The Magic Flute\"}, {\"head\": \"Wolfgang Amadeus Mozart\", \"relation\": \"composed\", \"tail\": \"Symphony No. 40\"}, {\"head\": \"Wolfgang Amadeus Mozart\", \"relation\": \"died in\", \"tail\": \"Vienna\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5904019057750702,
+        "relation_coverage": 1.0,
+        "total_score": 0.8566406670212746
+      }
+    },
+    {
+      "text": "The Sahara Desert is the largest hot desert in the world, covering much of North Africa. It spans countries including Algeria, Libya, Egypt, and Mali.",
+      "answer": "{\"entities\": [\"Sahara Desert\", \"North Africa\", \"Algeria\", \"Libya\", \"Egypt\", \"Mali\"], \"relations\": [{\"head\": \"Sahara Desert\", \"relation\": \"covers\", \"tail\": \"North Africa\"}, {\"head\": \"Sahara Desert\", \"relation\": \"spans\", \"tail\": \"Algeria\"}, {\"head\": \"Sahara Desert\", \"relation\": \"spans\", \"tail\": \"Libya\"}, {\"head\": \"Sahara Desert\", \"relation\": \"spans\", \"tail\": \"Egypt\"}, {\"head\": \"Sahara Desert\", \"relation\": \"spans\", \"tail\": \"Mali\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6794683337211609,
+        "relation_coverage": 1.0,
+        "total_score": 0.8878139168024063
+      }
+    },
+    {
+      "text": "Toyota Motor Corporation is a Japanese multinational automotive company headquartered in Toyota City, Aichi, Japan. It produces models such as the Camry and the Prius.",
+      "answer": "{\"entities\": [\"Toyota Motor Corporation\", \"Toyota City\", \"Aichi\", \"Japan\", \"Camry\", \"Prius\"], \"relations\": [{\"head\": \"Toyota Motor Corporation\", \"relation\": \"is headquartered in\", \"tail\": \"Toyota City\"}, {\"head\": \"Toyota City\", \"relation\": \"is located in\", \"tail\": \"Aichi\"}, {\"head\": \"Aichi\", \"relation\": \"is located in\", \"tail\": \"Japan\"}, {\"head\": \"Toyota Motor Corporation\", \"relation\": \"produces\", \"tail\": \"Camry\"}, {\"head\": \"Toyota Motor Corporation\", \"relation\": \"produces\", \"tail\": \"Prius\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6588955521583557,
+        "relation_coverage": 1.0,
+        "total_score": 0.8806134432554246
+      }
+    },
+    {
+      "text": "Alexander the Great was king of the ancient Greek kingdom of Macedon. He conquered Persia, Egypt, and parts of India, creating one of the largest empires in history.",
+      "answer": "{\"entities\": [\"Alexander the Great\", \"Macedon\", \"Persia\", \"Egypt\", \"India\"], \"relations\": [{\"head\": \"Alexander the Great\", \"relation\": \"was king of\", \"tail\": \"Macedon\"}, {\"head\": \"Alexander the Great\", \"relation\": \"conquered\", \"tail\": \"Persia\"}, {\"head\": \"Alexander the Great\", \"relation\": \"conquered\", \"tail\": \"Egypt\"}, {\"head\": \"Alexander the Great\", \"relation\": \"conquered parts of\", \"tail\": \"India\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7332423478364944,
+        "relation_coverage": 1.0,
+        "total_score": 0.906634821742773
+      }
+    },
+    {
+      "text": "The human brain is divided into several regions including the cerebrum, cerebellum, and brainstem. The cerebrum is responsible for higher cognitive functions.",
+      "answer": "{\"entities\": [\"human brain\", \"cerebrum\", \"cerebellum\", \"brainstem\", \"higher cognitive functions\"], \"relations\": [{\"head\": \"human brain\", \"relation\": \"consists of\", \"tail\": \"cerebrum\"}, {\"head\": \"human brain\", \"relation\": \"consists of\", \"tail\": \"cerebellum\"}, {\"head\": \"human brain\", \"relation\": \"consists of\", \"tail\": \"brainstem\"}, {\"head\": \"cerebrum\", \"relation\": \"is responsible for\", \"tail\": \"higher cognitive functions\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.4809655025601387,
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.7183379258960486
+      }
+    },
+    {
+      "text": "The Nobel Prize was established by Alfred Nobel, the inventor of dynamite. It is awarded annually in fields including Physics, Chemistry, Medicine, Literature, and Peace.",
+      "answer": "{\"entities\": [\"Nobel Prize\", \"Alfred Nobel\", \"dynamite\", \"Physics\", \"Chemistry\", \"Medicine\", \"Literature\", \"Peace\"], \"relations\": [{\"head\": \"Alfred Nobel\", \"relation\": \"established\", \"tail\": \"Nobel Prize\"}, {\"head\": \"Alfred Nobel\", \"relation\": \"invented\", \"tail\": \"dynamite\"}, {\"head\": \"Nobel Prize\", \"relation\": \"is awarded in\", \"tail\": \"Physics\"}, {\"head\": \"Nobel Prize\", \"relation\": \"is awarded in\", \"tail\": \"Chemistry\"}, {\"head\": \"Nobel Prize\", \"relation\": \"is awarded in\", \"tail\": \"Medicine\"}, {\"head\": \"Nobel Prize\", \"relation\": \"is awarded in\", \"tail\": \"Literature\"}, {\"head\": \"Nobel Prize\", \"relation\": \"is awarded in\", \"tail\": \"Peace\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.49549771206719534,
+        "relation_coverage": 1.0,
+        "total_score": 0.8234241992235184
+      }
+    },
+    {
+      "text": "Frida Kahlo was a Mexican painter known for her self-portraits. She was married to muralist Diego Rivera and was influenced by Mexican folk art.",
+      "answer": "{\"entities\": [\"Frida Kahlo\", \"Mexico\", \"Diego Rivera\", \"Mexican folk art\", \"self-portraits\"], \"relations\": [{\"head\": \"Frida Kahlo\", \"relation\": \"was from\", \"tail\": \"Mexico\"}, {\"head\": \"Frida Kahlo\", \"relation\": \"was married to\", \"tail\": \"Diego Rivera\"}, {\"head\": \"Frida Kahlo\", \"relation\": \"was influenced by\", \"tail\": \"Mexican folk art\"}, {\"head\": \"Frida Kahlo\", \"relation\": \"known for\", \"tail\": \"self-portraits\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.8,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5344322919845581,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7670513021945954
+      }
+    },
+    {
+      "text": "The Suez Canal in Egypt connects the Red Sea to the Mediterranean Sea. It was constructed under the direction of Ferdinand de Lesseps and opened in 1869.",
+      "answer": "{\"entities\": [\"Suez Canal\", \"Egypt\", \"Red Sea\", \"Mediterranean Sea\", \"Ferdinand de Lesseps\"], \"relations\": [{\"head\": \"Suez Canal\", \"relation\": \"is located in\", \"tail\": \"Egypt\"}, {\"head\": \"Suez Canal\", \"relation\": \"connects\", \"tail\": \"Red Sea\"}, {\"head\": \"Suez Canal\", \"relation\": \"connects\", \"tail\": \"Mediterranean Sea\"}, {\"head\": \"Ferdinand de Lesseps\", \"relation\": \"directed construction of\", \"tail\": \"Suez Canal\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6401632651686668,
+        "relation_coverage": 1.0,
+        "total_score": 0.8740571428090335
+      }
+    },
+    {
+      "text": "The World Trade Organization (WTO) deals with the global rules of trade between nations. It is headquartered in Geneva, Switzerland, and succeeded the General Agreement on Tariffs and Trade (GATT).",
+      "answer": "{\"entities\": [\"World Trade Organization\", \"Geneva\", \"Switzerland\", \"General Agreement on Tariffs and Trade\"], \"relations\": [{\"head\": \"World Trade Organization\", \"relation\": \"is headquartered in\", \"tail\": \"Geneva\"}, {\"head\": \"Geneva\", \"relation\": \"is located in\", \"tail\": \"Switzerland\"}, {\"head\": \"World Trade Organization\", \"relation\": \"succeeded\", \"tail\": \"General Agreement on Tariffs and Trade\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6783574024836222,
+        "relation_coverage": 1.0,
+        "total_score": 0.8874250908692678
+      }
+    },
+    {
+      "text": "Neil Armstrong was the first human to walk on the Moon during the Apollo 11 mission in 1969. He was accompanied by Buzz Aldrin while Michael Collins orbited above.",
+      "answer": "{\"entities\": [\"Neil Armstrong\", \"Moon\", \"Apollo 11\", \"Buzz Aldrin\", \"Michael Collins\"], \"relations\": [{\"head\": \"Neil Armstrong\", \"relation\": \"walked on\", \"tail\": \"Moon\"}, {\"head\": \"Neil Armstrong\", \"relation\": \"was part of\", \"tail\": \"Apollo 11\"}, {\"head\": \"Buzz Aldrin\", \"relation\": \"was part of\", \"tail\": \"Apollo 11\"}, {\"head\": \"Michael Collins\", \"relation\": \"was part of\", \"tail\": \"Apollo 11\"}, {\"head\": \"Neil Armstrong\", \"relation\": \"was accompanied by\", \"tail\": \"Buzz Aldrin\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8587309360504151,
+        "relation_coverage": 1.0,
+        "total_score": 0.9505558276176452
+      }
+    },
+    {
+      "text": "The French Revolution began in 1789 and led to the overthrow of King Louis XVI. It resulted in the rise of Napoleon Bonaparte, who later became Emperor of France.",
+      "answer": "{\"entities\": [\"French Revolution\", \"King Louis XVI\", \"Napoleon Bonaparte\", \"France\"], \"relations\": [{\"head\": \"French Revolution\", \"relation\": \"led to overthrow of\", \"tail\": \"King Louis XVI\"}, {\"head\": \"French Revolution\", \"relation\": \"resulted in rise of\", \"tail\": \"Napoleon Bonaparte\"}, {\"head\": \"Napoleon Bonaparte\", \"relation\": \"became Emperor of\", \"tail\": \"France\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8636674880981445,
+        "relation_coverage": 1.0,
+        "total_score": 0.9522836208343506
+      }
+    },
+    {
+      "text": "Netflix was founded by Reed Hastings and Marc Randolph in 1997 in Scotts Valley, California. It originally started as a DVD rental service before becoming a streaming platform.",
+      "answer": "{\"entities\": [\"Netflix\", \"Reed Hastings\", \"Marc Randolph\", \"Scotts Valley\", \"California\", \"DVD rental service\", \"streaming platform\"], \"relations\": [{\"head\": \"Reed Hastings\", \"relation\": \"founded\", \"tail\": \"Netflix\"}, {\"head\": \"Marc Randolph\", \"relation\": \"co-founded\", \"tail\": \"Netflix\"}, {\"head\": \"Netflix\", \"relation\": \"was founded in\", \"tail\": \"Scotts Valley\"}, {\"head\": \"Scotts Valley\", \"relation\": \"is located in\", \"tail\": \"California\"}, {\"head\": \"Netflix\", \"relation\": \"started as\", \"tail\": \"DVD rental service\"}, {\"head\": \"Netflix\", \"relation\": \"became\", \"tail\": \"streaming platform\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7200717329978943,
+        "relation_coverage": 1.0,
+        "total_score": 0.9020251065492629
+      }
+    },
+    {
+      "text": "The Louvre Museum in Paris, France, is the world's largest art museum. It houses Leonardo da Vinci's Mona Lisa and the ancient Greek statue Venus de Milo.",
+      "answer": "{\"entities\": [\"Louvre Museum\", \"Paris\", \"France\", \"Mona Lisa\", \"Leonardo da Vinci\", \"Venus de Milo\"], \"relations\": [{\"head\": \"Louvre Museum\", \"relation\": \"is located in\", \"tail\": \"Paris\"}, {\"head\": \"Paris\", \"relation\": \"is located in\", \"tail\": \"France\"}, {\"head\": \"Louvre Museum\", \"relation\": \"houses\", \"tail\": \"Mona Lisa\"}, {\"head\": \"Louvre Museum\", \"relation\": \"houses\", \"tail\": \"Venus de Milo\"}, {\"head\": \"Leonardo da Vinci\", \"relation\": \"created\", \"tail\": \"Mona Lisa\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7995134830474854,
+        "relation_coverage": 1.0,
+        "total_score": 0.9298297190666199
+      }
+    },
+    {
+      "text": "Martin Luther King Jr. led the American civil rights movement. He delivered his famous 'I Have a Dream' speech in Washington D.C. and was awarded the Nobel Peace Prize in 1964.",
+      "answer": "{\"entities\": [\"Martin Luther King Jr.\", \"American civil rights movement\", \"I Have a Dream\", \"Washington D.C.\", \"Nobel Peace Prize\"], \"relations\": [{\"head\": \"Martin Luther King Jr.\", \"relation\": \"led\", \"tail\": \"American civil rights movement\"}, {\"head\": \"Martin Luther King Jr.\", \"relation\": \"delivered\", \"tail\": \"I Have a Dream\"}, {\"head\": \"Martin Luther King Jr.\", \"relation\": \"delivered speech in\", \"tail\": \"Washington D.C.\"}, {\"head\": \"Martin Luther King Jr.\", \"relation\": \"was awarded\", \"tail\": \"Nobel Peace Prize\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7302152812480927,
+        "relation_coverage": 1.0,
+        "total_score": 0.9055753484368324
+      }
+    },
+    {
+      "text": "Photosynthesis is a process used by plants to convert sunlight into food. It takes place in the chloroplasts and requires carbon dioxide and water to produce glucose and oxygen.",
+      "answer": "{\"entities\": [\"photosynthesis\", \"plants\", \"sunlight\", \"chloroplasts\", \"carbon dioxide\", \"water\", \"glucose\", \"oxygen\"], \"relations\": [{\"head\": \"plants\", \"relation\": \"use\", \"tail\": \"photosynthesis\"}, {\"head\": \"photosynthesis\", \"relation\": \"converts\", \"tail\": \"sunlight\"}, {\"head\": \"photosynthesis\", \"relation\": \"takes place in\", \"tail\": \"chloroplasts\"}, {\"head\": \"photosynthesis\", \"relation\": \"requires\", \"tail\": \"carbon dioxide\"}, {\"head\": \"photosynthesis\", \"relation\": \"requires\", \"tail\": \"water\"}, {\"head\": \"photosynthesis\", \"relation\": \"produces\", \"tail\": \"glucose\"}, {\"head\": \"photosynthesis\", \"relation\": \"produces\", \"tail\": \"oxygen\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8335657886096409,
+        "relation_coverage": 1.0,
+        "total_score": 0.9417480260133743
+      }
+    },
+    {
+      "text": "The Berlin Wall separated East Berlin and West Berlin from 1961 to 1989. Its fall marked the beginning of the reunification of Germany.",
+      "answer": "{\"entities\": [\"Berlin Wall\", \"East Berlin\", \"West Berlin\", \"Germany\"], \"relations\": [{\"head\": \"Berlin Wall\", \"relation\": \"separated\", \"tail\": \"East Berlin\"}, {\"head\": \"Berlin Wall\", \"relation\": \"separated\", \"tail\": \"West Berlin\"}, {\"head\": \"Berlin Wall\", \"relation\": \"fall of marked\", \"tail\": \"reunification of Germany\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 0.6666666666666666,
+        "relation_correctness": 0.5159923434257507,
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.6972639868656795
+      }
+    },
+    {
+      "text": "The Amazon rainforest is located primarily in Brazil but also extends into Colombia, Peru, and Venezuela. It is home to approximately 10% of all species on Earth.",
+      "answer": "{\"entities\": [\"Amazon rainforest\", \"Brazil\", \"Colombia\", \"Peru\", \"Venezuela\"], \"relations\": [{\"head\": \"Amazon rainforest\", \"relation\": \"is primarily located in\", \"tail\": \"Brazil\"}, {\"head\": \"Amazon rainforest\", \"relation\": \"extends into\", \"tail\": \"Colombia\"}, {\"head\": \"Amazon rainforest\", \"relation\": \"extends into\", \"tail\": \"Peru\"}, {\"head\": \"Amazon rainforest\", \"relation\": \"extends into\", \"tail\": \"Venezuela\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8208058327436447,
+        "relation_coverage": 1.0,
+        "total_score": 0.9372820414602757
+      }
+    },
+    {
+      "text": "Archimedes was a Greek mathematician and inventor from Syracuse. He discovered the principle of buoyancy, now known as Archimedes' principle, while taking a bath.",
+      "answer": "{\"entities\": [\"Archimedes\", \"Syracuse\", \"Archimedes' principle\", \"buoyancy\"], \"relations\": [{\"head\": \"Archimedes\", \"relation\": \"was from\", \"tail\": \"Syracuse\"}, {\"head\": \"Archimedes\", \"relation\": \"discovered\", \"tail\": \"Archimedes' principle\"}, {\"head\": \"Archimedes' principle\", \"relation\": \"describes\", \"tail\": \"buoyancy\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.38037912050882977,
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.6831326921780905
+      }
+    },
+    {
+      "text": "Airbus SE is a European aerospace corporation headquartered in Leiden, Netherlands. It was formed from a consortium of European aviation firms and is Boeing's main competitor.",
+      "answer": "{\"entities\": [\"Airbus SE\", \"Leiden\", \"Netherlands\", \"Boeing\"], \"relations\": [{\"head\": \"Airbus SE\", \"relation\": \"is headquartered in\", \"tail\": \"Leiden\"}, {\"head\": \"Leiden\", \"relation\": \"is located in\", \"tail\": \"Netherlands\"}, {\"head\": \"Airbus SE\", \"relation\": \"competes with\", \"tail\": \"Boeing\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7631281812985738,
+        "relation_coverage": 1.0,
+        "total_score": 0.9170948634545009
+      }
+    },
+    {
+      "text": "The Ottoman Empire was a multi-ethnic state founded by Osman I around 1299. At its peak, it encompassed territories in Southeast Europe, Western Asia, and North Africa, and was ruled from Constantinople.",
+      "answer": "{\"entities\": [\"Ottoman Empire\", \"Osman I\", \"Southeast Europe\", \"Western Asia\", \"North Africa\", \"Constantinople\"], \"relations\": [{\"head\": \"Osman I\", \"relation\": \"founded\", \"tail\": \"Ottoman Empire\"}, {\"head\": \"Ottoman Empire\", \"relation\": \"encompassed\", \"tail\": \"Southeast Europe\"}, {\"head\": \"Ottoman Empire\", \"relation\": \"encompassed\", \"tail\": \"Western Asia\"}, {\"head\": \"Ottoman Empire\", \"relation\": \"encompassed\", \"tail\": \"North Africa\"}, {\"head\": \"Ottoman Empire\", \"relation\": \"was ruled from\", \"tail\": \"Constantinople\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7872725486755371,
+        "relation_coverage": 1.0,
+        "total_score": 0.9255453920364379
+      }
+    },
+    {
+      "text": "Penicillin was discovered by Alexander Fleming in 1928. The antibiotic was further developed by Howard Florey and Ernst Boris Chain, who shared the Nobel Prize in Physiology or Medicine with Fleming.",
+      "answer": "{\"entities\": [\"Penicillin\", \"Alexander Fleming\", \"Howard Florey\", \"Ernst Boris Chain\", \"Nobel Prize in Physiology or Medicine\"], \"relations\": [{\"head\": \"Alexander Fleming\", \"relation\": \"discovered\", \"tail\": \"Penicillin\"}, {\"head\": \"Howard Florey\", \"relation\": \"developed\", \"tail\": \"Penicillin\"}, {\"head\": \"Ernst Boris Chain\", \"relation\": \"developed\", \"tail\": \"Penicillin\"}, {\"head\": \"Alexander Fleming\", \"relation\": \"received\", \"tail\": \"Nobel Prize in Physiology or Medicine\"}, {\"head\": \"Howard Florey\", \"relation\": \"received\", \"tail\": \"Nobel Prize in Physiology or Medicine\"}, {\"head\": \"Ernst Boris Chain\", \"relation\": \"received\", \"tail\": \"Nobel Prize in Physiology or Medicine\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5086198548475901,
+        "relation_coverage": 1.0,
+        "total_score": 0.8280169491966566
+      }
+    },
+    {
+      "text": "The Kyoto Protocol is an international treaty that extended the United Nations Framework Convention on Climate Change (UNFCCC). It was adopted in Kyoto, Japan, in 1997 and required developed nations to reduce greenhouse gas emissions.",
+      "answer": "{\"entities\": [\"Kyoto Protocol\", \"United Nations Framework Convention on Climate Change\", \"Kyoto\", \"Japan\", \"greenhouse gas emissions\"], \"relations\": [{\"head\": \"Kyoto Protocol\", \"relation\": \"extended\", \"tail\": \"United Nations Framework Convention on Climate Change\"}, {\"head\": \"Kyoto Protocol\", \"relation\": \"was adopted in\", \"tail\": \"Kyoto\"}, {\"head\": \"Kyoto\", \"relation\": \"is located in\", \"tail\": \"Japan\"}, {\"head\": \"Kyoto Protocol\", \"relation\": \"required reduction of\", \"tail\": \"greenhouse gas emissions\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8217350393533707,
+        "relation_coverage": 1.0,
+        "total_score": 0.9376072637736798
+      }
+    },
+    {
+      "text": "Socrates was a Greek philosopher from Athens. He was the teacher of Plato, who in turn was the teacher of Aristotle. Socrates was sentenced to death by the Athenian government.",
+      "answer": "{\"entities\": [\"Socrates\", \"Athens\", \"Plato\", \"Aristotle\", \"Athenian government\"], \"relations\": [{\"head\": \"Socrates\", \"relation\": \"was from\", \"tail\": \"Athens\"}, {\"head\": \"Socrates\", \"relation\": \"was teacher of\", \"tail\": \"Plato\"}, {\"head\": \"Plato\", \"relation\": \"was teacher of\", \"tail\": \"Aristotle\"}, {\"head\": \"Athenian government\", \"relation\": \"sentenced to death\", \"tail\": \"Socrates\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7067646533250809,
+        "relation_coverage": 1.0,
+        "total_score": 0.8973676286637783
+      }
+    },
+    {
+      "text": "The Grand Canyon is a steep-sided canyon carved by the Colorado River in Arizona, USA. It is a UNESCO World Heritage Site and one of the Seven Natural Wonders of the World.",
+      "answer": "{\"entities\": [\"Grand Canyon\", \"Colorado River\", \"Arizona\", \"USA\", \"UNESCO World Heritage Site\", \"Seven Natural Wonders of the World\"], \"relations\": [{\"head\": \"Colorado River\", \"relation\": \"carved\", \"tail\": \"Grand Canyon\"}, {\"head\": \"Grand Canyon\", \"relation\": \"is located in\", \"tail\": \"Arizona\"}, {\"head\": \"Arizona\", \"relation\": \"is located in\", \"tail\": \"USA\"}, {\"head\": \"Grand Canyon\", \"relation\": \"is designated as\", \"tail\": \"UNESCO World Heritage Site\"}, {\"head\": \"Grand Canyon\", \"relation\": \"is one of\", \"tail\": \"Seven Natural Wonders of the World\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8200178384780884,
+        "relation_coverage": 1.0,
+        "total_score": 0.937006243467331
+      }
+    },
+    {
+      "text": "The Titanic was a British passenger liner that sank in the North Atlantic Ocean in 1912 after colliding with an iceberg. It was operated by the White Star Line.",
+      "answer": "{\"entities\": [\"Titanic\", \"North Atlantic Ocean\", \"iceberg\", \"White Star Line\"], \"relations\": [{\"head\": \"Titanic\", \"relation\": \"sank in\", \"tail\": \"North Atlantic Ocean\"}, {\"head\": \"Titanic\", \"relation\": \"collided with\", \"tail\": \"iceberg\"}, {\"head\": \"White Star Line\", \"relation\": \"operated\", \"tail\": \"Titanic\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8367514411608378,
+        "relation_coverage": 1.0,
+        "total_score": 0.9428630044062932
+      }
+    },
+    {
+      "text": "The Black Hole at the center of the Milky Way is called Sagittarius A*. It has a mass equivalent to about 4 million suns and was first observed by radio astronomers.",
+      "answer": "{\"entities\": [\"Sagittarius A*\", \"Milky Way\", \"radio astronomers\"], \"relations\": [{\"head\": \"Sagittarius A*\", \"relation\": \"is located at center of\", \"tail\": \"Milky Way\"}, {\"head\": \"radio astronomers\", \"relation\": \"first observed\", \"tail\": \"Sagittarius A*\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7932116985321045,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8776240944862365
+      }
+    },
+    {
+      "text": "The Red Cross was founded by Henry Dunant in 1863 in Geneva, Switzerland. It provides humanitarian assistance in conflict zones and natural disasters.",
+      "answer": "{\"entities\": [\"Red Cross\", \"Henry Dunant\", \"Geneva\", \"Switzerland\", \"conflict zones\", \"natural disasters\"], \"relations\": [{\"head\": \"Henry Dunant\", \"relation\": \"founded\", \"tail\": \"Red Cross\"}, {\"head\": \"Red Cross\", \"relation\": \"was founded in\", \"tail\": \"Geneva\"}, {\"head\": \"Geneva\", \"relation\": \"is located in\", \"tail\": \"Switzerland\"}, {\"head\": \"Red Cross\", \"relation\": \"provides assistance in\", \"tail\": \"conflict zones\"}, {\"head\": \"Red Cross\", \"relation\": \"provides assistance in\", \"tail\": \"natural disasters\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7345496773719787,
+        "relation_coverage": 1.0,
+        "total_score": 0.9070923870801926
+      }
+    },
+    {
+      "text": "The Great Sphinx of Giza is a limestone statue located in Giza, Egypt. It is believed to have been built during the reign of Pharaoh Khafre.",
+      "answer": "{\"entities\": [\"Great Sphinx of Giza\", \"Giza\", \"Egypt\", \"Pharaoh Khafre\"], \"relations\": [{\"head\": \"Great Sphinx of Giza\", \"relation\": \"is located in\", \"tail\": \"Giza\"}, {\"head\": \"Giza\", \"relation\": \"is located in\", \"tail\": \"Egypt\"}, {\"head\": \"Pharaoh Khafre\", \"relation\": \"ordered construction of\", \"tail\": \"Great Sphinx of Giza\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6138487706581751,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8148470697303613
+      }
+    },
+    {
+      "text": "James Watt improved the steam engine in the 18th century, making it more efficient. His invention was a major driver of the Industrial Revolution, which began in Britain.",
+      "answer": "{\"entities\": [\"James Watt\", \"steam engine\", \"Industrial Revolution\", \"Britain\"], \"relations\": [{\"head\": \"James Watt\", \"relation\": \"improved\", \"tail\": \"steam engine\"}, {\"head\": \"steam engine\", \"relation\": \"drove\", \"tail\": \"Industrial Revolution\"}, {\"head\": \"Industrial Revolution\", \"relation\": \"began in\", \"tail\": \"Britain\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7000941435496012,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8450329502423604
+      }
+    },
+    {
+      "text": "The vaccine for smallpox was developed by Edward Jenner in 1796. Smallpox was officially declared eradicated by the World Health Organization in 1980.",
+      "answer": "{\"entities\": [\"smallpox vaccine\", \"Edward Jenner\", \"smallpox\", \"World Health Organization\"], \"relations\": [{\"head\": \"Edward Jenner\", \"relation\": \"developed\", \"tail\": \"smallpox vaccine\"}, {\"head\": \"World Health Organization\", \"relation\": \"declared eradicated\", \"tail\": \"smallpox\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.75,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7896119356155396,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8513641774654389
+      }
+    },
+    {
+      "text": "The Periodic Table of Elements was developed by Dmitri Mendeleev in 1869. It organizes chemical elements by their atomic number and groups elements with similar properties in the same column.",
+      "answer": "{\"entities\": [\"Periodic Table of Elements\", \"Dmitri Mendeleev\", \"chemical elements\", \"atomic number\"], \"relations\": [{\"head\": \"Dmitri Mendeleev\", \"relation\": \"developed\", \"tail\": \"Periodic Table of Elements\"}, {\"head\": \"Periodic Table of Elements\", \"relation\": \"organizes\", \"tail\": \"chemical elements\"}, {\"head\": \"Periodic Table of Elements\", \"relation\": \"uses\", \"tail\": \"atomic number\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8380307157834371,
+        "relation_coverage": 1.0,
+        "total_score": 0.943310750524203
+      }
+    },
+    {
+      "text": "The Mongol Empire was founded by Genghis Khan in 1206. At its peak it was the largest contiguous empire in history, stretching from China to Eastern Europe.",
+      "answer": "{\"entities\": [\"Mongol Empire\", \"Genghis Khan\", \"China\", \"Eastern Europe\"], \"relations\": [{\"head\": \"Genghis Khan\", \"relation\": \"founded\", \"tail\": \"Mongol Empire\"}, {\"head\": \"Mongol Empire\", \"relation\": \"stretched from\", \"tail\": \"China\"}, {\"head\": \"Mongol Empire\", \"relation\": \"stretched to\", \"tail\": \"Eastern Europe\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8367554942766825,
+        "relation_coverage": 1.0,
+        "total_score": 0.9428644229968389
+      }
+    },
+    {
+      "text": "The Rosetta Stone is an ancient Egyptian stele discovered in 1799 by French soldiers near the town of Rashid (Rosetta), Egypt. It was crucial in deciphering Egyptian hieroglyphics.",
+      "answer": "{\"entities\": [\"Rosetta Stone\", \"Egypt\", \"Rashid\", \"French soldiers\", \"Egyptian hieroglyphics\"], \"relations\": [{\"head\": \"French soldiers\", \"relation\": \"discovered\", \"tail\": \"Rosetta Stone\"}, {\"head\": \"Rosetta Stone\", \"relation\": \"was discovered near\", \"tail\": \"Rashid\"}, {\"head\": \"Rashid\", \"relation\": \"is located in\", \"tail\": \"Egypt\"}, {\"head\": \"Rosetta Stone\", \"relation\": \"helped decipher\", \"tail\": \"Egyptian hieroglyphics\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8268612772226334,
+        "relation_coverage": 1.0,
+        "total_score": 0.9394014470279216
+      }
+    },
+    {
+      "text": "CRISPR-Cas9 is a gene-editing technology developed by Jennifer Doudna and Emmanuelle Charpentier. It allows scientists to edit DNA sequences and is used in medical research and agriculture.",
+      "answer": "{\"entities\": [\"CRISPR-Cas9\", \"Jennifer Doudna\", \"Emmanuelle Charpentier\", \"DNA\", \"medical research\", \"agriculture\"], \"relations\": [{\"head\": \"Jennifer Doudna\", \"relation\": \"developed\", \"tail\": \"CRISPR-Cas9\"}, {\"head\": \"Emmanuelle Charpentier\", \"relation\": \"developed\", \"tail\": \"CRISPR-Cas9\"}, {\"head\": \"CRISPR-Cas9\", \"relation\": \"edits\", \"tail\": \"DNA\"}, {\"head\": \"CRISPR-Cas9\", \"relation\": \"is used in\", \"tail\": \"medical research\"}, {\"head\": \"CRISPR-Cas9\", \"relation\": \"is used in\", \"tail\": \"agriculture\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5733454436063766,
+        "relation_coverage": 1.0,
+        "total_score": 0.8506709052622318
+      }
+    },
+    {
+      "text": "The Jazz music genre originated in New Orleans, Louisiana, in the late 19th and early 20th centuries. It was influenced by blues, ragtime, and African musical traditions.",
+      "answer": "{\"entities\": [\"Jazz\", \"New Orleans\", \"Louisiana\", \"blues\", \"ragtime\", \"African musical traditions\"], \"relations\": [{\"head\": \"Jazz\", \"relation\": \"originated in\", \"tail\": \"New Orleans\"}, {\"head\": \"New Orleans\", \"relation\": \"is located in\", \"tail\": \"Louisiana\"}, {\"head\": \"Jazz\", \"relation\": \"was influenced by\", \"tail\": \"blues\"}, {\"head\": \"Jazz\", \"relation\": \"was influenced by\", \"tail\": \"ragtime\"}, {\"head\": \"Jazz\", \"relation\": \"was influenced by\", \"tail\": \"African musical traditions\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7839116334915162,
+        "relation_coverage": 1.0,
+        "total_score": 0.9243690717220306
+      }
+    },
+    {
+      "text": "Mount Fuji is the highest mountain in Japan, located in Shizuoka and Yamanashi prefectures. It is an active stratovolcano and a UNESCO World Heritage Site.",
+      "answer": "{\"entities\": [\"Mount Fuji\", \"Japan\", \"Shizuoka\", \"Yamanashi\", \"UNESCO World Heritage Site\"], \"relations\": [{\"head\": \"Mount Fuji\", \"relation\": \"is located in\", \"tail\": \"Japan\"}, {\"head\": \"Mount Fuji\", \"relation\": \"spans\", \"tail\": \"Shizuoka\"}, {\"head\": \"Mount Fuji\", \"relation\": \"spans\", \"tail\": \"Yamanashi\"}, {\"head\": \"Mount Fuji\", \"relation\": \"is designated as\", \"tail\": \"UNESCO World Heritage Site\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6366712003946304,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8228349201381207
+      }
+    },
+    {
+      "text": "The Higgs boson was theoretically predicted by physicist Peter Higgs in 1964. It was experimentally confirmed in 2012 by scientists at CERN using the Large Hadron Collider.",
+      "answer": "{\"entities\": [\"Higgs boson\", \"Peter Higgs\", \"CERN\", \"Large Hadron Collider\"], \"relations\": [{\"head\": \"Peter Higgs\", \"relation\": \"predicted\", \"tail\": \"Higgs boson\"}, {\"head\": \"CERN\", \"relation\": \"confirmed\", \"tail\": \"Higgs boson\"}, {\"head\": \"CERN\", \"relation\": \"used\", \"tail\": \"Large Hadron Collider\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7765753070513407,
+        "relation_coverage": 1.0,
+        "total_score": 0.9218013574679692
+      }
+    },
+    {
+      "text": "Nelson Mandela was the first Black president of South Africa. He served 27 years in prison on Robben Island before leading the country's transition from apartheid.",
+      "answer": "{\"entities\": [\"Nelson Mandela\", \"South Africa\", \"Robben Island\", \"apartheid\"], \"relations\": [{\"head\": \"Nelson Mandela\", \"relation\": \"was president of\", \"tail\": \"South Africa\"}, {\"head\": \"Nelson Mandela\", \"relation\": \"was imprisoned on\", \"tail\": \"Robben Island\"}, {\"head\": \"Nelson Mandela\", \"relation\": \"led transition from\", \"tail\": \"apartheid\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6317693293094635,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8211192652583122
+      }
+    },
+    {
+      "text": "The Parthenon is an ancient temple on the Acropolis of Athens, Greece. It was dedicated to the goddess Athena and was built under the supervision of the sculptor Phidias.",
+      "answer": "{\"entities\": [\"Parthenon\", \"Acropolis\", \"Athens\", \"Greece\", \"Athena\", \"Phidias\"], \"relations\": [{\"head\": \"Parthenon\", \"relation\": \"is located on\", \"tail\": \"Acropolis\"}, {\"head\": \"Acropolis\", \"relation\": \"is located in\", \"tail\": \"Athens\"}, {\"head\": \"Athens\", \"relation\": \"is located in\", \"tail\": \"Greece\"}, {\"head\": \"Parthenon\", \"relation\": \"was dedicated to\", \"tail\": \"Athena\"}, {\"head\": \"Phidias\", \"relation\": \"supervised construction of\", \"tail\": \"Parthenon\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8183443903923034,
+        "relation_coverage": 1.0,
+        "total_score": 0.9364205366373063
+      }
+    },
+    {
+      "text": "Sam Altman is the CEO of OpenAI. OpenAI developed the GPT series of language models and the ChatGPT chatbot. The company is backed by Microsoft.",
+      "answer": "{\"entities\": [\"Sam Altman\", \"OpenAI\", \"GPT\", \"ChatGPT\", \"Microsoft\"], \"relations\": [{\"head\": \"Sam Altman\", \"relation\": \"is CEO of\", \"tail\": \"OpenAI\"}, {\"head\": \"OpenAI\", \"relation\": \"developed\", \"tail\": \"GPT\"}, {\"head\": \"OpenAI\", \"relation\": \"developed\", \"tail\": \"ChatGPT\"}, {\"head\": \"Microsoft\", \"relation\": \"backs\", \"tail\": \"OpenAI\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7982224375009537,
+        "relation_coverage": 1.0,
+        "total_score": 0.9293778531253337
+      }
+    },
+    {
+      "text": "The cholera bacterium Vibrio cholerae spreads primarily through contaminated water. John Snow, considered the father of modern epidemiology, identified the source of a cholera outbreak in London in 1854.",
+      "answer": "{\"entities\": [\"Vibrio cholerae\", \"cholera\", \"water\", \"John Snow\", \"London\"], \"relations\": [{\"head\": \"Vibrio cholerae\", \"relation\": \"causes\", \"tail\": \"cholera\"}, {\"head\": \"Vibrio cholerae\", \"relation\": \"spreads through\", \"tail\": \"water\"}, {\"head\": \"John Snow\", \"relation\": \"identified source of outbreak in\", \"tail\": \"London\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7495038509368896,
+        "relation_coverage": 1.0,
+        "total_score": 0.9123263478279114
+      }
+    },
+    {
+      "text": "The Wright Brothers, Orville and Wilbur Wright, made the first successful powered airplane flight in Kitty Hawk, North Carolina, in 1903.",
+      "answer": "{\"entities\": [\"Orville Wright\", \"Wilbur Wright\", \"airplane\", \"Kitty Hawk\", \"North Carolina\"], \"relations\": [{\"head\": \"Orville Wright\", \"relation\": \"made first flight of\", \"tail\": \"airplane\"}, {\"head\": \"Wilbur Wright\", \"relation\": \"made first flight of\", \"tail\": \"airplane\"}, {\"head\": \"airplane\", \"relation\": \"first flew in\", \"tail\": \"Kitty Hawk\"}, {\"head\": \"Kitty Hawk\", \"relation\": \"is located in\", \"tail\": \"North Carolina\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.8,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.48924387991428375,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7512353579699994
+      }
+    },
+    {
+      "text": "The Baroque music style originated in Italy in the 17th century. Key composers of the Baroque period include Johann Sebastian Bach, George Frideric Handel, and Antonio Vivaldi.",
+      "answer": "{\"entities\": [\"Baroque music\", \"Italy\", \"Johann Sebastian Bach\", \"George Frideric Handel\", \"Antonio Vivaldi\"], \"relations\": [{\"head\": \"Baroque music\", \"relation\": \"originated in\", \"tail\": \"Italy\"}, {\"head\": \"Johann Sebastian Bach\", \"relation\": \"composed in\", \"tail\": \"Baroque music\"}, {\"head\": \"George Frideric Handel\", \"relation\": \"composed in\", \"tail\": \"Baroque music\"}, {\"head\": \"Antonio Vivaldi\", \"relation\": \"composed in\", \"tail\": \"Baroque music\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6684304028749466,
+        "relation_coverage": 1.0,
+        "total_score": 0.8839506410062313
+      }
+    },
+    {
+      "text": "The World Bank is an international financial institution headquartered in Washington, D.C. It provides loans and grants to governments of low- and middle-income countries.",
+      "answer": "{\"entities\": [\"World Bank\", \"Washington D.C.\", \"low-income countries\", \"middle-income countries\"], \"relations\": [{\"head\": \"World Bank\", \"relation\": \"is headquartered in\", \"tail\": \"Washington D.C.\"}, {\"head\": \"World Bank\", \"relation\": \"provides loans to\", \"tail\": \"low-income countries\"}, {\"head\": \"World Bank\", \"relation\": \"provides loans to\", \"tail\": \"middle-income countries\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.5,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6357589066028595,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7725156173110008
+      }
+    },
+    {
+      "text": "The Spanish Inquisition was established by Catholic Monarchs Ferdinand II and Isabella I in 1478. It was intended to maintain Catholic orthodoxy in the Kingdom of Spain and was abolished in 1834.",
+      "answer": "{\"entities\": [\"Spanish Inquisition\", \"Ferdinand II\", \"Isabella I\", \"Spain\", \"Catholic orthodoxy\"], \"relations\": [{\"head\": \"Ferdinand II\", \"relation\": \"established\", \"tail\": \"Spanish Inquisition\"}, {\"head\": \"Isabella I\", \"relation\": \"established\", \"tail\": \"Spanish Inquisition\"}, {\"head\": \"Spanish Inquisition\", \"relation\": \"operated in\", \"tail\": \"Spain\"}, {\"head\": \"Spanish Inquisition\", \"relation\": \"maintained\", \"tail\": \"Catholic orthodoxy\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.5697518438100815,
+        "relation_coverage": 1.0,
+        "total_score": 0.8494131453335285
+      }
+    },
+    {
+      "text": "The Ganges River flows through India and Bangladesh before emptying into the Bay of Bengal. It is considered sacred in Hinduism and is a major source of water for millions of people.",
+      "answer": "{\"entities\": [\"Ganges River\", \"India\", \"Bangladesh\", \"Bay of Bengal\", \"Hinduism\"], \"relations\": [{\"head\": \"Ganges River\", \"relation\": \"flows through\", \"tail\": \"India\"}, {\"head\": \"Ganges River\", \"relation\": \"flows through\", \"tail\": \"Bangladesh\"}, {\"head\": \"Ganges River\", \"relation\": \"empties into\", \"tail\": \"Bay of Bengal\"}, {\"head\": \"Ganges River\", \"relation\": \"is sacred in\", \"tail\": \"Hinduism\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7137559056282043,
+        "relation_coverage": 1.0,
+        "total_score": 0.8998145669698715
+      }
+    },
+    {
+      "text": "The human genome project was an international scientific research project that completed the sequencing of the human genome in 2003. It was coordinated by the U.S. National Institutes of Health.",
+      "answer": "{\"entities\": [\"Human Genome Project\", \"human genome\", \"U.S. National Institutes of Health\"], \"relations\": [{\"head\": \"Human Genome Project\", \"relation\": \"sequenced\", \"tail\": \"human genome\"}, {\"head\": \"U.S. National Institutes of Health\", \"relation\": \"coordinated\", \"tail\": \"Human Genome Project\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.653288722038269,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.8286510527133941
+      }
+    },
+    {
+      "text": "The Aztec Empire was centered in the Valley of Mexico and ruled by a series of emperors called tlatoani. Emperor Moctezuma II was in power when Spanish conquistador Hernán Cortés arrived in 1519.",
+      "answer": "{\"entities\": [\"Aztec Empire\", \"Valley of Mexico\", \"Moctezuma II\", \"Hernán Cortés\", \"Spain\"], \"relations\": [{\"head\": \"Aztec Empire\", \"relation\": \"was centered in\", \"tail\": \"Valley of Mexico\"}, {\"head\": \"Moctezuma II\", \"relation\": \"ruled\", \"tail\": \"Aztec Empire\"}, {\"head\": \"Hernán Cortés\", \"relation\": \"arrived in territory of\", \"tail\": \"Aztec Empire\"}, {\"head\": \"Hernán Cortés\", \"relation\": \"was from\", \"tail\": \"Spain\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.8,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.6799876615405083,
+        "relation_coverage": 1.0,
+        "total_score": 0.8679956815391779
+      }
+    },
+    {
+      "text": "The General Theory of Relativity was published by Albert Einstein in 1915. It describes gravitation as a geometric property of space and time, and predicted the existence of black holes and gravitational waves.",
+      "answer": "{\"entities\": [\"General Theory of Relativity\", \"Albert Einstein\", \"gravitation\", \"space\", \"time\", \"black holes\", \"gravitational waves\"], \"relations\": [{\"head\": \"Albert Einstein\", \"relation\": \"published\", \"tail\": \"General Theory of Relativity\"}, {\"head\": \"General Theory of Relativity\", \"relation\": \"describes\", \"tail\": \"gravitation\"}, {\"head\": \"General Theory of Relativity\", \"relation\": \"predicted\", \"tail\": \"black holes\"}, {\"head\": \"General Theory of Relativity\", \"relation\": \"predicted\", \"tail\": \"gravitational waves\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7839589565992355,
+        "relation_coverage": 1.0,
+        "total_score": 0.9243856348097325
+      }
+    },
+    {
+      "text": "Angkor Wat is a temple complex in Cambodia built by Emperor Suryavarman II in the 12th century. It is the largest religious monument in the world and is dedicated to the Hindu god Vishnu.",
+      "answer": "{\"entities\": [\"Angkor Wat\", \"Cambodia\", \"Suryavarman II\", \"Vishnu\"], \"relations\": [{\"head\": \"Angkor Wat\", \"relation\": \"is located in\", \"tail\": \"Cambodia\"}, {\"head\": \"Suryavarman II\", \"relation\": \"built\", \"tail\": \"Angkor Wat\"}, {\"head\": \"Angkor Wat\", \"relation\": \"is dedicated to\", \"tail\": \"Vishnu\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8042001525561014,
+        "relation_coverage": 1.0,
+        "total_score": 0.9314700533946355
+      }
+    },
+    {
+      "text": "The Chernobyl disaster occurred in April 1986 at the No. 4 reactor of the Chernobyl Nuclear Power Plant near the city of Pripyat in Ukraine. It was caused by a flawed reactor design and poor operating procedures.",
+      "answer": "{\"entities\": [\"Chernobyl disaster\", \"Chernobyl Nuclear Power Plant\", \"Pripyat\", \"Ukraine\"], \"relations\": [{\"head\": \"Chernobyl disaster\", \"relation\": \"occurred at\", \"tail\": \"Chernobyl Nuclear Power Plant\"}, {\"head\": \"Chernobyl Nuclear Power Plant\", \"relation\": \"is located near\", \"tail\": \"Pripyat\"}, {\"head\": \"Pripyat\", \"relation\": \"is located in\", \"tail\": \"Ukraine\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8250916202863058,
+        "relation_coverage": 1.0,
+        "total_score": 0.9387820671002071
+      }
+    },
+    {
+      "text": "The Strait of Gibraltar separates Europe from Africa and connects the Atlantic Ocean to the Mediterranean Sea. It lies between Spain to the north and Morocco to the south.",
+      "answer": "{\"entities\": [\"Strait of Gibraltar\", \"Europe\", \"Africa\", \"Atlantic Ocean\", \"Mediterranean Sea\", \"Spain\", \"Morocco\"], \"relations\": [{\"head\": \"Strait of Gibraltar\", \"relation\": \"separates\", \"tail\": \"Europe\"}, {\"head\": \"Strait of Gibraltar\", \"relation\": \"separates\", \"tail\": \"Africa\"}, {\"head\": \"Strait of Gibraltar\", \"relation\": \"connects\", \"tail\": \"Atlantic Ocean\"}, {\"head\": \"Strait of Gibraltar\", \"relation\": \"connects\", \"tail\": \"Mediterranean Sea\"}, {\"head\": \"Spain\", \"relation\": \"borders to the north of\", \"tail\": \"Strait of Gibraltar\"}, {\"head\": \"Morocco\", \"relation\": \"borders to the south of\", \"tail\": \"Strait of Gibraltar\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.49544146408637363,
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7734045124302308
+      }
+    },
+    {
+      "text": "Rembrandt van Rijn was a Dutch painter and etcher born in Leiden, Netherlands. He is widely regarded as one of the greatest painters in European history and created The Night Watch.",
+      "answer": "{\"entities\": [\"Rembrandt van Rijn\", \"Leiden\", \"Netherlands\", \"The Night Watch\"], \"relations\": [{\"head\": \"Rembrandt van Rijn\", \"relation\": \"was born in\", \"tail\": \"Leiden\"}, {\"head\": \"Leiden\", \"relation\": \"is located in\", \"tail\": \"Netherlands\"}, {\"head\": \"Rembrandt van Rijn\", \"relation\": \"created\", \"tail\": \"The Night Watch\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.737449030081431,
+        "relation_coverage": 1.0,
+        "total_score": 0.9081071605285008
+      }
+    },
+    {
+      "text": "The United Nations was established in 1945 after World War II. It is headquartered in New York City and has 193 member states. Its primary objectives include maintaining international peace and security.",
+      "answer": "{\"entities\": [\"United Nations\", \"World War II\", \"New York City\", \"international peace\", \"security\"], \"relations\": [{\"head\": \"United Nations\", \"relation\": \"was established after\", \"tail\": \"World War II\"}, {\"head\": \"United Nations\", \"relation\": \"is headquartered in\", \"tail\": \"New York City\"}, {\"head\": \"United Nations\", \"relation\": \"aims to maintain\", \"tail\": \"international peace\"}, {\"head\": \"United Nations\", \"relation\": \"aims to maintain\", \"tail\": \"security\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.9087741672992706,
+        "relation_coverage": 1.0,
+        "total_score": 0.9680709585547448
+      }
+    },
+    {
+      "text": "The Battle of Waterloo was fought in 1815 in present-day Belgium. Napoleon Bonaparte was defeated by the Duke of Wellington leading an allied coalition and was subsequently exiled to Saint Helena.",
+      "answer": "{\"entities\": [\"Battle of Waterloo\", \"Belgium\", \"Napoleon Bonaparte\", \"Duke of Wellington\", \"Saint Helena\"], \"relations\": [{\"head\": \"Battle of Waterloo\", \"relation\": \"was fought in\", \"tail\": \"Belgium\"}, {\"head\": \"Duke of Wellington\", \"relation\": \"defeated\", \"tail\": \"Napoleon Bonaparte\"}, {\"head\": \"Napoleon Bonaparte\", \"relation\": \"was exiled to\", \"tail\": \"Saint Helena\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8753332694371542,
+        "relation_coverage": 1.0,
+        "total_score": 0.956366644303004
+      }
+    },
+    {
+      "text": "Oxygen was discovered by Carl Wilhelm Scheele in 1772, though it was also independently discovered by Joseph Priestley in 1774. Antoine Lavoisier named the element and recognized its role in combustion.",
+      "answer": "{\"entities\": [\"oxygen\", \"Carl Wilhelm Scheele\", \"Joseph Priestley\", \"Antoine Lavoisier\", \"combustion\"], \"relations\": [{\"head\": \"Carl Wilhelm Scheele\", \"relation\": \"discovered\", \"tail\": \"oxygen\"}, {\"head\": \"Joseph Priestley\", \"relation\": \"discovered\", \"tail\": \"oxygen\"}, {\"head\": \"Antoine Lavoisier\", \"relation\": \"named\", \"tail\": \"oxygen\"}, {\"head\": \"Antoine Lavoisier\", \"relation\": \"recognized role of oxygen in\", \"tail\": \"combustion\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.7251343280076981,
+        "relation_coverage": 1.0,
+        "total_score": 0.9037970148026943
+      }
+    },
+    {
+      "text": "The Korean War began in 1950 when North Korea invaded South Korea. The United States and other United Nations members intervened on behalf of South Korea, while China supported North Korea.",
+      "answer": "{\"entities\": [\"Korean War\", \"North Korea\", \"South Korea\", \"United States\", \"United Nations\", \"China\"], \"relations\": [{\"head\": \"North Korea\", \"relation\": \"invaded\", \"tail\": \"South Korea\"}, {\"head\": \"United States\", \"relation\": \"intervened on behalf of\", \"tail\": \"South Korea\"}, {\"head\": \"United Nations\", \"relation\": \"intervened in\", \"tail\": \"Korean War\"}, {\"head\": \"China\", \"relation\": \"supported\", \"tail\": \"North Korea\"}]}",
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 1.0,
+        "relation_grounding": 1.0,
+        "relation_correctness": 0.8720682561397552,
+        "relation_coverage": 1.0,
+        "total_score": 0.9552238896489144
+      }
+    }
+  ]
+}
