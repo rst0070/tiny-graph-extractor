@@ -1,15 +1,15 @@
 import pytest
 
 from src.reward.reward import (
-    anti_gaming_guards,
     compute_reward,
-    l0_schema_gate,
-    l1_atomicity,
-    l1_consistency,
-    l1_dedup,
-    l1_grounding,
-    l2_coverage,
-    l2_faithfulness,
+    per_triplet_nli_scores,
+    r_entity_dedup,
+    r_entity_grounding,
+    r_relation_correctness,
+    r_relation_coverage,
+    r_relation_dedup,
+    r_relation_grounding,
+    r_structure,
     verbalize_triplet,
 )
 from src.reward.type import NLIScorer, RewardWeights
@@ -29,110 +29,65 @@ class FakeNLIScorer(NLIScorer):
         return self._scores.get((premise, hypothesis), self._default)
 
 
-# --- L0: schema gate ---
+# --- r_structure ---
 
 
-def test_l0_schema_gate_valid_json_returns_graph():
-    graph = Graph(entities=["A"], relations=[])
-    assert l0_schema_gate(graph.to_json()) == (graph, 0.0)
+def test_structure_valid_json_returns_graph_and_full_score():
+    graph = Graph(entities=["A", "B"], relations=[Triplet("A", "r", "B")])
+    assert r_structure(graph.to_json()) == (graph, 1.0)
 
 
-def test_l0_schema_gate_malformed_or_missing_field_json_returns_none():
-    assert l0_schema_gate("not json at all") == (None, -1.0)
-    assert l0_schema_gate("{broken") == (None, -1.0)
-    assert l0_schema_gate("") == (None, -1.0)
-    assert l0_schema_gate('{"entities": "not a list", "relations": []}') == (
+def test_structure_malformed_or_missing_field_json_returns_sentinel():
+    assert r_structure("not json at all") == (None, -1.0)
+    assert r_structure("{broken") == (None, -1.0)
+    assert r_structure("") == (None, -1.0)
+    assert r_structure('{"entities": "not a list", "relations": []}') == (None, -1.0)
+    assert r_structure('{"entities": [], "relations": [{"head": "A"}]}') == (
         None,
         -1.0,
     )
-    assert l0_schema_gate('{"entities": [], "relations": [{"head": "A"}]}') == (
-        None,
-        -1.0,
-    )
 
 
-# --- L1: grounding ---
-
-
-def test_grounding_full_when_head_and_tail_in_source():
-    pred = Graph(entities=[], relations=[Triplet("Apple", "founded_by", "Steve Jobs")])
-    source = "Apple was founded by Steve Jobs in 1976."
-    assert l1_grounding(pred, source) == 1.0
-
-
-def test_grounding_partial_when_one_relation_not_grounded():
-    pred = Graph(
-        entities=[],
-        relations=[
-            Triplet("Apple", "founded_by", "Steve Jobs"),
-            Triplet("Google", "founded_by", "Larry Page"),
-        ],
-    )
-    source = "Apple was founded by Steve Jobs."
-    assert l1_grounding(pred, source) == 0.5
-
-
-def test_grounding_is_case_and_whitespace_insensitive():
-    pred = Graph(
-        entities=[], relations=[Triplet("apple", "founded_by", "steve   jobs")]
-    )
-    source = "APPLE was founded by Steve Jobs."
-    assert l1_grounding(pred, source) == 1.0
-
-
-def test_grounding_vacuous_true_on_empty_graph():
-    pred = Graph(entities=[], relations=[])
-    assert l1_grounding(pred, "some text") == 1.0
-
-
-# --- L1: atomicity ---
-
-
-def test_atomicity_flags_conjunction_relations():
-    pred = Graph(
-        entities=[],
-        relations=[
-            Triplet("A", "founded and led", "B"),
-            Triplet("C", "founded_by", "D"),
-        ],
-    )
-    assert l1_atomicity(pred) == 0.5
-
-
-def test_atomicity_flags_overlong_relation_strings():
-    pred = Graph(
-        entities=[],
-        relations=[
-            Triplet("A", "is the founder chief executive chairman president of", "B")
-        ],
-    )
-    assert l1_atomicity(pred) == 0.0
-
-
-def test_atomicity_vacuous_true_on_empty_graph():
-    pred = Graph(entities=[], relations=[])
-    assert l1_atomicity(pred) == 1.0
-
-
-# --- L1: consistency ---
-
-
-def test_consistency_flags_empty_and_self_referential_fields():
+def test_structure_scores_fraction_of_well_formed_relations():
     pred = Graph(
         entities=[],
         relations=[
             Triplet("A", "relates_to", "A"),  # head == tail
             Triplet("A", "", "B"),  # empty relation
-            Triplet("C", "relates_to", "D"),  # consistent
+            Triplet("C", "relates_to", "D"),  # well-formed
         ],
     )
-    assert l1_consistency(pred) == pytest.approx(1 / 3)
+    graph, score = r_structure(pred.to_json())
+    assert graph == pred
+    assert score == pytest.approx(1 / 3)
 
 
-# --- L1: dedup ---
+def test_structure_empty_relations_is_vacuous_full_score():
+    pred = Graph(entities=["A"], relations=[])
+    assert r_structure(pred.to_json()) == (pred, 1.0)
 
 
-def test_dedup_detects_exact_normalized_duplicates():
+# --- r_entity_dedup ---
+
+
+def test_entity_dedup_detects_normalized_duplicates():
+    pred = Graph(entities=["Apple", " apple ", "Google"], relations=[])
+    assert r_entity_dedup(pred) == pytest.approx(2 / 3)
+
+
+def test_entity_dedup_no_duplicates_scores_one():
+    pred = Graph(entities=["Apple", "Google"], relations=[])
+    assert r_entity_dedup(pred) == 1.0
+
+
+def test_entity_dedup_vacuous_on_empty_entities():
+    assert r_entity_dedup(Graph(entities=[], relations=[])) == 1.0
+
+
+# --- r_relation_dedup ---
+
+
+def test_relation_dedup_detects_exact_normalized_duplicates():
     pred = Graph(
         entities=[],
         relations=[
@@ -141,32 +96,102 @@ def test_dedup_detects_exact_normalized_duplicates():
             Triplet("C", "relates_to", "D"),
         ],
     )
-    assert l1_dedup(pred) == pytest.approx(2 / 3)
+    assert r_relation_dedup(pred) == pytest.approx(2 / 3)
 
 
-def test_dedup_no_duplicates_scores_one():
+def test_relation_dedup_no_duplicates_scores_one():
     pred = Graph(
         entities=[],
         relations=[Triplet("A", "r", "B"), Triplet("C", "r", "D")],
     )
-    assert l1_dedup(pred) == 1.0
+    assert r_relation_dedup(pred) == 1.0
 
 
-# --- L2: faithfulness ---
+def test_relation_dedup_vacuous_on_empty_relations():
+    assert r_relation_dedup(Graph(entities=[], relations=[])) == 1.0
 
 
-def test_l2_faithfulness_passes_verbalized_triplet_as_hypothesis():
+# --- r_entity_grounding ---
+
+
+def test_entity_grounding_full_when_all_entities_in_source():
+    pred = Graph(entities=["Apple", "Steve Jobs"], relations=[])
+    source = "Apple was founded by Steve Jobs in 1976."
+    assert r_entity_grounding(pred, source) == 1.0
+
+
+def test_entity_grounding_partial_when_one_entity_not_in_source():
+    pred = Graph(entities=["Apple", "Google"], relations=[])
+    source = "Apple was founded by Steve Jobs."
+    assert r_entity_grounding(pred, source) == 0.5
+
+
+def test_entity_grounding_is_case_and_whitespace_insensitive():
+    pred = Graph(entities=["apple", "steve   jobs"], relations=[])
+    source = "APPLE was founded by Steve Jobs."
+    assert r_entity_grounding(pred, source) == 1.0
+
+
+def test_entity_grounding_vacuous_on_empty_entities():
+    assert r_entity_grounding(Graph(entities=[], relations=[]), "some text") == 1.0
+
+
+# --- r_relation_grounding ---
+
+
+def test_relation_grounding_full_when_endpoints_in_entities():
+    pred = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[Triplet("Apple", "founded_by", "Steve Jobs")],
+    )
+    assert r_relation_grounding(pred) == 1.0
+
+
+def test_relation_grounding_partial_when_endpoint_missing_from_entities():
+    pred = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[
+            Triplet("Apple", "founded_by", "Steve Jobs"),
+            Triplet("Google", "founded_by", "Larry Page"),
+        ],
+    )
+    assert r_relation_grounding(pred) == 0.5
+
+
+def test_relation_grounding_requires_exact_string_equality():
+    pred = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[Triplet("apple", "founded_by", "Steve Jobs")],  # case differs
+    )
+    assert r_relation_grounding(pred) == 0.0
+
+
+def test_relation_grounding_zero_when_entities_empty_but_relations_exist():
+    """Closes the empty-entities dodge: relations cannot be grounded in an
+    empty entity list, so emitting no entities does not ace the entity checks."""
+    pred = Graph(entities=[], relations=[Triplet("A", "r", "B")])
+    assert r_relation_grounding(pred) == 0.0
+
+
+def test_relation_grounding_vacuous_on_empty_relations():
+    assert r_relation_grounding(Graph(entities=["A"], relations=[])) == 1.0
+
+
+# --- per_triplet_nli_scores / r_relation_correctness ---
+
+
+def test_nli_scores_pass_verbalized_triplet_as_hypothesis():
     triplet = Triplet("Apple", "founded_by", "Steve Jobs")
     pred = Graph(entities=[], relations=[triplet])
     nli = FakeNLIScorer(default=0.8)
 
-    score = l2_faithfulness(pred, "source text", nli)
+    scores = per_triplet_nli_scores(pred, "source text", nli)
 
-    assert score == 0.8
+    assert scores == [0.8]
     assert nli.calls == [("source text", verbalize_triplet(triplet))]
 
 
-def test_l2_faithfulness_averages_across_relations():
+def test_correctness_averages_across_relations():
     t1, t2 = Triplet("A", "r", "B"), Triplet("C", "r", "D")
     pred = Graph(entities=[], relations=[t1, t2])
     nli = FakeNLIScorer(
@@ -175,84 +200,28 @@ def test_l2_faithfulness_averages_across_relations():
             ("source", verbalize_triplet(t2)): 0.0,
         }
     )
-    assert l2_faithfulness(pred, "source", nli) == 0.5
+    assert r_relation_correctness(per_triplet_nli_scores(pred, "source", nli)) == 0.5
 
 
-def test_l2_faithfulness_empty_graph_is_zero_not_vacuous_one():
-    pred = Graph(entities=[], relations=[])
-    assert l2_faithfulness(pred, "source", FakeNLIScorer()) == 0.0
+def test_correctness_empty_is_zero_not_vacuous_one():
+    assert r_relation_correctness([]) == 0.0
 
 
-# --- L2: coverage ---
+# --- r_relation_coverage ---
 
 
-def test_l2_coverage_saturates_at_target():
-    weights = RewardWeights(
-        coverage_target_triples=2, faithfulness_accept_threshold=0.5
-    )
-    pred = Graph(
-        entities=[],
-        relations=[
-            Triplet("A", "r", "B"),
-            Triplet("C", "r", "D"),
-            Triplet("E", "r", "F"),
-        ],
-    )
-    nli = FakeNLIScorer(default=0.9)
-
-    assert l2_coverage(pred, "source", nli, weights) == 1.0
+def test_coverage_saturates_at_target():
+    weights = RewardWeights(coverage_target=2, accept_threshold=0.5)
+    assert r_relation_coverage([0.9, 0.9, 0.9], weights) == 1.0
 
 
-def test_l2_coverage_excludes_below_threshold_triples():
-    weights = RewardWeights(
-        coverage_target_triples=2, faithfulness_accept_threshold=0.5
-    )
-    t1, t2 = Triplet("A", "r", "B"), Triplet("C", "r", "D")
-    pred = Graph(entities=[], relations=[t1, t2])
-    nli = FakeNLIScorer(
-        scores={
-            ("source", verbalize_triplet(t1)): 0.9,
-            ("source", verbalize_triplet(t2)): 0.1,
-        }
-    )
-    assert l2_coverage(pred, "source", nli, weights) == 0.5
+def test_coverage_excludes_below_threshold_scores():
+    weights = RewardWeights(coverage_target=2, accept_threshold=0.5)
+    assert r_relation_coverage([0.9, 0.1], weights) == 0.5
 
 
-def test_l2_coverage_empty_graph_is_zero():
-    pred = Graph(entities=[], relations=[])
-    weights = RewardWeights()
-    assert l2_coverage(pred, "source", FakeNLIScorer(), weights) == 0.0
-
-
-# --- Guards: anti-gaming ---
-
-
-def test_anti_gaming_guards_length_cap_triggers_above_cap():
-    weights = RewardWeights(length_cap=2, dedup_penalty_threshold=1.0)
-    pred = Graph(
-        entities=[], relations=[Triplet(str(i), "r", str(i + 1)) for i in range(4)]
-    )
-    assert anti_gaming_guards(pred, weights) == pytest.approx(1.0)
-
-
-def test_anti_gaming_guards_no_penalty_within_limits():
-    weights = RewardWeights(length_cap=10, dedup_penalty_threshold=1.0)
-    pred = Graph(entities=[], relations=[Triplet("A", "r", "B")])
-    assert anti_gaming_guards(pred, weights) == 0.0
-
-
-def test_anti_gaming_guards_dedup_threshold_triggers():
-    weights = RewardWeights(length_cap=10, dedup_penalty_threshold=0.2)
-    pred = Graph(
-        entities=[],
-        relations=[
-            Triplet("A", "r", "B"),
-            Triplet("a", "r", "b"),  # duplicate
-            Triplet("C", "r", "D"),
-        ],
-    )
-    # dup_ratio = 1/3; guard penalty is the excess over the 0.2 threshold
-    assert anti_gaming_guards(pred, weights) == pytest.approx(1 / 3 - 0.2)
+def test_coverage_empty_is_zero():
+    assert r_relation_coverage([], RewardWeights()) == 0.0
 
 
 # --- compute_reward: end-to-end ---
@@ -267,16 +236,15 @@ def test_compute_reward_returns_sentinel_on_malformed_json():
 
 def test_compute_reward_full_weighted_sum_with_known_components():
     weights = RewardWeights(
-        l1_weight=0.3,
-        l1_grounding=1.0,
-        l1_atomicity=0.0,
-        l1_consistency=0.0,
-        l1_dedup=0.0,
-        l2_faithfulness_weight=0.5,
-        l2_coverage_weight=0.2,
-        guard_weight=0.0,
-        coverage_target_triples=1,
-        faithfulness_accept_threshold=0.5,
+        w_structure=0.10,
+        w_entity_dedup=0.10,
+        w_relation_dedup=0.10,
+        w_entity_grounding=0.10,
+        w_relation_grounding=0.10,
+        w_relation_correctness=0.35,
+        w_relation_coverage=0.15,
+        coverage_target=1,
+        accept_threshold=0.5,
     )
     pred = Graph(
         entities=["Apple", "Steve Jobs"],
@@ -287,23 +255,61 @@ def test_compute_reward_full_weighted_sum_with_known_components():
 
     score = compute_reward(pred.to_json(), source, nli=nli, weights=weights)
 
-    # l1_score = 1.0 (only grounding weighted in), l2_faith = 1.0, l2_cov = 1.0, no guard
-    assert score == pytest.approx(0.3 * 1.0 + 0.5 * 1.0 + 0.2 * 1.0)
+    # Every component is 1.0, so the reward is the sum of the weights.
+    assert score == pytest.approx(1.0)
 
 
-def test_compute_reward_subtracts_guard_penalty():
-    weights = RewardWeights(
-        l1_weight=0.0,
-        l2_faithfulness_weight=0.0,
-        l2_coverage_weight=0.0,
-        guard_weight=1.0,
-        length_cap=0,
-        dedup_penalty_threshold=1.0,
+def test_compute_reward_scores_nli_once_per_triple():
+    """Correctness and coverage share one NLI pass -- no duplicate model calls."""
+    pred = Graph(
+        entities=["A", "B", "C"],
+        relations=[Triplet("A", "r", "B"), Triplet("B", "r", "C")],
     )
-    pred = Graph(entities=[], relations=[Triplet("A", "r", "B")])
+    nli = FakeNLIScorer(default=0.9)
+
+    compute_reward(pred.to_json(), "source", nli=nli)
+
+    assert len(nli.calls) == 2
+
+
+def test_compute_reward_stays_in_unit_range_for_valid_output():
+    """Guards are gone: worst valid output bottoms out at 0.0, not negative."""
+    pred = Graph(
+        entities=[],
+        relations=[Triplet("X", "", "X"), Triplet("X", "", "X")],
+    )
+    nli = FakeNLIScorer(default=0.0)
+
+    score = compute_reward(pred.to_json(), "unrelated source", nli=nli)
+
+    assert 0.0 <= score <= 1.0
+
+
+def test_compute_reward_penalizes_single_triple_collapse():
+    """A one-safe-triple extraction must score below a multi-triple one that is
+    equally clean -- coverage is the anti-collapse counterweight."""
+    source = "Apple was founded by Steve Jobs. Apple is headquartered in Cupertino."
+    one = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[Triplet("Apple", "founded by", "Steve Jobs")],
+    )
+    three = Graph(
+        entities=["Apple", "Steve Jobs", "Cupertino"],
+        relations=[
+            Triplet("Apple", "founded by", "Steve Jobs"),
+            Triplet("Apple", "headquartered in", "Cupertino"),
+            Triplet("Steve Jobs", "founded", "Apple"),
+        ],
+    )
     nli = FakeNLIScorer(default=1.0)
 
-    # length_cap=0 -> over_cap = 1 relation, guard_weight=1.0 fully subtracted
-    score = compute_reward(pred.to_json(), "source", nli=nli, weights=weights)
+    assert compute_reward(one.to_json(), source, nli=nli) < compute_reward(
+        three.to_json(), source, nli=nli
+    )
 
-    assert score == pytest.approx(-1.0)
+
+def test_reward_weights_reject_legacy_field_names():
+    """A stale config from before the reward simplification must fail loudly,
+    not silently keep new defaults while ignoring the old fields."""
+    with pytest.raises(Exception, match="l1_weight"):
+        RewardWeights(l1_weight=0.5)
