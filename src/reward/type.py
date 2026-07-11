@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -6,6 +7,30 @@ from pydantic import BaseModel, ConfigDict, Field
 class NLIScorer(ABC):
     @abstractmethod
     def score(self, premise: str, hypothesis: str) -> float: ...
+
+
+@dataclass(frozen=True, slots=True)
+class RewardScore:
+    """The per-component breakdown and final value returned by compute_reward.
+
+    Each component is a float in [0, 1] on the success path, or None when the
+    structure gate blocked scoring (see `sentinel`). `total_score` is always a
+    float; -1.0 is reserved for the sentinel.
+    """
+
+    structure: float | None
+    entity_dedup: float | None
+    relation_dedup: float | None
+    entity_grounding: float | None
+    relation_grounding: float | None
+    relation_correctness: float | None
+    relation_coverage: float | None
+    total_score: float
+
+    @classmethod
+    def sentinel(cls) -> "RewardScore":
+        """The score for output that fails the structure gate."""
+        return cls(None, None, None, None, None, None, None, total_score=-1.0)
 
 
 class RewardWeights(BaseModel):

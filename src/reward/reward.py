@@ -5,7 +5,7 @@ from transformers import (
     AutoTokenizer,
 )
 
-from src.reward.type import NLIScorer, RewardWeights
+from src.reward.type import NLIScorer, RewardScore, RewardWeights
 from src.type import Graph, Triplet
 
 
@@ -171,27 +171,43 @@ def compute_reward(
     *,
     nli: NLIScorer,
     weights: RewardWeights | None = None,
-) -> float:
-    """
-    Score a model output string against the source text it was extracted from:
-    structure gate, then a weighted sum of dedup, grounding, NLI correctness
-    and coverage components, each in [0, 1].
+) -> RewardScore:
+    """Score a model output string against the source text it was extracted from.
 
-    Returns -1.0 on structure-gate failure (sentinel reward).
+    Returns RewardScore.sentinel() when the output fails the structure gate
+    (total_score -1.0); otherwise a fully-populated RewardScore in [0, 1].
     """
     pred, structure = r_structure(pred_text)
     if pred is None:
-        return structure
+        return RewardScore.sentinel()
 
     w = weights or RewardWeights()
     nli_scores = per_triplet_nli_scores(pred, source_text, nli)
 
-    return (
+    entity_dedup = r_entity_dedup(pred)
+    relation_dedup = r_relation_dedup(pred)
+    entity_grounding = r_entity_grounding(pred, source_text)
+    relation_grounding = r_relation_grounding(pred)
+    relation_correctness = r_relation_correctness(nli_scores)
+    relation_coverage = r_relation_coverage(nli_scores, w)
+
+    total = (
         w.w_structure * structure
-        + w.w_entity_dedup * r_entity_dedup(pred)
-        + w.w_relation_dedup * r_relation_dedup(pred)
-        + w.w_entity_grounding * r_entity_grounding(pred, source_text)
-        + w.w_relation_grounding * r_relation_grounding(pred)
-        + w.w_relation_correctness * r_relation_correctness(nli_scores)
-        + w.w_relation_coverage * r_relation_coverage(nli_scores, w)
+        + w.w_entity_dedup * entity_dedup
+        + w.w_relation_dedup * relation_dedup
+        + w.w_entity_grounding * entity_grounding
+        + w.w_relation_grounding * relation_grounding
+        + w.w_relation_correctness * relation_correctness
+        + w.w_relation_coverage * relation_coverage
+    )
+
+    return RewardScore(
+        structure=structure,
+        entity_dedup=entity_dedup,
+        relation_dedup=relation_dedup,
+        entity_grounding=entity_grounding,
+        relation_grounding=relation_grounding,
+        relation_correctness=relation_correctness,
+        relation_coverage=relation_coverage,
+        total_score=total,
     )

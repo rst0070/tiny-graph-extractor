@@ -12,28 +12,20 @@ from datasets import load_dataset as hf_load_dataset
 from src.eval.base import run_inference, save_inference
 from src.eval.finetuned import FinetunedExtractor
 from src.eval.pretrained import PretrainedExtractor
-from src.type import Graph, Triplet
 
 
-def load_test_set(path: str) -> list[tuple[str, Graph]]:
+def load_test_set(path: str) -> list[str]:
     with open(path) as f:
         data = json.load(f)
-    return [
-        (
-            item["text"],
-            Graph(
-                entities=item["answer"]["entities"],
-                relations=[Triplet(**r) for r in item["answer"]["relations"]],
-            ),
-        )
-        for item in data
-    ]
+    # Scoring is reference-free, so only the source text is needed; any gold
+    # "answer" in the file is ignored.
+    return [item["text"] for item in data]
 
 
-def load_validation_set(num_samples: int, seed: int = 42) -> list[tuple[str, Graph]]:
+def load_validation_set(num_samples: int, seed: int = 42) -> list[str]:
     raw = hf_load_dataset("Babelscape/rebel-dataset", split="validation")
     raw = raw.shuffle(seed=seed).select(range(min(num_samples, len(raw))))
-    return [(item["context"], Graph.from_rebel(item["triplets"])) for item in raw]
+    return [item["context"] for item in raw]
 
 
 def main():

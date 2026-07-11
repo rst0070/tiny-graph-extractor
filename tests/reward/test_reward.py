@@ -229,9 +229,39 @@ def test_coverage_empty_is_zero():
 
 def test_compute_reward_returns_sentinel_on_malformed_json():
     nli = FakeNLIScorer()
-    assert compute_reward("not json at all", "source", nli=nli) == -1.0
-    assert compute_reward("{broken", "source", nli=nli) == -1.0
-    assert compute_reward("", "source", nli=nli) == -1.0
+    for text in ("not json at all", "{broken", ""):
+        score = compute_reward(text, "source", nli=nli)
+        assert score.total_score == -1.0
+        # No component is computed once the structure gate blocks.
+        assert score.structure is None
+        assert score.entity_dedup is None
+        assert score.relation_dedup is None
+        assert score.entity_grounding is None
+        assert score.relation_grounding is None
+        assert score.relation_correctness is None
+        assert score.relation_coverage is None
+
+
+def test_compute_reward_populates_every_component_on_success():
+    pred = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[Triplet("Apple", "founded_by", "Steve Jobs")],
+    )
+    nli = FakeNLIScorer(default=0.9)
+
+    score = compute_reward(pred.to_json(), "Apple founded_by Steve Jobs", nli=nli)
+
+    for component in (
+        score.structure,
+        score.entity_dedup,
+        score.relation_dedup,
+        score.entity_grounding,
+        score.relation_grounding,
+        score.relation_correctness,
+        score.relation_coverage,
+    ):
+        assert component is not None
+        assert 0.0 <= component <= 1.0
 
 
 def test_compute_reward_full_weighted_sum_with_known_components():
@@ -256,7 +286,7 @@ def test_compute_reward_full_weighted_sum_with_known_components():
     score = compute_reward(pred.to_json(), source, nli=nli, weights=weights)
 
     # Every component is 1.0, so the reward is the sum of the weights.
-    assert score == pytest.approx(1.0)
+    assert score.total_score == pytest.approx(1.0)
 
 
 def test_compute_reward_scores_nli_once_per_triple():
@@ -282,7 +312,7 @@ def test_compute_reward_stays_in_unit_range_for_valid_output():
 
     score = compute_reward(pred.to_json(), "unrelated source", nli=nli)
 
-    assert 0.0 <= score <= 1.0
+    assert 0.0 <= score.total_score <= 1.0
 
 
 def test_compute_reward_penalizes_single_triple_collapse():
@@ -303,9 +333,9 @@ def test_compute_reward_penalizes_single_triple_collapse():
     )
     nli = FakeNLIScorer(default=1.0)
 
-    assert compute_reward(one.to_json(), source, nli=nli) < compute_reward(
-        three.to_json(), source, nli=nli
-    )
+    one_score = compute_reward(one.to_json(), source, nli=nli).total_score
+    three_score = compute_reward(three.to_json(), source, nli=nli).total_score
+    assert one_score < three_score
 
 
 def test_reward_weights_reject_legacy_field_names():

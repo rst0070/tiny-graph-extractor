@@ -49,3 +49,48 @@ which tiers were exercised.
 Write new markdown answer-first: lead with the conclusion or summary,
 details and rationale after. This is already how
 `.github/pull_request_template.md` is structured -- match it.
+
+## Comment & Docstring Policy
+
+**Principle: Comments state intent, code states implementation.**
+
+Comments and docstrings must describe *what* a piece of code is for
+(its purpose, contract, or direction) — never *how* it works.
+The implementation is already the authoritative, always-up-to-date
+description of the "how". Duplicating it in prose creates noise and
+rots when code changes.
+
+### Rules
+
+1. **One sentence of purpose.** A docstring should be a single sentence
+   describing the responsibility of the function/class. Add more only
+   for non-obvious contracts (invariants, side effects, units, error
+   behavior) — not for logic walkthroughs.
+
+2. **No implementation narration.** Never write comments like
+   `# loop through users and filter inactive ones` above a loop that
+   visibly does exactly that. If the code is unclear, refactor or
+   rename instead of commenting.
+
+3. **No step-by-step comments.** Do not annotate blocks with
+   `# Step 1: ...`, `# Step 2: ...`. Extract steps into well-named
+   functions if structure needs to be visible.
+
+4. **"Why" comments are welcome.** Comments explaining a non-obvious
+   decision, workaround, or constraint (e.g. `# API returns 200 on
+   partial failure, so we must check the body`) are valuable — keep them.
+
+5. **Don't comment the obvious.** No comments on trivial assignments,
+   imports, or self-explanatory code. Silence is the default;
+   a comment must earn its place.
+
+### Examples
+
+Bad:
+    def get_active_users(db):
+        """Queries the database, iterates over all users, checks the
+        is_active flag and last_login date, and returns a list."""
+
+Good:
+    def get_active_users(db):
+        """Return users eligible to receive notifications."""
