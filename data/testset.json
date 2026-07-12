@@ -1,0 +1,194 @@
+[
+    {
+        "text": "Marie Curie was born in Warsaw and later moved to Paris, where she conducted her research at the University of Paris. She discovered polonium and radium.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 1,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Marie Curie",
+                "Warsaw",
+                "Paris",
+                "University of Paris",
+                "polonium",
+                "radium"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Socrates was a Greek philosopher from Athens. He was the teacher of Plato, who in turn was the teacher of Aristotle. Socrates was sentenced to death by the Athenian government.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 71,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Socrates",
+                "Athens",
+                "Plato",
+                "Aristotle",
+                "Athenian government"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Sam Altman is the CEO of OpenAI. OpenAI developed the GPT series of language models and the ChatGPT chatbot. The company is backed by Microsoft.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 88,
+            "topic": "company"
+        },
+        "answer": {
+            "entities": [
+                "Sam Altman",
+                "OpenAI",
+                "GPT",
+                "ChatGPT",
+                "Microsoft"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Facebook was founded by Mark Zuckerberg along with Eduardo Saverin, Andrew McCollum, Dustin Moskovitz, and Chris Hughes while they were students at Harvard University.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 31,
+            "topic": "company"
+        },
+        "answer": {
+            "entities": [
+                "Facebook",
+                "Mark Zuckerberg",
+                "Eduardo Saverin",
+                "Andrew McCollum",
+                "Dustin Moskovitz",
+                "Chris Hughes",
+                "Harvard University"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Nile River flows through Egypt and empties into the Mediterranean Sea. Cairo, the capital of Egypt, is located along its banks.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 18,
+            "topic": "geography"
+        },
+        "answer": {
+            "entities": [
+                "Nile River",
+                "Egypt",
+                "Mediterranean Sea",
+                "Cairo"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Angkor Wat is a temple complex in Cambodia built by Emperor Suryavarman II in the 12th century. It is the largest religious monument in the world and is dedicated to the Hindu god Vishnu.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 98,
+            "topic": "landmarks"
+        },
+        "answer": {
+            "entities": [
+                "Angkor Wat",
+                "Cambodia",
+                "Suryavarman II",
+                "Vishnu"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Nobel Prize was established by Alfred Nobel, the inventor of dynamite. It is awarded annually in fields including Physics, Chemistry, Medicine, Literature, and Peace.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 54,
+            "topic": "organizations"
+        },
+        "answer": {
+            "entities": [
+                "Nobel Prize",
+                "Alfred Nobel",
+                "dynamite",
+                "Physics",
+                "Chemistry",
+                "Medicine",
+                "Literature",
+                "Peace"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Penicillin was discovered by Alexander Fleming in 1928. The antibiotic was further developed by Howard Florey and Ernst Boris Chain, who shared the Nobel Prize in Physiology or Medicine with Fleming.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 69,
+            "topic": "science-concept"
+        },
+        "answer": {
+            "entities": [
+                "Penicillin",
+                "Alexander Fleming",
+                "Howard Florey",
+                "Ernst Boris Chain",
+                "Nobel Prize in Physiology or Medicine"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Boeing 747 is a wide-body commercial airliner developed by Boeing. It was first introduced to service with Pan Am in 1970 and is nicknamed the 'Jumbo Jet'.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 34,
+            "topic": "tech"
+        },
+        "answer": {
+            "entities": [
+                "Boeing 747",
+                "Boeing",
+                "Pan Am"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Battle of Waterloo was fought in 1815 in present-day Belgium. Napoleon Bonaparte was defeated by the Duke of Wellington leading an allied coalition and was subsequently exiled to Saint Helena.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 103,
+            "topic": "historical-event"
+        },
+        "answer": {
+            "entities": [
+                "Battle of Waterloo",
+                "Belgium",
+                "Napoleon Bonaparte",
+                "Duke of Wellington",
+                "Saint Helena"
+            ],
+            "relations": []
+        }
+    }
+]
