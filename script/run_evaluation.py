@@ -37,15 +37,38 @@ def main():
         default=None,
         help="Device for the NLI model (defaults to cuda if available).",
     )
+    parser.add_argument(
+        "--gold-file",
+        default=None,
+        help="Test set with gold `answer` graphs (e.g. data/testset.json); "
+        "anchors the coverage target on the gold relation count, matched by "
+        "source text. Without it coverage falls back to an entity heuristic.",
+    )
     parser.add_argument("--output", default="evaluation_results.json")
     args = parser.parse_args()
 
     results = load_inference(args.predictions)
     print(f"Loaded {len(results)} inference outputs from {args.predictions}")
 
+    expected_relation_counts = None
+    if args.gold_file:
+        with open(args.gold_file) as f:
+            gold = json.load(f)
+        expected_relation_counts = {
+            item["text"]: len(item["answer"]["relations"]) for item in gold
+        }
+        print(
+            f"Loaded {len(expected_relation_counts)} gold counts from {args.gold_file}"
+        )
+
     nli = DeBERTaNLIScorer(device=args.device)
     method = args.method or args.predictions
-    report = score_inference(results, nli=nli, method=method)
+    report = score_inference(
+        results,
+        nli=nli,
+        method=method,
+        expected_relation_counts=expected_relation_counts,
+    )
     print_report(report)
 
     summary = {

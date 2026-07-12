@@ -46,13 +46,15 @@ def test_score_completion_garbage_output_hits_the_sentinel():
     assert score.structure is None
 
 
-def test_score_completion_anchors_coverage_on_injected_entity_count():
-    """The dataset-provided count must reach compute_reward so the model
-    cannot shrink its own coverage target by under-extracting entities."""
+def test_score_completion_anchors_coverage_on_injected_relation_count():
+    """The gold relation count must reach compute_reward so the model cannot
+    shrink its own coverage target by under-extracting."""
     nli = FakeNLIScorer(default=1.0)
 
-    own_count = score_completion(_pred().to_response(), SOURCE, nli=nli)
-    anchored = score_completion(_pred().to_response(), SOURCE, nli=nli, n_entities=5)
+    heuristic = score_completion(_pred().to_response(), SOURCE, nli=nli)
+    anchored = score_completion(
+        _pred().to_response(), SOURCE, nli=nli, n_expected_relations=4
+    )
 
-    assert own_count.relation_coverage == 1.0
+    assert heuristic.relation_coverage == 1.0
     assert anchored.relation_coverage == pytest.approx(0.25)
