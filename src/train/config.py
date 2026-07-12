@@ -39,3 +39,5 @@ class GRPOConfig(BaseTrainerConfig):
     temperature: float = 0.7
     max_new_tokens: int = 512
     reward_weights: RewardWeights = Field(default_factory=RewardWeights)
+    # None = same auto-detection as the policy; "cpu" when both don't fit one GPU.
+    nli_device: Optional[str] = None

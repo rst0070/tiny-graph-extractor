@@ -16,6 +16,7 @@ class SFTRebelItem(TypedDict):
 class GRPORebelItem(TypedDict):
     prompt_ids: list[int]
     gold_output: Graph
+    source_text: str
 
 
 class _RebelDatasetBase(Dataset):
@@ -106,6 +107,7 @@ class GRPORebelDataset(_RebelDatasetBase):
         item: GRPORebelItem = {
             "prompt_ids": prompt_ids,
             "gold_output": gold,
+            "source_text": raw_item["context"],
         }
         self.cache[idx] = item
         return item
