@@ -5,24 +5,21 @@ title: "[Requirement] "
 labels: requirement
 ---
 
-## Summary
-
-<!-- 1-3 sentences: what needs to change and why. Bottom line first. -->
+<!-- This structure is a default, not a rule — adapt or drop sections if the task doesn't fit. -->
 
 ## Motivation
 
-<!-- Why now -- what problem this solves or what it unblocks. -->
+<!-- 2-3 sentences max. What problem this solves and why now. -->
 
-## Acceptance criteria
+## Changes
 
-<!-- Checklist of observable outcomes that mean this is done. -->
+<!-- One item per change. Keep each line short — this is a map, not a spec. -->
 
-- [ ]
+- [ ] **<short name of change>**
+  - Current: <how it works today>
+  - Change: <what it becomes>
+  - Note: <implementation hint or constraint — omit if none>
 
-## Scope / non-goals
+## Out of scope
 
-<!-- Explicitly out of scope, so implementation doesn't over-reach. -->
-
-## Notes
-
-<!-- Links, prior art, design doc pointers (docs/plan/...), open questions. -->
+<!-- Optional. One bullet per thing deliberately NOT included. -->

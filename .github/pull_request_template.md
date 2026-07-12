@@ -1,15 +1,21 @@
-## Intent
+<!-- This structure is a default, not a rule — adapt or drop sections if the change doesn't fit. -->
 
-<!-- One or two sentences: what problem does this solve, and why does it matter? Lead with the answer (bottom line up front). -->
+## Why
 
-## Changes
+<!-- 1-2 sentences. Link the requirement issue if one exists. -->
 
-<!-- What changed, at a level someone skimming the diff would want spelled out. -->
+## What changed
 
-## Testing
+<!-- One bullet per meaningful change, mirroring the issue's change items where applicable. -->
 
-<!-- How was this verified? Which tests were added/run, and what's still manual/untested. -->
+-
+
+## Verification
+
+<!-- Bullets: tests added/run, what was checked manually, what's untested. -->
+
+-
 
 ## Risk
 
-<!-- Blast radius: what could this break, and what's the rollback if it does? Call out any changes to `src/train/**` (reward/loss logic) explicitly. -->
+<!-- Only if notable: blast radius and rollback. Always fill in for `src/train/**` (reward/loss) changes. -->
