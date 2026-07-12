@@ -48,21 +48,21 @@ FEW_SHOT_EXAMPLES: list[tuple[str, Graph]] = [
         ),
     ),
     (
-        "The band Queen was formed in London in 1970. Freddie Mercury was the "
-        "lead vocalist, and Brian May played guitar.",
+        "The band Queen was formed in London in 1970 by Freddie Mercury and "
+        "Brian May.",
         Graph(
             entities=["Queen", "London", "Freddie Mercury", "Brian May"],
             relations=[
                 Triplet(head="Queen", relation="was formed in", tail="London"),
                 Triplet(
-                    head="Freddie Mercury",
-                    relation="was lead vocalist of",
-                    tail="Queen",
+                    head="Queen",
+                    relation="was formed by",
+                    tail="Freddie Mercury",
                 ),
                 Triplet(
-                    head="Brian May",
-                    relation="played guitar for",
-                    tail="Queen",
+                    head="Queen",
+                    relation="was formed by",
+                    tail="Brian May",
                 ),
             ],
         ),
@@ -83,11 +83,6 @@ FEW_SHOT_EXAMPLES: list[tuple[str, Graph]] = [
                     head="Sydney Opera House",
                     relation="is located in",
                     tail="Sydney",
-                ),
-                Triplet(
-                    head="Sydney",
-                    relation="is located in",
-                    tail="Australia",
                 ),
                 Triplet(
                     head="Sydney Opera House",
