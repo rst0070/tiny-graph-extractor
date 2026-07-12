@@ -39,7 +39,7 @@ def main():
         help="'file' loads --test-file; 'rebel-validation' loads the "
         "Babelscape/rebel-dataset validation split.",
     )
-    parser.add_argument("--test-file", default="data/evaluation_set.json")
+    parser.add_argument("--test-file", default="data/testset.json")
     parser.add_argument(
         "--num-validation-samples",
         type=int,
