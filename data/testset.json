@@ -262,7 +262,13 @@
             "domain": "crime-justice",
             "origin_language": "ar"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "Beirut port explosion",
+                "Sky News Arabia"
+            ],
+            "relations": []
+        }
     },
     {
         "text": "Accident Occurs at Kunming Railway Station in Yunnan: Test Train Collides with Construction Workers, Resulting in 11 Deaths - Xinhua Net",
@@ -274,7 +280,16 @@
             "domain": "disaster-accident",
             "origin_language": "zh"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "Kunming Railway Station",
+                "Yunnan",
+                "Xinhua Net"
+            ],
+            "relations": [
+                {"head": "Kunming Railway Station", "relation": "in", "tail": "Yunnan"}
+            ]
+        }
     },
     {
         "text": "England teammates Chloe Kelly and Hannah Hampton are up against Lando Norris, Rory McIlroy, Luke Littler and Ellie Kildunne on the Spoty shortlist",
@@ -286,7 +301,28 @@
             "domain": "sports",
             "origin_language": "en"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "England",
+                "Chloe Kelly",
+                "Hannah Hampton",
+                "Lando Norris",
+                "Rory McIlroy",
+                "Luke Littler",
+                "Ellie Kildunne",
+                "Spoty shortlist"
+            ],
+            "relations": [
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Lando Norris"},
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Rory McIlroy"},
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Luke Littler"},
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Ellie Kildunne"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Lando Norris"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Rory McIlroy"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Luke Littler"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Ellie Kildunne"}
+            ]
+        }
     },
     {
         "text": "NRW Minister-President Hendrik Wüst defends the ability of the new black-red government to act on 'Maischberger'. On the subject of citizen's allowance, he sounds more reserved than other CDU colleagues - but still considers some regulations unfair.",
@@ -298,7 +334,19 @@
             "domain": "politics",
             "origin_language": "de"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "NRW",
+                "Hendrik Wüst",
+                "black-red government",
+                "Maischberger",
+                "CDU"
+            ],
+            "relations": [
+                {"head": "Hendrik Wüst", "relation": "is the Minister-President of", "tail": "NRW"},
+                {"head": "Hendrik Wüst", "relation": "defends the ability of", "tail": "black-red government"}
+            ]
+        }
     },
     {
         "text": "Former Presidential Personnel Secretary Lee Won-mo appeared before the special investigation team led by special prosecutor Lee Myung-hyun on the 1st to investigate allegations of external pressure in the Marine Corps' death case. This is an investigation of a suspect related to the allegations of the appointment of former Minister of National Defense Lee Jong-sup as ambassador to Australia. Former Secretary Lee arrived at the special investigation team's office in Seocho-gu, Seoul at around 9:47 a.m. that day.",
@@ -310,7 +358,24 @@
             "domain": "crime-justice",
             "origin_language": "ko"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "Lee Won-mo",
+                "special investigation team",
+                "Lee Myung-hyun",
+                "Marine Corps",
+                "Lee Jong-sup",
+                "Australia",
+                "Seocho-gu",
+                "Seoul"
+            ],
+            "relations": [
+                {"head": "Lee Won-mo", "relation": "appeared before", "tail": "special investigation team"},
+                {"head": "special investigation team", "relation": "led by", "tail": "Lee Myung-hyun"},
+                {"head": "Lee Jong-sup", "relation": "appointment as ambassador to", "tail": "Australia"},
+                {"head": "Lee Won-mo", "relation": "arrived at the office of", "tail": "special investigation team"}
+            ]
+        }
     },
     {
         "text": "Finance Minister Fernando Haddad said today that the collection of IOF (Tax on Financial Transactions) on the 'risco sacado' (discounted risk) was the reason there was no conciliation agreement between the government and Congress in the STF (Supreme Federal Court)",
@@ -322,7 +387,16 @@
             "domain": "economy-markets",
             "origin_language": "pt"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "Fernando Haddad",
+                "IOF",
+                "risco sacado",
+                "Congress",
+                "STF"
+            ],
+            "relations": []
+        }
     },
     {
         "text": "The World Health Organization stated on Friday that the Ebola epidemic caused by the Zaire ebolavirus continues to spread in the Democratic Republic of Congo and has already spread to Uganda. As of June 17 and 18, a cumulative total of 915 confirmed cases and 234 deaths have been reported in both countries. The UN Refugee Agency and the International Organization for Migration issued warnings on the same day that the epidemic poses a serious threat to displaced communities and cross-border mobile populations.",
@@ -334,7 +408,22 @@
             "domain": "health",
             "origin_language": "zh"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "World Health Organization",
+                "Ebola epidemic",
+                "Zaire ebolavirus",
+                "Democratic Republic of Congo",
+                "Uganda",
+                "UN Refugee Agency",
+                "International Organization for Migration"
+            ],
+            "relations": [
+                {"head": "Ebola epidemic", "relation": "caused by", "tail": "Zaire ebolavirus"},
+                {"head": "Ebola epidemic", "relation": "continues to spread in", "tail": "Democratic Republic of Congo"},
+                {"head": "Ebola epidemic", "relation": "has spread to", "tail": "Uganda"}
+            ]
+        }
     },
     {
         "text": "On Highway 581: A private car driver was killed in a collision with a bus. Near Nabi Musa: 10 people were injured in a small bus overturned, including a young man whose condition is defined as moderate. In the center of Tel Aviv: Two women pedestrians, about 70 years old, were injured by a bus, one of them unconscious",
@@ -346,7 +435,14 @@
             "domain": "disaster-accident",
             "origin_language": "he"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "Highway 581",
+                "Nabi Musa",
+                "Tel Aviv"
+            ],
+            "relations": []
+        }
     },
     {
         "text": "Japanese Minister of Agriculture Taro Kono (Liberal Democratic Party) officially announced his candidacy for the LDP presidential election at a press conference in Tokyo on the morning of the 20th. He also announced his campaign promises. Among them, \"Economy First\" was listed as the core content,",
@@ -358,7 +454,19 @@
             "domain": "politics",
             "origin_language": "ja"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "Taro Kono",
+                "Liberal Democratic Party",
+                "LDP presidential election",
+                "Tokyo",
+                "Economy First"
+            ],
+            "relations": [
+                {"head": "Taro Kono", "relation": "announced his candidacy for", "tail": "LDP presidential election"},
+                {"head": "Taro Kono", "relation": "announced his candidacy at a press conference in", "tail": "Tokyo"}
+            ]
+        }
     },
     {
         "text": "After questions to the government, the Prime Minister will make a statement around 3 p.m., which will be followed by a debate, then a vote, expected around 7:30 p.m., in application of article 50-1 of the Constitution.",
@@ -370,6 +478,11 @@
             "domain": "politics",
             "origin_language": "fr"
         },
-        "answer": {}
+        "answer": {
+            "entities": [
+                "article 50-1 of the Constitution"
+            ],
+            "relations": []
+        }
     }
 ]
