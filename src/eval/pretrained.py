@@ -1,14 +1,10 @@
 """Base Qwen extractor — no fine-tuning."""
 
-import torch
-
-from src.eval.base import Extractor, ExtractionResult
-from src.prompt import PromptVariant, build_messages
-from src.type import Graph
-from src.util import extract_json
+from src.eval.hf import HFExtractor
+from src.prompt import PromptVariant
 
 
-class PretrainedExtractor(Extractor):
+class PretrainedExtractor(HFExtractor):
     def __init__(
         self,
         content_as_list: bool,
@@ -28,32 +24,3 @@ class PretrainedExtractor(Extractor):
         FastLanguageModel.for_inference(self.model)
         self.content_as_list = content_as_list
         self.prompt_variant = prompt_variant
-
-    def extract(self, text: str) -> ExtractionResult:
-        messages = build_messages(
-            text,
-            content_as_list=self.content_as_list,
-            prompt_variant=self.prompt_variant,
-        )
-        inputs = self.tokenizer.apply_chat_template(
-            messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
-        )
-        if isinstance(inputs, torch.Tensor):
-            input_ids = inputs.to(self.model.device)
-        else:
-            input_ids = inputs["input_ids"].to(self.model.device)
-
-        with torch.no_grad():
-            outputs = self.model.generate(
-                input_ids=input_ids,
-                max_new_tokens=512,
-                do_sample=False,
-                pad_token_id=self.tokenizer.eos_token_id,
-            )
-
-        prompt_len = input_ids.shape[1]
-        raw = self.tokenizer.decode(outputs[0][prompt_len:], skip_special_tokens=True)
-        return ExtractionResult(
-            graph=Graph.from_json(extract_json(raw)),
-            raw_output=raw,
-        )

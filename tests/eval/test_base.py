@@ -11,16 +11,18 @@ from src.type import Graph, Triplet
 
 
 class FakeExtractor(Extractor):
-    """Returns canned ExtractionResults, in order."""
+    """Returns canned ExtractionResults, in order, recording batch sizes."""
 
     def __init__(self, results: list[ExtractionResult]):
         self.results = results
         self.idx = 0
+        self.batch_sizes: list[int] = []
 
-    def extract(self, text: str) -> ExtractionResult:
-        r = self.results[self.idx]
-        self.idx += 1
-        return r
+    def extract_batch(self, texts: list[str]) -> list[ExtractionResult]:
+        self.batch_sizes.append(len(texts))
+        out = self.results[self.idx : self.idx + len(texts)]
+        self.idx += len(texts)
+        return out
 
 
 class FakeNLIScorer(NLIScorer):
@@ -33,6 +35,33 @@ class FakeNLIScorer(NLIScorer):
     def score(self, premise: str, hypothesis: str) -> float:
         self.calls.append((premise, hypothesis))
         return self._default
+
+
+def test_run_inference_batches_and_preserves_order():
+    n = 5
+    canned = [
+        ExtractionResult(
+            graph=Graph(entities=[str(i)], relations=[]), raw_output=str(i)
+        )
+        for i in range(n)
+    ]
+    test_set = [f"text {i}" for i in range(n)]
+    fake = FakeExtractor(canned)
+
+    results = run_inference(fake, test_set, batch_size=2)
+
+    assert [text for text, _ in results] == test_set
+    assert [extraction for _, extraction in results] == canned
+    # 5 items at batch_size=2 -> chunks of 2, 2, 1.
+    assert fake.batch_sizes == [2, 2, 1]
+
+
+def test_extract_delegates_to_extract_batch():
+    canned = ExtractionResult(graph=Graph(entities=["x"], relations=[]), raw_output="x")
+    fake = FakeExtractor([canned])
+
+    assert fake.extract("text") is canned
+    assert fake.batch_sizes == [1]
 
 
 def test_score_inference_populates_reward_per_item():
