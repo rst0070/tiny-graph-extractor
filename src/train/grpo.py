@@ -125,7 +125,7 @@ def score_completion(
     *,
     nli: NLIScorer,
     weights: RewardWeights | None = None,
-    n_entities: int | None = None,
+    n_expected_relations: int | None = None,
 ) -> RewardScore:
     """Reward for one decoded completion.
 
@@ -138,7 +138,7 @@ def score_completion(
         source_text,
         nli=nli,
         weights=weights,
-        n_entities=n_entities,
+        n_expected_relations=n_expected_relations,
     )
 
 
@@ -184,7 +184,7 @@ class GRPOTrainer(Trainer):
                         item["source_text"],
                         nli=self.nli,
                         weights=cfg.reward_weights,
-                        n_entities=len(item["gold_output"].entities),
+                        n_expected_relations=len(item["gold_output"].relations),
                     )
                     for c in completions
                 ]

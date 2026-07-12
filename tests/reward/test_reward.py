@@ -191,51 +191,79 @@ def test_nli_scores_pass_verbalized_triplet_as_hypothesis():
     assert nli.calls == [("source text", verbalize_triplet(triplet))]
 
 
-def test_correctness_averages_across_relations():
+def test_correctness_is_fraction_clearing_threshold():
     t1, t2 = Triplet("A", "r", "B"), Triplet("C", "r", "D")
     pred = Graph(entities=[], relations=[t1, t2])
     nli = FakeNLIScorer(
         scores={
-            ("source", verbalize_triplet(t1)): 1.0,
-            ("source", verbalize_triplet(t2)): 0.0,
+            ("source", verbalize_triplet(t1)): 0.9,
+            ("source", verbalize_triplet(t2)): 0.1,
         }
     )
-    assert r_relation_correctness(per_triplet_nli_scores(pred, "source", nli)) == 0.5
+    weights = RewardWeights(accept_threshold=0.5)
+    scores = per_triplet_nli_scores(pred, "source", nli)
+    assert r_relation_correctness(scores, weights) == 0.5
+
+
+def test_correctness_is_binary_per_relation_not_a_mean():
+    """No gradient toward inflating the NLI score."""
+    weights = RewardWeights(accept_threshold=0.5)
+    assert r_relation_correctness([0.6, 0.99], weights) == 1.0
+    assert r_relation_correctness([0.45, 0.49], weights) == 0.0
 
 
 def test_correctness_empty_is_zero_not_vacuous_one():
-    assert r_relation_correctness([]) == 0.0
+    assert r_relation_correctness([], RewardWeights()) == 0.0
 
 
 # --- r_relation_coverage ---
 
 
-def test_coverage_target_clamps_to_one_for_few_entities():
-    # Target is max(n_entities - 1, 1): one accepted relation suffices even
-    # when the entity count would make the raw target 0 or negative.
-    weights = RewardWeights(accept_threshold=0.5)
-    for n_entities in (0, 1, 2):
-        assert r_relation_coverage([0.9], n_entities, weights) == 1.0
+def _graph_of(n: int) -> Graph:
+    """n distinct well-formed relations."""
+    return Graph(
+        entities=[],
+        relations=[Triplet(f"H{i}", "r", f"T{i}") for i in range(n)],
+    )
 
 
-def test_coverage_saturates_at_target():
+def test_coverage_is_accepted_over_expected():
     weights = RewardWeights(accept_threshold=0.5)
-    # 3 entities -> target 2; a third accepted relation pays nothing extra.
-    assert r_relation_coverage([0.9, 0.9, 0.9], 3, weights) == 1.0
+    assert r_relation_coverage(_graph_of(2), [0.9, 0.9], 4, weights) == 0.5
+
+
+def test_coverage_saturates_at_expected_count():
+    weights = RewardWeights(accept_threshold=0.5)
+    assert r_relation_coverage(_graph_of(3), [0.9, 0.9, 0.9], 2, weights) == 1.0
 
 
 def test_coverage_excludes_below_threshold_scores():
     weights = RewardWeights(accept_threshold=0.5)
-    assert r_relation_coverage([0.9, 0.1], 3, weights) == 0.5
+    assert r_relation_coverage(_graph_of(2), [0.9, 0.1], 2, weights) == 0.5
 
 
-def test_coverage_scales_with_entity_count():
+def test_coverage_counts_unique_triplets_so_duplicates_cannot_fill_target():
     weights = RewardWeights(accept_threshold=0.5)
-    assert r_relation_coverage([0.9], 5, weights) == 0.25
+    dup = Graph(
+        entities=[],
+        relations=[
+            Triplet("A", "r", "B"),
+            Triplet(" a", "R", "b "),  # duplicate after normalization
+            Triplet("A", "r", "B"),
+        ],
+    )
+    assert r_relation_coverage(dup, [0.9, 0.9, 0.9], 3, weights) == pytest.approx(1 / 3)
 
 
-def test_coverage_empty_is_zero():
-    assert r_relation_coverage([], 3, RewardWeights()) == 0.0
+def test_coverage_zero_expected_is_vacuous_one():
+    # Some sources genuinely contain no relations (e.g. bare headlines).
+    weights = RewardWeights(accept_threshold=0.5)
+    assert r_relation_coverage(_graph_of(0), [], 0, weights) == 1.0
+    assert r_relation_coverage(_graph_of(2), [0.9, 0.9], 0, weights) == 1.0
+
+
+def test_coverage_empty_prediction_is_zero_when_relations_expected():
+    assert r_relation_coverage(_graph_of(0), [], 3, RewardWeights()) == 0.0
 
 
 # --- compute_reward: end-to-end ---
@@ -332,8 +360,8 @@ def test_compute_reward_stays_in_unit_range_for_valid_output():
 def test_compute_reward_penalizes_single_triple_collapse():
     """A one-safe-triple extraction must score below a multi-triple one that is
     equally clean -- coverage is the anti-collapse counterweight. The target is
-    anchored by the dataset-provided entity count, so shrinking the entity list
-    alongside the relations does not shrink the target."""
+    the gold relation count, so shrinking the output does not shrink the
+    target."""
     source = "Apple was founded by Steve Jobs. Apple is headquartered in Cupertino."
     one = Graph(
         entities=["Apple", "Steve Jobs"],
@@ -349,14 +377,16 @@ def test_compute_reward_penalizes_single_triple_collapse():
     )
     nli = FakeNLIScorer(default=1.0)
 
-    one_score = compute_reward(one.to_json(), source, nli=nli, n_entities=3)
-    three_score = compute_reward(three.to_json(), source, nli=nli, n_entities=3)
+    one_score = compute_reward(one.to_json(), source, nli=nli, n_expected_relations=3)
+    three_score = compute_reward(
+        three.to_json(), source, nli=nli, n_expected_relations=3
+    )
     assert one_score.total_score < three_score.total_score
 
 
-def test_compute_reward_injected_entity_count_blocks_under_extraction():
-    """Without injection the model's own entity list sets the target, so a
-    coherently shrunk graph aces coverage; a data-provided count blocks that."""
+def test_compute_reward_injected_relation_count_blocks_under_extraction():
+    """Without injection an entity heuristic sets the target, so a coherently
+    shrunk graph aces coverage; the gold relation count blocks that."""
     pred = Graph(
         entities=["Apple", "Steve Jobs"],
         relations=[Triplet("Apple", "founded_by", "Steve Jobs")],
@@ -365,10 +395,10 @@ def test_compute_reward_injected_entity_count_blocks_under_extraction():
     nli = FakeNLIScorer(default=1.0)
 
     fallback = compute_reward(pred.to_json(), source, nli=nli)
-    anchored = compute_reward(pred.to_json(), source, nli=nli, n_entities=5)
+    anchored = compute_reward(pred.to_json(), source, nli=nli, n_expected_relations=4)
 
-    assert fallback.relation_coverage == 1.0  # own count: target = max(2-1, 1) = 1
-    assert anchored.relation_coverage == 0.25  # injected: target = 4
+    assert fallback.relation_coverage == 1.0  # heuristic: target = max(2-1, 1) = 1
+    assert anchored.relation_coverage == 0.25  # injected gold count: target = 4
 
 
 def test_reward_weights_reject_legacy_field_names():

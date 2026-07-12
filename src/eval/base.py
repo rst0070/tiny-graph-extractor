@@ -105,12 +105,18 @@ def score_inference(
     nli: NLIScorer,
     weights: RewardWeights | None = None,
     method: str = "extractor",
+    expected_relation_counts: dict[str, int] | None = None,
 ) -> EvalReport:
     """Score each extraction with the reference-free reward. `nli` is injected
     (never constructed here) so scoring stays testable and model loading stays
-    out of this module."""
+    out of this module.
+
+    `expected_relation_counts` maps source text (the only join key the
+    inference JSONL carries) to gold relation count, anchoring coverage;
+    missing texts fall back to the reference-free heuristic."""
     items: list[EvalItem] = []
     n_parse_failures = 0
+    counts = expected_relation_counts or {}
 
     for text, extraction in results:
         # Feed the canonical JSON of the already-parsed graph, not raw_output:
@@ -122,7 +128,13 @@ def score_inference(
         else:
             pred_text = extraction.graph.to_json()
 
-        reward = compute_reward(pred_text, text, nli=nli, weights=weights)
+        reward = compute_reward(
+            pred_text,
+            text,
+            nli=nli,
+            weights=weights,
+            n_expected_relations=counts.get(text),
+        )
         items.append(EvalItem(text=text, extraction=extraction, reward=reward))
 
     n = len(items)
