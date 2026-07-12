@@ -156,23 +156,21 @@ def r_relation_correctness(nli_scores: list[float]) -> float:
     return sum(nli_scores) / len(nli_scores)
 
 
-def coverage_target(n_entities: int) -> int:
-    """Relations expected from a graph over n entities: a connected graph needs
-    at least n - 1 (spanning-tree intuition; 93/106 gold answers have exactly
-    that many). Clamped to 1 so the coverage denominator stays valid for
-    0/1-entity outputs."""
-    return max(n_entities - 1, 1)
-
-
 def r_relation_coverage(
     nli_scores: list[float], n_entities: int, weights: RewardWeights
 ) -> float:
     """Anti-collapse counterweight: without it every other component is a mean
     or a gate, maximized by extracting a single safe triple. Counts relations
-    whose NLI score clears accept_threshold, saturating at the entity-derived
-    coverage_target so over-generation past the target pays nothing."""
+    whose NLI score clears accept_threshold, saturating at an entity-derived
+    target so over-generation past the target pays nothing.
+
+    The target is n_entities - 1: a connected graph over n entities needs at
+    least that many relations (spanning-tree intuition; 93/106 gold answers
+    have exactly that many). Clamped to 1 so the denominator stays valid for
+    0/1-entity outputs."""
+    target = max(n_entities - 1, 1)
     n_accepted = sum(1 for s in nli_scores if s > weights.accept_threshold)
-    return min(n_accepted / coverage_target(n_entities), 1.0)
+    return min(n_accepted / target, 1.0)
 
 
 def compute_reward(

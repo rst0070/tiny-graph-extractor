@@ -2,7 +2,6 @@ import pytest
 
 from src.reward.reward import (
     compute_reward,
-    coverage_target,
     per_triplet_nli_scores,
     r_entity_dedup,
     r_entity_grounding,
@@ -208,18 +207,15 @@ def test_correctness_empty_is_zero_not_vacuous_one():
     assert r_relation_correctness([]) == 0.0
 
 
-# --- coverage_target / r_relation_coverage ---
+# --- r_relation_coverage ---
 
 
-def test_coverage_target_is_entity_count_minus_one():
-    assert coverage_target(5) == 4
-    assert coverage_target(3) == 2
-
-
-def test_coverage_target_clamps_to_one():
-    assert coverage_target(0) == 1
-    assert coverage_target(1) == 1
-    assert coverage_target(2) == 1
+def test_coverage_target_clamps_to_one_for_few_entities():
+    # Target is max(n_entities - 1, 1): one accepted relation suffices even
+    # when the entity count would make the raw target 0 or negative.
+    weights = RewardWeights(accept_threshold=0.5)
+    for n_entities in (0, 1, 2):
+        assert r_relation_coverage([0.9], n_entities, weights) == 1.0
 
 
 def test_coverage_saturates_at_target():
