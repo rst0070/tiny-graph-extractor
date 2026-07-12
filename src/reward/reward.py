@@ -149,14 +149,9 @@ def per_triplet_nli_scores(
 
 
 def r_relation_correctness(nli_scores: list[float], weights: RewardWeights) -> float:
-    """Are the relations right? Fraction of relations clearing accept_threshold
-    -- precision over the thresholded NLI judgment, the counterpart to
-    r_relation_coverage's recall. Empty -> 0.0, not vacuous 1.0, because an
-    empty extraction is uninformative, not correct.
-
-    Thresholded 0/1 per relation rather than mean raw score: a mean gives the
-    policy a gradient toward phrasing that inflates the NLI model's softmax on
-    already-plausible relations; with a threshold only crossing the line pays."""
+    """Are the relations right? Fraction clearing accept_threshold; empty ->
+    0.0, not vacuous 1.0. Thresholded 0/1 rather than a mean so there is no
+    gradient toward inflating the NLI model's scores."""
     if not nli_scores:
         return 0.0
     n_accepted = sum(1 for s in nli_scores if s > weights.accept_threshold)
@@ -169,16 +164,11 @@ def r_relation_coverage(
     n_expected_relations: int,
     weights: RewardWeights,
 ) -> float:
-    """Anti-collapse counterweight: without it every other component is a mean
-    or a gate, maximized by extracting a single safe triple. Recall over the
-    thresholded NLI judgment: unique normalized triplets clearing
-    accept_threshold, against the expected relation count, saturating at 1.0
-    so over-generation past the target pays nothing -- the target is a
-    minimum, not an exact count.
-
-    Unique so duplicating one safe relation cannot fill the target (dedup only
-    charges a flat 0.10 for that). Zero expected relations is vacuously 1.0:
-    nothing is required, and junk emitted anyway is charged by correctness."""
+    """Did the model find enough relations? Anti-collapse counterweight to
+    r_relation_correctness's precision: unique accepted triplets over the
+    expected count, saturating at 1.0 (the target is a minimum, not exact).
+    Zero expected relations is vacuously 1.0; junk emitted anyway is charged
+    by correctness."""
     if n_expected_relations <= 0:
         return 1.0
     accepted = {
@@ -200,11 +190,9 @@ def compute_reward(
     """Score a model output string against the source text it was extracted from.
 
     `n_expected_relations` anchors the coverage target; pass the gold relation
-    count (testset `answer.relations`, REBEL triplets) so the model cannot
-    shrink its own target by under-extracting. When None, falls back to a
-    spanning-tree heuristic over the model's own entity list (a connected
-    graph over n entities needs n - 1 relations) -- gameable, acceptable only
-    for reference-free scoring.
+    count so the model cannot shrink its own target. When None, falls back to
+    a spanning-tree heuristic over the model's own entity list -- gameable,
+    acceptable only for reference-free scoring.
 
     Returns RewardScore.sentinel() when the output fails the structure gate
     (total_score -1.0); otherwise a fully-populated RewardScore in [0, 1].

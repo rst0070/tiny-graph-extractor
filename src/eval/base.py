@@ -111,10 +111,9 @@ def score_inference(
     (never constructed here) so scoring stays testable and model loading stays
     out of this module.
 
-    `expected_relation_counts` maps source text to its gold relation count,
-    anchoring the coverage target (the inference JSONL carries no gold, so the
-    source text is the only join key). Texts missing from the map fall back to
-    compute_reward's reference-free heuristic."""
+    `expected_relation_counts` maps source text (the only join key the
+    inference JSONL carries) to gold relation count, anchoring coverage;
+    missing texts fall back to the reference-free heuristic."""
     items: list[EvalItem] = []
     n_parse_failures = 0
     counts = expected_relation_counts or {}

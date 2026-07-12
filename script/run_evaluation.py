@@ -41,8 +41,7 @@ def main():
         "--gold-file",
         default=None,
         help="Test set with gold `answer` graphs (e.g. data/testset.json); "
-        "anchors the coverage target on the gold relation count, matched by "
-        "source text. Without it coverage falls back to an entity heuristic.",
+        "anchors coverage on the gold relation count, matched by source text.",
     )
     parser.add_argument("--output", default="evaluation_results.json")
     args = parser.parse_args()

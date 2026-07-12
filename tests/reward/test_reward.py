@@ -206,8 +206,7 @@ def test_correctness_is_fraction_clearing_threshold():
 
 
 def test_correctness_is_binary_per_relation_not_a_mean():
-    """No gradient toward inflating the NLI score: 0.6 and 0.99 count the
-    same, 0.45 and 0.49 count the same."""
+    """No gradient toward inflating the NLI score."""
     weights = RewardWeights(accept_threshold=0.5)
     assert r_relation_correctness([0.6, 0.99], weights) == 1.0
     assert r_relation_correctness([0.45, 0.49], weights) == 0.0
@@ -235,8 +234,6 @@ def test_coverage_is_accepted_over_expected():
 
 def test_coverage_saturates_at_expected_count():
     weights = RewardWeights(accept_threshold=0.5)
-    # Expected is a minimum, not an exact target: extras pay nothing but
-    # cost nothing.
     assert r_relation_coverage(_graph_of(3), [0.9, 0.9, 0.9], 2, weights) == 1.0
 
 
@@ -259,8 +256,7 @@ def test_coverage_counts_unique_triplets_so_duplicates_cannot_fill_target():
 
 
 def test_coverage_zero_expected_is_vacuous_one():
-    # Some sources genuinely contain no relations (e.g. bare headlines);
-    # junk emitted anyway is charged by correctness, not coverage.
+    # Some sources genuinely contain no relations (e.g. bare headlines).
     weights = RewardWeights(accept_threshold=0.5)
     assert r_relation_coverage(_graph_of(0), [], 0, weights) == 1.0
     assert r_relation_coverage(_graph_of(2), [0.9, 0.9], 0, weights) == 1.0
