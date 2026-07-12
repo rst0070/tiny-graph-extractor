@@ -1,4 +1,5 @@
-from typing import TypedDict
+import random
+from typing import Callable, TypedDict
 
 from torch.utils.data import Dataset
 from datasets import Dataset as HfDataset
@@ -19,6 +20,56 @@ class GRPORebelItem(TypedDict):
     source_text: str
 
 
+_SourceFormat = Callable[[str, str], str]
+
+# REBEL's subject often lives only in the page title while `context` refers to
+# it by pronoun, so the title must be injected into the source text. Rotating
+# the injection format stops the model from keying off one fixed scaffold and
+# keeps it robust to title-less inputs at inference.
+_LABELED_FORMATS: list[_SourceFormat] = [
+    lambda t, c: f"Title: {t}\n\n{c}",
+    lambda t, c: f"# {t}\n\n{c}",
+    lambda t, c: f'From the Wikipedia article "{t}":\n\n{c}',
+    lambda t, c: f"[title: {t}]\n{c}",
+]
+
+_INLINE_FORMATS: list[_SourceFormat] = [
+    lambda t, c: f"{t}. {c}",
+    lambda t, c: f"{t} — {c}",
+    lambda t, c: f"About {t}: {c}",
+    lambda t, c: f"This article is about {t}. {c}",
+]
+
+_PLAIN_FORMATS: list[_SourceFormat] = [lambda t, c: c]
+
+
+def _context_self_contained(context: str, gold: Graph) -> bool:
+    """Whether every gold relation endpoint already appears in `context`."""
+    endpoints = {t.head for t in gold.relations} | {t.tail for t in gold.relations}
+    return all(e in context for e in endpoints)
+
+
+def render_source(title: str, context: str, gold: Graph, rng: random.Random) -> str:
+    """Combine title and context into one source string, format chosen by `rng`."""
+    title, context = title.strip(), context.strip()
+    if not title:
+        return context
+
+    if _context_self_contained(context, gold):
+        groups = [
+            (_INLINE_FORMATS, 0.35),
+            (_LABELED_FORMATS, 0.25),
+            (_PLAIN_FORMATS, 0.4),
+        ]
+    else:
+        groups = [(_INLINE_FORMATS, 0.6), (_LABELED_FORMATS, 0.4)]
+
+    formats = [g for g, _ in groups]
+    weights = [w for _, w in groups]
+    chosen = rng.choices(formats, weights=weights, k=1)[0]
+    return rng.choice(chosen)(title, context)
+
+
 class _RebelDatasetBase(Dataset):
     """Shared init + selection. Subclasses define __getitem__."""
 
@@ -35,9 +86,20 @@ class _RebelDatasetBase(Dataset):
             range(min(num_samples, len(raw_dataset)))
         )
         self.cache: dict = {}
+        self.epoch = 0
 
     def __len__(self):
         return len(self.raw_dataset)
+
+    def set_epoch(self, epoch: int) -> None:
+        """Select the epoch whose source-format seeds this dataset renders with."""
+        if epoch != self.epoch:
+            self.epoch = epoch
+            self.cache.clear()
+
+    def _render_source(self, raw_item: dict, gold: Graph, idx: int) -> str:
+        rng = random.Random(f"{idx}:{self.epoch}")
+        return render_source(raw_item.get("title", ""), raw_item["context"], gold, rng)
 
 
 class SFTRebelDataset(_RebelDatasetBase):
@@ -58,12 +120,13 @@ class SFTRebelDataset(_RebelDatasetBase):
 
         raw_item = self.raw_dataset[idx]
         graph = Graph.from_rebel(raw_item["triplets"])
+        source_text = self._render_source(raw_item, graph, idx)
 
         prompt_messages = build_messages(
-            raw_item["context"], content_as_list=self.content_as_list
+            source_text, content_as_list=self.content_as_list
         )
         full_messages = build_messages(
-            raw_item["context"],
+            source_text,
             content_as_list=self.content_as_list,
             assistant_response=graph.to_response(),
         )
@@ -95,9 +158,10 @@ class GRPORebelDataset(_RebelDatasetBase):
 
         raw_item = self.raw_dataset[idx]
         gold = Graph.from_rebel(raw_item["triplets"])
+        source_text = self._render_source(raw_item, gold, idx)
 
         prompt_messages = build_messages(
-            raw_item["context"], content_as_list=self.content_as_list
+            source_text, content_as_list=self.content_as_list
         )
         prompt_text = self.tokenizer.apply_chat_template(
             prompt_messages, tokenize=False, add_generation_prompt=True
@@ -107,7 +171,7 @@ class GRPORebelDataset(_RebelDatasetBase):
         item: GRPORebelItem = {
             "prompt_ids": prompt_ids,
             "gold_output": gold,
-            "source_text": raw_item["context"],
+            "source_text": source_text,
         }
         self.cache[idx] = item
         return item

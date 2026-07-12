@@ -98,6 +98,7 @@ class SFTTrainer(Trainer):
 
         for epoch in range(cfg.num_epochs):
             epoch_start = time.time()
+            self.dataset.set_epoch(epoch)
             schedule = self.schedules[epoch]
             loader = DataLoader(
                 self.dataset,
