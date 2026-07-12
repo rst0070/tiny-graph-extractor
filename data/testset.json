@@ -1,0 +1,1268 @@
+[
+    {
+        "text": "Marie Curie was born in Warsaw and later moved to Paris, where she conducted her research at the University of Paris. She discovered polonium and radium.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 1,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Marie Curie",
+                "Warsaw",
+                "Paris",
+                "University of Paris",
+                "polonium",
+                "radium"
+            ],
+            "relations": [
+                {"head": "Marie Curie", "relation": "was born in", "tail": "Warsaw"},
+                {"head": "Marie Curie", "relation": "moved to", "tail": "Paris"},
+                {"head": "Marie Curie", "relation": "conducted her research at", "tail": "University of Paris"},
+                {"head": "Marie Curie", "relation": "discovered", "tail": "polonium"},
+                {"head": "Marie Curie", "relation": "discovered", "tail": "radium"}
+            ]
+        }
+    },
+    {
+        "text": "Socrates was a Greek philosopher from Athens. He was the teacher of Plato, who in turn was the teacher of Aristotle. Socrates was sentenced to death by the Athenian government.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 71,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Socrates",
+                "Athens",
+                "Plato",
+                "Aristotle",
+                "Athenian government"
+            ],
+            "relations": [
+                {"head": "Socrates", "relation": "was a Greek philosopher from", "tail": "Athens"},
+                {"head": "Socrates", "relation": "was the teacher of", "tail": "Plato"},
+                {"head": "Plato", "relation": "was the teacher of", "tail": "Aristotle"},
+                {"head": "Socrates", "relation": "was sentenced to death by", "tail": "Athenian government"}
+            ]
+        }
+    },
+    {
+        "text": "Sam Altman is the CEO of OpenAI. OpenAI developed the GPT series of language models and the ChatGPT chatbot. The company is backed by Microsoft.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 88,
+            "topic": "company"
+        },
+        "answer": {
+            "entities": [
+                "Sam Altman",
+                "OpenAI",
+                "GPT",
+                "ChatGPT",
+                "Microsoft"
+            ],
+            "relations": [
+                {"head": "Sam Altman", "relation": "is the CEO of", "tail": "OpenAI"},
+                {"head": "OpenAI", "relation": "developed", "tail": "GPT"},
+                {"head": "OpenAI", "relation": "developed", "tail": "ChatGPT"},
+                {"head": "OpenAI", "relation": "is backed by", "tail": "Microsoft"}
+            ]
+        }
+    },
+    {
+        "text": "Facebook was founded by Mark Zuckerberg along with Eduardo Saverin, Andrew McCollum, Dustin Moskovitz, and Chris Hughes while they were students at Harvard University.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 31,
+            "topic": "company"
+        },
+        "answer": {
+            "entities": [
+                "Facebook",
+                "Mark Zuckerberg",
+                "Eduardo Saverin",
+                "Andrew McCollum",
+                "Dustin Moskovitz",
+                "Chris Hughes",
+                "Harvard University"
+            ],
+            "relations": [
+                {"head": "Facebook", "relation": "was founded by", "tail": "Mark Zuckerberg"},
+                {"head": "Facebook", "relation": "was founded by", "tail": "Eduardo Saverin"},
+                {"head": "Facebook", "relation": "was founded by", "tail": "Andrew McCollum"},
+                {"head": "Facebook", "relation": "was founded by", "tail": "Dustin Moskovitz"},
+                {"head": "Facebook", "relation": "was founded by", "tail": "Chris Hughes"},
+                {"head": "Mark Zuckerberg", "relation": "were students at", "tail": "Harvard University"},
+                {"head": "Eduardo Saverin", "relation": "were students at", "tail": "Harvard University"},
+                {"head": "Andrew McCollum", "relation": "were students at", "tail": "Harvard University"},
+                {"head": "Dustin Moskovitz", "relation": "were students at", "tail": "Harvard University"},
+                {"head": "Chris Hughes", "relation": "were students at", "tail": "Harvard University"}
+            ]
+        }
+    },
+    {
+        "text": "The Nile River flows through Egypt and empties into the Mediterranean Sea. Cairo, the capital of Egypt, is located along its banks.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 18,
+            "topic": "geography"
+        },
+        "answer": {
+            "entities": [
+                "Nile River",
+                "Egypt",
+                "Mediterranean Sea",
+                "Cairo"
+            ],
+            "relations": [
+                {"head": "Nile River", "relation": "flows through", "tail": "Egypt"},
+                {"head": "Nile River", "relation": "empties into", "tail": "Mediterranean Sea"},
+                {"head": "Cairo", "relation": "is the capital of", "tail": "Egypt"},
+                {"head": "Cairo", "relation": "is located along the banks of", "tail": "Nile River"}
+            ]
+        }
+    },
+    {
+        "text": "Angkor Wat is a temple complex in Cambodia built by Emperor Suryavarman II in the 12th century. It is the largest religious monument in the world and is dedicated to the Hindu god Vishnu.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 98,
+            "topic": "landmarks"
+        },
+        "answer": {
+            "entities": [
+                "Angkor Wat",
+                "Cambodia",
+                "Suryavarman II",
+                "Vishnu"
+            ],
+            "relations": [
+                {"head": "Angkor Wat", "relation": "is a temple complex in", "tail": "Cambodia"},
+                {"head": "Angkor Wat", "relation": "built by", "tail": "Suryavarman II"},
+                {"head": "Angkor Wat", "relation": "is dedicated to", "tail": "Vishnu"}
+            ]
+        }
+    },
+    {
+        "text": "The Nobel Prize was established by Alfred Nobel, the inventor of dynamite. It is awarded annually in fields including Physics, Chemistry, Medicine, Literature, and Peace.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 54,
+            "topic": "organizations"
+        },
+        "answer": {
+            "entities": [
+                "Nobel Prize",
+                "Alfred Nobel",
+                "dynamite",
+                "Physics",
+                "Chemistry",
+                "Medicine",
+                "Literature",
+                "Peace"
+            ],
+            "relations": [
+                {"head": "Nobel Prize", "relation": "was established by", "tail": "Alfred Nobel"},
+                {"head": "Alfred Nobel", "relation": "is the inventor of", "tail": "dynamite"},
+                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Physics"},
+                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Chemistry"},
+                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Medicine"},
+                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Literature"},
+                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Peace"}
+            ]
+        }
+    },
+    {
+        "text": "Penicillin was discovered by Alexander Fleming in 1928. The antibiotic was further developed by Howard Florey and Ernst Boris Chain, who shared the Nobel Prize in Physiology or Medicine with Fleming.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 69,
+            "topic": "science-concept"
+        },
+        "answer": {
+            "entities": [
+                "Penicillin",
+                "Alexander Fleming",
+                "Howard Florey",
+                "Ernst Boris Chain",
+                "Nobel Prize in Physiology or Medicine"
+            ],
+            "relations": [
+                {"head": "Penicillin", "relation": "was discovered by", "tail": "Alexander Fleming"},
+                {"head": "Penicillin", "relation": "was developed by", "tail": "Howard Florey"},
+                {"head": "Penicillin", "relation": "was developed by", "tail": "Ernst Boris Chain"},
+                {"head": "Howard Florey", "relation": "shared", "tail": "Nobel Prize in Physiology or Medicine"},
+                {"head": "Ernst Boris Chain", "relation": "shared", "tail": "Nobel Prize in Physiology or Medicine"}
+            ]
+        }
+    },
+    {
+        "text": "The Boeing 747 is a wide-body commercial airliner developed by Boeing. It was first introduced to service with Pan Am in 1970 and is nicknamed the 'Jumbo Jet'.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 34,
+            "topic": "tech"
+        },
+        "answer": {
+            "entities": [
+                "Boeing 747",
+                "Boeing",
+                "Pan Am",
+                "Jumbo Jet"
+            ],
+            "relations": [
+                {"head": "Boeing 747", "relation": "developed by", "tail": "Boeing"},
+                {"head": "Boeing 747", "relation": "was introduced to service with", "tail": "Pan Am"},
+                {"head": "Boeing 747", "relation": "is nicknamed", "tail": "Jumbo Jet"}
+            ]
+        }
+    },
+    {
+        "text": "The Battle of Waterloo was fought in 1815 in present-day Belgium. Napoleon Bonaparte was defeated by the Duke of Wellington leading an allied coalition and was subsequently exiled to Saint Helena.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 103,
+            "topic": "historical-event"
+        },
+        "answer": {
+            "entities": [
+                "Battle of Waterloo",
+                "Belgium",
+                "Napoleon Bonaparte",
+                "Duke of Wellington",
+                "allied coalition",
+                "Saint Helena"
+            ],
+            "relations": [
+                {"head": "Battle of Waterloo", "relation": "was fought in", "tail": "Belgium"},
+                {"head": "Napoleon Bonaparte", "relation": "was defeated by", "tail": "Duke of Wellington"},
+                {"head": "Duke of Wellington", "relation": "leading", "tail": "allied coalition"},
+                {"head": "Napoleon Bonaparte", "relation": "was exiled to", "tail": "Saint Helena"}
+            ]
+        }
+    },
+    {
+        "text": "After 5 years... The owner of a ship linked to the Beirut port explosion is arrested - Sky News Arabia",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 1,
+            "form": "headline",
+            "domain": "crime-justice",
+            "origin_language": "ar"
+        },
+        "answer": {
+            "entities": [
+                "Beirut port explosion",
+                "Sky News Arabia"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Accident Occurs at Kunming Railway Station in Yunnan: Test Train Collides with Construction Workers, Resulting in 11 Deaths - Xinhua Net",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 38,
+            "form": "headline",
+            "domain": "disaster-accident",
+            "origin_language": "zh"
+        },
+        "answer": {
+            "entities": [
+                "Kunming Railway Station",
+                "Yunnan",
+                "Xinhua Net"
+            ],
+            "relations": [
+                {"head": "Kunming Railway Station", "relation": "in", "tail": "Yunnan"}
+            ]
+        }
+    },
+    {
+        "text": "England teammates Chloe Kelly and Hannah Hampton are up against Lando Norris, Rory McIlroy, Luke Littler and Ellie Kildunne on the Spoty shortlist",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 68,
+            "form": "headline",
+            "domain": "sports",
+            "origin_language": "en"
+        },
+        "answer": {
+            "entities": [
+                "England",
+                "Chloe Kelly",
+                "Hannah Hampton",
+                "Lando Norris",
+                "Rory McIlroy",
+                "Luke Littler",
+                "Ellie Kildunne",
+                "Spoty shortlist"
+            ],
+            "relations": [
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Lando Norris"},
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Rory McIlroy"},
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Luke Littler"},
+                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Ellie Kildunne"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Lando Norris"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Rory McIlroy"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Luke Littler"},
+                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Ellie Kildunne"}
+            ]
+        }
+    },
+    {
+        "text": "NRW Minister-President Hendrik Wüst defends the ability of the new black-red government to act on 'Maischberger'. On the subject of citizen's allowance, he sounds more reserved than other CDU colleagues - but still considers some regulations unfair.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 18,
+            "form": "snippet",
+            "domain": "politics",
+            "origin_language": "de"
+        },
+        "answer": {
+            "entities": [
+                "NRW",
+                "Hendrik Wüst",
+                "black-red government",
+                "Maischberger",
+                "CDU"
+            ],
+            "relations": [
+                {"head": "Hendrik Wüst", "relation": "is the Minister-President of", "tail": "NRW"},
+                {"head": "Hendrik Wüst", "relation": "defends the ability of", "tail": "black-red government"}
+            ]
+        }
+    },
+    {
+        "text": "Former Presidential Personnel Secretary Lee Won-mo appeared before the special investigation team led by special prosecutor Lee Myung-hyun on the 1st to investigate allegations of external pressure in the Marine Corps' death case. This is an investigation of a suspect related to the allegations of the appointment of former Minister of National Defense Lee Jong-sup as ambassador to Australia. Former Secretary Lee arrived at the special investigation team's office in Seocho-gu, Seoul at around 9:47 a.m. that day.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 70,
+            "form": "snippet",
+            "domain": "crime-justice",
+            "origin_language": "ko"
+        },
+        "answer": {
+            "entities": [
+                "Lee Won-mo",
+                "special investigation team",
+                "Lee Myung-hyun",
+                "Marine Corps",
+                "Lee Jong-sup",
+                "Australia",
+                "Seocho-gu",
+                "Seoul"
+            ],
+            "relations": [
+                {"head": "Lee Won-mo", "relation": "appeared before", "tail": "special investigation team"},
+                {"head": "special investigation team", "relation": "led by", "tail": "Lee Myung-hyun"},
+                {"head": "Lee Jong-sup", "relation": "appointment as ambassador to", "tail": "Australia"},
+                {"head": "Lee Won-mo", "relation": "arrived at the office of", "tail": "special investigation team"}
+            ]
+        }
+    },
+    {
+        "text": "Finance Minister Fernando Haddad said today that the collection of IOF (Tax on Financial Transactions) on the 'risco sacado' (discounted risk) was the reason there was no conciliation agreement between the government and Congress in the STF (Supreme Federal Court)",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 13,
+            "form": "snippet",
+            "domain": "economy-markets",
+            "origin_language": "pt"
+        },
+        "answer": {
+            "entities": [
+                "Fernando Haddad",
+                "IOF",
+                "risco sacado",
+                "Congress",
+                "STF"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "The World Health Organization stated on Friday that the Ebola epidemic caused by the Zaire ebolavirus continues to spread in the Democratic Republic of Congo and has already spread to Uganda. As of June 17 and 18, a cumulative total of 915 confirmed cases and 234 deaths have been reported in both countries. The UN Refugee Agency and the International Organization for Migration issued warnings on the same day that the epidemic poses a serious threat to displaced communities and cross-border mobile populations.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 56,
+            "form": "snippet",
+            "domain": "health",
+            "origin_language": "zh"
+        },
+        "answer": {
+            "entities": [
+                "World Health Organization",
+                "Ebola epidemic",
+                "Zaire ebolavirus",
+                "Democratic Republic of Congo",
+                "Uganda",
+                "UN Refugee Agency",
+                "International Organization for Migration"
+            ],
+            "relations": [
+                {"head": "Ebola epidemic", "relation": "caused by", "tail": "Zaire ebolavirus"},
+                {"head": "Ebola epidemic", "relation": "continues to spread in", "tail": "Democratic Republic of Congo"},
+                {"head": "Ebola epidemic", "relation": "has spread to", "tail": "Uganda"}
+            ]
+        }
+    },
+    {
+        "text": "On Highway 581: A private car driver was killed in a collision with a bus. Near Nabi Musa: 10 people were injured in a small bus overturned, including a young man whose condition is defined as moderate. In the center of Tel Aviv: Two women pedestrians, about 70 years old, were injured by a bus, one of them unconscious",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 26,
+            "form": "snippet",
+            "domain": "disaster-accident",
+            "origin_language": "he"
+        },
+        "answer": {
+            "entities": [
+                "Highway 581",
+                "Nabi Musa",
+                "Tel Aviv"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "Japanese Minister of Agriculture Taro Kono (Liberal Democratic Party) officially announced his candidacy for the LDP presidential election at a press conference in Tokyo on the morning of the 20th. He also announced his campaign promises. Among them, \"Economy First\" was listed as the core content,",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 30,
+            "form": "snippet-truncated",
+            "domain": "politics",
+            "origin_language": "ja"
+        },
+        "answer": {
+            "entities": [
+                "Taro Kono",
+                "Liberal Democratic Party",
+                "LDP presidential election",
+                "Tokyo",
+                "Economy First"
+            ],
+            "relations": [
+                {"head": "Taro Kono", "relation": "announced his candidacy for", "tail": "LDP presidential election"},
+                {"head": "Taro Kono", "relation": "announced his candidacy at a press conference in", "tail": "Tokyo"}
+            ]
+        }
+    },
+    {
+        "text": "After questions to the government, the Prime Minister will make a statement around 3 p.m., which will be followed by a debate, then a vote, expected around 7:30 p.m., in application of article 50-1 of the Constitution.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 96,
+            "form": "stress-role-refs",
+            "domain": "politics",
+            "origin_language": "fr"
+        },
+        "answer": {
+            "entities": [
+                "article 50-1 of the Constitution"
+            ],
+            "relations": []
+        }
+    },
+    {
+        "text": "In statistics, an expectation-maximization (EM) algorithm is an iterative method to find maximum likelihood or maximum a posteriori (MAP) estimates of parameters in statistical models, where the model depends on unobserved latent variables.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-78"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In 1987, Tocibai Machine, a subsidiary of Toshiba, was accused of illegally selling CNC millings used to produce very quiet submarine propellers to the Soviet Union in violation of the CoCom agreement, an international embargo on certain countries to COMECON countries.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-16"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "As in factor analysis, the LCA can also be used to classify case according to their maximum likelihood class membership.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-184"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In the fall of 2005, Thrun published a textbook entitled Probabilistic Robotics together with his long-term co-workers Dieter Fox and Wolfram Burgard.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-165"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In statistics, multinomial logistic regression is a classification method that generalizes logistic regression to multiclass classification, i.e. with more than two possible discrete outcomes.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-152"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In 2009, experts attended a conference hosted by the Association for the Advancement of Artificial Intelligence (AAAI) to discuss whether computers and robots might be able to acquire any autonomy, and how much these abilities might pose a threat or hazard.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-95"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "He also worked on machine translation, both high-accuracy knowledge-based MT and machine learning for Statistical machine translation (such as generalized example-based MT).",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-73"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The measured performance on test data of eight naive WSI across various tauopathies resulted in the recall, precision, and an F1 score of 0.92, 0.72, and 0.81, respectively.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-363"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "For instance, the term neural machine translation (NMT) emphasizes the fact that deep learning-based approaches to machine translation directly learn sequence-to-sequence transformations, obviating the need for intermediate steps such as word alignment and language modeling that was used in statistical machine translation (SMT).",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-62"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Denso Wave is a subsidiary that produces automatic identification products (bar-code readers and related products), industrial robots and programmable logic controllers.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "ai",
+            "doc_key": "ai-test-394"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "It received good notices and was nominated for the National Book Award in March 1962, though Walker Percy's The Moviegoer won.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-245"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Gide went successively to Middle Congo (now the Republic of the Congo), Ubangi-Shari (now the Central African Republic), briefly to Chad and then to Cameroon before returning to France.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-18"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Her novel Quartet in Autumn (1977) was nominated for the Booker Prize that year, and she was elected as a Fellow of the Royal Society of Literature.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-17"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "His later novels included fix-ups such as The Beast (also known as Moonbeast) (1963), Rogue Ship (1965), Quest for the Future (1970) and Supermind (1977).",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-52"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The tradition of regularly assembling bards at an eisteddfod never lapsed, and was strengthened by formation of the Gorsedd by Iolo Morganwg in 1792, establishing Wales as the major Celtic upholder of bardic tradition in the 21st century.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-122"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Prahlādacharita a Sanskrit work written by Rama Varma Parikshith Thampuran, former Maharaja of Cochin is in Champu style.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-130"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In Ginsberg's first year at Columbia he met fellow undergraduate Lucien Carr, who introduced him to a number of future Beat writers, including Jack Kerouac, William S. Burroughs, and John Clellon Holmes.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-290"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Two decades later, Herbert's son Brian Herbert, along with Kevin J. Anderson, published two sequels - Hunters of Dune (2006) and Sandworms of Dune (2007) - based in part on notes left behind by Frank Herbert for what he referred to as Dune 7, his own planned seventh novel in the Dune series.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-351"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Among his awards for particular works were: Hugo Awards, in 1963 for The Dragon Masters, in 1967 for The Last Castle, and in 2010 for his memoir This is Me, Jack Vance!; a Nebula Award in 1966, also for The Last Castle; the Jupiter Award in 1975; the World Fantasy Award in 1990 for Lyonesse: Madouc.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-14"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "No Country for Old Men, released in November 2007, closely follows No Country for Old Men by Cormac McCarthy.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "literature",
+            "doc_key": "literature-test-325"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Examples can be found in the music of the Chambers Brothers, George Clinton with his Parliament-Funkadelic collective, Sly and the Family Stone and the productions of Norman Whitfield with The Temptations.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-114"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Arthur Schwartz and Howard Dietz first tried, and then Richard Rodgers and Oscar Hammerstein II attempted, but gave up and Hammerstein told Lerner, Pygmalion had no subplot.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-385"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In Scotland, The Corries, Silly Wizard, Capercaillie, Runrig, Jackie Leven, Julie Fowlis, Karine Polwart, Alasdair Roberts, Dick Gaughan, Wolfstone, Boys of the Lough, and The Silencers have kept Scottish folk vibrant and fresh by mixing traditional Scottish and Gaelic folk songs with more contemporary genres.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-321"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Love has been candid about her diverse musical influences, the earliest being Patti Smith, The Runaways, and The Pretenders, artists she discovered while in juvenile hall at age fifteen.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-247"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The 2017 production was nominated for 10 Laurence Olivier Awards and won 2 for Laurence Olivier Award for Best Musical Revival and Laurence Olivier Award for Best Costume Design (by Vicki Mortimer).",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-129"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Elephant Man was a huge critical and commercial success, and earned eight Academy Awards nominations, including Academy Award for Best Director and Academy Award for Best Adapted Screenplay for Lynch personally.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-264"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "At the ARIA Music Awards of 1995 Arena was nominated in six categories and won four trophies: ARIA Award for Best Pop Release and Song of the Year for Chains; and ARIA Award for Album of the Year and ARIA Award for Best Female Artist for Don't Ask. ARIA Music Awards for Tina Arena:",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-348"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Baron Cohen was named Best Newcomer at the 1999 British Comedy Awards for The 11 O 'Clock Show, and since then, he has received two British Academy of Film and Television Arts Awards for Da Ali G Show, several Emmy nominations, a nomination for an Academy Award for Best Adapted Screenplay, and a Golden Globe for Best Actor for his work in the feature film Borat.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-164"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Jazz accordionists from the United States include Steve Bach, Milton DeLugg, Orlando DiGirolamo, Dominic Frontiere, Guy Klucevsek, Yuri Lemeshev, Frank Marocco, John Serry Sr., Lee Tomboulian, and Art Van Damme.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-4"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "He also co-wrote Posible, which has been used as a theme song for the 2005 Southeast Asian Games.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "music",
+            "doc_key": "music-test-91"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "70, Brett Liddle 75 65, Hugh Baiocchi 73 67 141 Adilson da Silva (Brazil) 72 69, Sammy Daniels 73",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-210"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Split (Croatia) 9 4 5 13",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-181"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "CSKA Moscow (Russia 9 6 3 15",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-163"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "8. Dominick Gauthier (Canada) 22.73",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-61"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Syria - Nader Jokhadar 7",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-81"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Barcelona (Spain) 9 4 5 13",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-180"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "A minute later, Bitar produced a good double save, first from Kazuyoshi Miura's header and then blocked a Takagi follow-up shot.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-44"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Takuya Takagi headed the winner in the 88th minute of the group C game after goalkeeper Salem Bitar spoiled a mistake-free display by allowing the ball to slip under his body.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-38"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Little has opted not to risk aggravating the knee injury which ruled him out of a large chunk of the tour and is replaced by fellow Queenslander Daniel Herbert.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-194"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Nader Jokhadar headed a cross from the right by Ammar Awad into the top right corner of Kenichi Shimokawa's goal.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "news",
+            "doc_key": "news-test-42"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "For four decades, the party dominated the British Columbian political scene, with the only break occurring between the 1972 British Columbia general election and 1975 British Columbia general election when the British Columbia New Democratic Party governed.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-212"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "As a result of western alienation both the dominant Conservative and Liberal parties were challenged in the west by the rise of a number of protest parties including the Progressive Party of Canada, the Co-operative Commonwealth Federation (CCF), the Reconstruction Party of Canada and the Social Credit Party of Canada.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-204"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "She was a candidate for the McGillicuddy Serious Party in the 1993 New Zealand general election, for the Aotearoa Legalise Cannabis Party in the 1996 New Zealand general election and for McGillicuddy Serious again in the 1999 New Zealand general election.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-365"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "New Zealand's 48th Parliament operated with both a coalition and a looser agreement: the government was a coalition between the New Zealand Labour Party and the Progressives, while United Future and New Zealand First had an agreement to support the government on confidence matters, while the Green Party abstained.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-153"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Jackson's state department was active and successful at making trade agreements with Russia, Spain, Turkey, United Kingdom.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-26"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Levin was re-elected in 1984 United States Senate election in Michigan, 1990 United States Senate election in Michigan, 1996 United States Senate election in Michigan, 2002 United States Senate election in Michigan and 2008 United States Senate election in Michigan.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-274"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "In 1963 Canadian federal election, he ran unsuccessfully as a Liberal Party of Canada in the riding of Port Arthur, losing to the New Democratic Party candidate, Douglas Fisher.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-320"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The life of Aung San Suu Kyi and her husband Michael Aris is portrayed in Luc Besson's 2011 film The Lady, in which they are played by Michelle Yeoh and David Thewlis.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-70"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Shalala has been elected to the Council on Foreign Relations; National Academy of Education; the National Academy of Public Administration; the American Academy of Arts and Sciences; the American Philosophical Society; the National Academy of Social Insurance; the American Academy of Political and Social Science; and the National Academy of Medicine.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-227"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Old Assyrian Empire is one of four periods into which the history of Assyria is divided, the other three being: the Early Assyrian Period, the Middle Assyrian Empire and the Neo-Assyrian Empire.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "politics",
+            "doc_key": "politics-test-45"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The boy was sent to school at the Lycée Louis-le-Grand, part of the University of Paris, and it was decided that he would carry on the family martial tradition. The comte, the boy's great-grandfather, enrolled the boy in a program to train future Musketeers.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-399"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Kostiuk and his students were first to measure calcium currents through neuron soma, discover ATP-receptors and Acid-sensing ion channel currents.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-213"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "There is some information about earthquakes in Aristotle's Meteorology, in Naturalis Historia by Pliny the Elder, and in Strabo's Geographica.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-266"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Vital-IT infrastructure is distributed to three sites: University of Lausanne, EPFL and University of Geneva.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-144"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The group included the physicists Walther Bothe, Robert Döpel, Hans Geiger, Wolfgang Gentner (probably sent by Walther Bothe), Wilhelm Hanle, Gerhard Hoffmann, and Georg Joos; Peter Debye was invited, but he did not attend.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-48"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Alferov and colleagues worked on Gallium arsenide and Aluminium arsenide III-V heterojunctions.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-29"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "As demonstrated by Temin and Baltimore, who shared the Nobel Prize in Physiology or Medicine with Dulbecco, the transfer of viral genes to the cell is mediated by an enzyme called reverse transcriptase (or, more precisely, RNA-dependent DNA polymerase), which replicates the viral genome (in this case made of RNA) into DNA, which is later incorporated in the host genome.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-167"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The Msub2 / sub muscarinic receptors decrease the heart rate by inhibiting depolarization of the sinoatrial node via Gi alpha subunit - G protein-coupled receptor and through modulation of muscarinic potassium channels.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-211"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "The group included the physicists Walther Bothe, Robert Döpel, Hans Geiger, Wolfgang Gentner (probably sent by Walther Bothe), Wilhelm Hanle, Gerhard Hoffmann, and Georg Joos; Peter Debye was invited, but he did not attend.",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-54"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    },
+    {
+        "text": "Since 1993 the Milutin Milankovic Medal has been awarded by the European Geophysical Society (called the European Geosciences Union since 2003) for contributions in the",
+        "metadata": {
+            "dataset": "CrossRE",
+            "split": "test",
+            "domain": "science",
+            "doc_key": "science-test-172"
+        },
+        "answer": {
+            "entities": [],
+            "relations": []
+        }
+    }
+]
