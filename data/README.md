@@ -45,6 +45,68 @@ and will be authored later.
 - `metadata` records provenance so results can be sliced by origin.
 - `answer` holds the gold extraction graph; `{}` until authored.
 
+### Authoring gold `answer` labels — surface-form style
+
+v2 gold answers use **surface-form style**: the graph a careful reader could
+build from the text alone, phrased the way the text phrases it. This differs
+from v1, whose relations were canonicalized and voice-flipped
+(`Steve Jobs —founded→ Apple` for "Apple was founded by Steve Jobs"). Model
+outputs naturally follow the source phrasing (see
+`docs/eval/qwen3.5-0.8b-pretrained-schema-examples.json`), so v1-style gold
+punished correct extractions on wording alone — relation F1 0.21 vs entity
+F1 0.71 on the same predictions.
+
+Rules for deriving entities and relations from a source text:
+
+1. **Lift predicates from the text.** The `relation` string is the verb
+   phrase that actually connects head and tail in the sentence, preserving
+   tense and voice: `"was founded by"`, `"served as the CEO of"`,
+   `"is headquartered in"`. Trimming filler adverbs (`"later moved to"` →
+   `"moved to"`) is fine; paraphrasing or canonicalizing
+   (`"was founded by"` → `"founded"`) is not.
+2. **Keep the sentence's direction.** "Apple was founded by Steve Jobs" →
+   head `Apple`, tail `Steve Jobs`. Do not flip passive to active.
+3. **Split conjunctions into per-entity triplets.** "founded by Steve Jobs,
+   Steve Wozniak, and Ronald Wayne" → three triplets repeating the predicate,
+   one per person. Never a compound tail like
+   `"Steve Jobs, Steve Wozniak, and Ronald Wayne"`. Same for comma
+   appositions: "headquartered in Austin, Texas" → `is headquartered in →
+   Austin` **and** `is headquartered in → Texas`.
+4. **No world-knowledge inference.** Every entity and relation must be
+   grounded in a span of the text.
+   - No inferred relations: "Austin, Texas" does **not** license
+     `Austin —is located in→ Texas`; "King Ferdinand II of Spain funded the
+     voyage" does not license `King Ferdinand II —ruled→ Spain`.
+   - No inferred entities: "Mughal Emperor Shah Jahan" does not license a
+     `Mughal Empire` entity; "Mexican painter" does not license `Mexico`.
+5. **In-text coreference is allowed.** Resolving pronouns and definite
+   references to the named entity stays grounded: "She discovered polonium"
+   → head `Marie Curie`; "The company is headquartered in..." → head
+   `Microsoft`. Use the entity's name, never the pronoun, in triplets.
+6. **Entities are surface spans; triplets connect entities.** Use the
+   verbatim span (leading articles dropped: `"the United States"` →
+   `"United States"`). Every relation `head`/`tail` must exactly match a
+   string in `entities`. Bare dates and quantities ("1976", "80,000
+   spectators") are not entities and get no triplets.
+
+Worked example — "Apple was founded by Steve Jobs, Steve Wozniak, and Ronald
+Wayne in 1976. Steve Jobs served as the CEO of Apple.":
+
+```json
+{
+    "entities": ["Apple", "Steve Jobs", "Steve Wozniak", "Ronald Wayne"],
+    "relations": [
+        {"head": "Apple", "relation": "was founded by", "tail": "Steve Jobs"},
+        {"head": "Apple", "relation": "was founded by", "tail": "Steve Wozniak"},
+        {"head": "Apple", "relation": "was founded by", "tail": "Ronald Wayne"},
+        {"head": "Steve Jobs", "relation": "served as the CEO of", "tail": "Apple"}
+    ]
+}
+```
+
+(v1 style would instead have `Steve Jobs —founded→ Apple` etc. — do not do
+this for v2.)
+
 ### Selecting the 10 v1 / 10 news items
 
 What varies in each source pool, and the stratification scheme derived from it.

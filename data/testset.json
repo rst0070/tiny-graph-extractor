@@ -190,5 +190,125 @@
             ],
             "relations": []
         }
+    },
+    {
+        "text": "After 5 years... The owner of a ship linked to the Beirut port explosion is arrested - Sky News Arabia",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 1,
+            "form": "headline",
+            "domain": "crime-justice",
+            "origin_language": "ar"
+        },
+        "answer": {}
+    },
+    {
+        "text": "Accident Occurs at Kunming Railway Station in Yunnan: Test Train Collides with Construction Workers, Resulting in 11 Deaths - Xinhua Net",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 38,
+            "form": "headline",
+            "domain": "disaster-accident",
+            "origin_language": "zh"
+        },
+        "answer": {}
+    },
+    {
+        "text": "England teammates Chloe Kelly and Hannah Hampton are up against Lando Norris, Rory McIlroy, Luke Littler and Ellie Kildunne on the Spoty shortlist",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 68,
+            "form": "headline",
+            "domain": "sports",
+            "origin_language": "en"
+        },
+        "answer": {}
+    },
+    {
+        "text": "NRW Minister-President Hendrik Wüst defends the ability of the new black-red government to act on 'Maischberger'. On the subject of citizen's allowance, he sounds more reserved than other CDU colleagues - but still considers some regulations unfair.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 18,
+            "form": "snippet",
+            "domain": "politics",
+            "origin_language": "de"
+        },
+        "answer": {}
+    },
+    {
+        "text": "Former Presidential Personnel Secretary Lee Won-mo appeared before the special investigation team led by special prosecutor Lee Myung-hyun on the 1st to investigate allegations of external pressure in the Marine Corps' death case. This is an investigation of a suspect related to the allegations of the appointment of former Minister of National Defense Lee Jong-sup as ambassador to Australia. Former Secretary Lee arrived at the special investigation team's office in Seocho-gu, Seoul at around 9:47 a.m. that day.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 70,
+            "form": "snippet",
+            "domain": "crime-justice",
+            "origin_language": "ko"
+        },
+        "answer": {}
+    },
+    {
+        "text": "Finance Minister Fernando Haddad said today that the collection of IOF (Tax on Financial Transactions) on the 'risco sacado' (discounted risk) was the reason there was no conciliation agreement between the government and Congress in the STF (Supreme Federal Court)",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 13,
+            "form": "snippet",
+            "domain": "economy-markets",
+            "origin_language": "pt"
+        },
+        "answer": {}
+    },
+    {
+        "text": "The World Health Organization stated on Friday that the Ebola epidemic caused by the Zaire ebolavirus continues to spread in the Democratic Republic of Congo and has already spread to Uganda. As of June 17 and 18, a cumulative total of 915 confirmed cases and 234 deaths have been reported in both countries. The UN Refugee Agency and the International Organization for Migration issued warnings on the same day that the epidemic poses a serious threat to displaced communities and cross-border mobile populations.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 56,
+            "form": "snippet",
+            "domain": "health",
+            "origin_language": "zh"
+        },
+        "answer": {}
+    },
+    {
+        "text": "On Highway 581: A private car driver was killed in a collision with a bus. Near Nabi Musa: 10 people were injured in a small bus overturned, including a young man whose condition is defined as moderate. In the center of Tel Aviv: Two women pedestrians, about 70 years old, were injured by a bus, one of them unconscious",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 26,
+            "form": "snippet",
+            "domain": "disaster-accident",
+            "origin_language": "he"
+        },
+        "answer": {}
+    },
+    {
+        "text": "Japanese Minister of Agriculture Taro Kono (Liberal Democratic Party) officially announced his candidacy for the LDP presidential election at a press conference in Tokyo on the morning of the 20th. He also announced his campaign promises. Among them, \"Economy First\" was listed as the core content,",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 30,
+            "form": "snippet-truncated",
+            "domain": "politics",
+            "origin_language": "ja"
+        },
+        "answer": {}
+    },
+    {
+        "text": "After questions to the government, the Prime Minister will make a statement around 3 p.m., which will be followed by a debate, then a vote, expected around 7:30 p.m., in application of article 50-1 of the Constitution.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "evaluation_set_2.json",
+            "source_index": 96,
+            "form": "stress-role-refs",
+            "domain": "politics",
+            "origin_language": "fr"
+        },
+        "answer": {}
     }
 ]
