@@ -1,5 +1,5 @@
 import random
-from typing import Callable, TypedDict
+from typing import TypedDict
 
 from torch.utils.data import Dataset
 from datasets import Dataset as HfDataset
@@ -20,58 +20,26 @@ class GRPORebelItem(TypedDict):
     source_text: str
 
 
-_SourceFormat = Callable[[str, str], str]
-
-# REBEL's subject often lives only in the page title while `context` refers to
-# it by pronoun, so the title must be injected into the source text. Rotating
-# the injection format stops the model from keying off one fixed scaffold and
-# keeps it robust to title-less inputs at inference.
-_LABELED_FORMATS: list[_SourceFormat] = [
-    lambda t, c: f"Title: {t}\n\n{c}",
-    lambda t, c: f"# {t}\n\n{c}",
-    lambda t, c: f'From the Wikipedia article "{t}":\n\n{c}',
-    lambda t, c: f"[title: {t}]\n{c}",
-]
-
-_INLINE_FORMATS: list[_SourceFormat] = [
-    lambda t, c: f"{t}. {c}",
-    lambda t, c: f"{t} — {c}",
-    lambda t, c: f"About {t}: {c}",
-    lambda t, c: f"This article is about {t}. {c}",
-]
-
-_PLAIN_FORMATS: list[_SourceFormat] = [lambda t, c: c]
-
-
-def _context_self_contained(context: str, gold: Graph) -> bool:
-    """Whether every gold relation endpoint already appears in `context`."""
-    endpoints = {t.head for t in gold.relations} | {t.tail for t in gold.relations}
-    return all(e in context for e in endpoints)
-
-
-def render_source(title: str, context: str, gold: Graph, rng: random.Random) -> str:
-    """Combine title and context into one source string, format chosen by `rng`."""
-    title, context = title.strip(), context.strip()
-    if not title:
-        return context
-
-    if _context_self_contained(context, gold):
-        groups = [
-            (_INLINE_FORMATS, 0.35),
-            (_LABELED_FORMATS, 0.25),
-            (_PLAIN_FORMATS, 0.4),
-        ]
-    else:
-        groups = [(_INLINE_FORMATS, 0.6), (_LABELED_FORMATS, 0.4)]
-
-    formats = [g for g, _ in groups]
-    weights = [w for _, w in groups]
-    chosen = rng.choices(formats, weights=weights, k=1)[0]
-    return rng.choice(chosen)(title, context)
-
-
 class _RebelDatasetBase(Dataset):
     """Shared init + selection. Subclasses define __getitem__."""
+
+    # REBEL's subject often lives only in the page title while `context` refers
+    # to it by pronoun, so the title must be injected into the source text.
+    # Rotating the injection format stops the model from keying off one fixed
+    # scaffold and keeps it robust to title-less inputs at inference.
+    _LABELED_FORMATS = [
+        lambda t, c: f"Title: {t}\n\n{c}",
+        lambda t, c: f"# {t}\n\n{c}",
+        lambda t, c: f'From the Wikipedia article "{t}":\n\n{c}',
+        lambda t, c: f"[title: {t}]\n{c}",
+    ]
+    _INLINE_FORMATS = [
+        lambda t, c: f"{t}. {c}",
+        lambda t, c: f"{t} — {c}",
+        lambda t, c: f"About {t}: {c}",
+        lambda t, c: f"This article is about {t}. {c}",
+    ]
+    _PLAIN_FORMATS = [lambda t, c: c]
 
     def __init__(
         self,
@@ -97,9 +65,34 @@ class _RebelDatasetBase(Dataset):
             self.epoch = epoch
             self.cache.clear()
 
+    @staticmethod
+    def _context_self_contained(context: str, gold: Graph) -> bool:
+        """Whether every gold relation endpoint already appears in `context`."""
+        endpoints = {t.head for t in gold.relations} | {t.tail for t in gold.relations}
+        return all(e in context for e in endpoints)
+
     def _render_source(self, raw_item: dict, gold: Graph, idx: int) -> str:
+        """Combine title and context into one source string, format chosen by
+        an RNG seeded from (idx, epoch) so rotation is reproducible per epoch."""
         rng = random.Random(f"{idx}:{self.epoch}")
-        return render_source(raw_item.get("title", ""), raw_item["context"], gold, rng)
+        title = raw_item.get("title", "").strip()
+        context = raw_item["context"].strip()
+        if not title:
+            return context
+
+        if self._context_self_contained(context, gold):
+            groups = [
+                (self._INLINE_FORMATS, 0.35),
+                (self._LABELED_FORMATS, 0.25),
+                (self._PLAIN_FORMATS, 0.4),
+            ]
+        else:
+            groups = [(self._INLINE_FORMATS, 0.6), (self._LABELED_FORMATS, 0.4)]
+
+        formats = [g for g, _ in groups]
+        weights = [w for _, w in groups]
+        chosen = rng.choices(formats, weights=weights, k=1)[0]
+        return rng.choice(chosen)(title, context)
 
 
 class SFTRebelDataset(_RebelDatasetBase):
