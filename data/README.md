@@ -20,8 +20,9 @@ distribution:
 | **v1 reuse** | 10 | Representative slice of `exp/evaluation_set_v1.json` texts. |
 | **News** | 10 | Manually collected real news snippets and headlines (`evaluation_set_2.json`). |
 
-For now only the source `text` is being curated; `answer` fields are left empty
-and will be authored later.
+All 80 items now carry gold `answer` graphs authored in the surface-form style
+described below (the 60 CrossRE items were authored per that style guide; the
+10 v1-reuse + 10 news items in PR #21).
 
 ### Item schema
 

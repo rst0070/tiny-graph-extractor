@@ -17,11 +17,31 @@
                 "radium"
             ],
             "relations": [
-                {"head": "Marie Curie", "relation": "was born in", "tail": "Warsaw"},
-                {"head": "Marie Curie", "relation": "moved to", "tail": "Paris"},
-                {"head": "Marie Curie", "relation": "conducted her research at", "tail": "University of Paris"},
-                {"head": "Marie Curie", "relation": "discovered", "tail": "polonium"},
-                {"head": "Marie Curie", "relation": "discovered", "tail": "radium"}
+                {
+                    "head": "Marie Curie",
+                    "relation": "was born in",
+                    "tail": "Warsaw"
+                },
+                {
+                    "head": "Marie Curie",
+                    "relation": "moved to",
+                    "tail": "Paris"
+                },
+                {
+                    "head": "Marie Curie",
+                    "relation": "conducted her research at",
+                    "tail": "University of Paris"
+                },
+                {
+                    "head": "Marie Curie",
+                    "relation": "discovered",
+                    "tail": "polonium"
+                },
+                {
+                    "head": "Marie Curie",
+                    "relation": "discovered",
+                    "tail": "radium"
+                }
             ]
         }
     },
@@ -42,10 +62,26 @@
                 "Athenian government"
             ],
             "relations": [
-                {"head": "Socrates", "relation": "was a Greek philosopher from", "tail": "Athens"},
-                {"head": "Socrates", "relation": "was the teacher of", "tail": "Plato"},
-                {"head": "Plato", "relation": "was the teacher of", "tail": "Aristotle"},
-                {"head": "Socrates", "relation": "was sentenced to death by", "tail": "Athenian government"}
+                {
+                    "head": "Socrates",
+                    "relation": "was a Greek philosopher from",
+                    "tail": "Athens"
+                },
+                {
+                    "head": "Socrates",
+                    "relation": "was the teacher of",
+                    "tail": "Plato"
+                },
+                {
+                    "head": "Plato",
+                    "relation": "was the teacher of",
+                    "tail": "Aristotle"
+                },
+                {
+                    "head": "Socrates",
+                    "relation": "was sentenced to death by",
+                    "tail": "Athenian government"
+                }
             ]
         }
     },
@@ -66,10 +102,26 @@
                 "Microsoft"
             ],
             "relations": [
-                {"head": "Sam Altman", "relation": "is the CEO of", "tail": "OpenAI"},
-                {"head": "OpenAI", "relation": "developed", "tail": "GPT"},
-                {"head": "OpenAI", "relation": "developed", "tail": "ChatGPT"},
-                {"head": "OpenAI", "relation": "is backed by", "tail": "Microsoft"}
+                {
+                    "head": "Sam Altman",
+                    "relation": "is the CEO of",
+                    "tail": "OpenAI"
+                },
+                {
+                    "head": "OpenAI",
+                    "relation": "developed",
+                    "tail": "GPT"
+                },
+                {
+                    "head": "OpenAI",
+                    "relation": "developed",
+                    "tail": "ChatGPT"
+                },
+                {
+                    "head": "OpenAI",
+                    "relation": "is backed by",
+                    "tail": "Microsoft"
+                }
             ]
         }
     },
@@ -92,16 +144,56 @@
                 "Harvard University"
             ],
             "relations": [
-                {"head": "Facebook", "relation": "was founded by", "tail": "Mark Zuckerberg"},
-                {"head": "Facebook", "relation": "was founded by", "tail": "Eduardo Saverin"},
-                {"head": "Facebook", "relation": "was founded by", "tail": "Andrew McCollum"},
-                {"head": "Facebook", "relation": "was founded by", "tail": "Dustin Moskovitz"},
-                {"head": "Facebook", "relation": "was founded by", "tail": "Chris Hughes"},
-                {"head": "Mark Zuckerberg", "relation": "were students at", "tail": "Harvard University"},
-                {"head": "Eduardo Saverin", "relation": "were students at", "tail": "Harvard University"},
-                {"head": "Andrew McCollum", "relation": "were students at", "tail": "Harvard University"},
-                {"head": "Dustin Moskovitz", "relation": "were students at", "tail": "Harvard University"},
-                {"head": "Chris Hughes", "relation": "were students at", "tail": "Harvard University"}
+                {
+                    "head": "Facebook",
+                    "relation": "was founded by",
+                    "tail": "Mark Zuckerberg"
+                },
+                {
+                    "head": "Facebook",
+                    "relation": "was founded by",
+                    "tail": "Eduardo Saverin"
+                },
+                {
+                    "head": "Facebook",
+                    "relation": "was founded by",
+                    "tail": "Andrew McCollum"
+                },
+                {
+                    "head": "Facebook",
+                    "relation": "was founded by",
+                    "tail": "Dustin Moskovitz"
+                },
+                {
+                    "head": "Facebook",
+                    "relation": "was founded by",
+                    "tail": "Chris Hughes"
+                },
+                {
+                    "head": "Mark Zuckerberg",
+                    "relation": "were students at",
+                    "tail": "Harvard University"
+                },
+                {
+                    "head": "Eduardo Saverin",
+                    "relation": "were students at",
+                    "tail": "Harvard University"
+                },
+                {
+                    "head": "Andrew McCollum",
+                    "relation": "were students at",
+                    "tail": "Harvard University"
+                },
+                {
+                    "head": "Dustin Moskovitz",
+                    "relation": "were students at",
+                    "tail": "Harvard University"
+                },
+                {
+                    "head": "Chris Hughes",
+                    "relation": "were students at",
+                    "tail": "Harvard University"
+                }
             ]
         }
     },
@@ -121,10 +213,26 @@
                 "Cairo"
             ],
             "relations": [
-                {"head": "Nile River", "relation": "flows through", "tail": "Egypt"},
-                {"head": "Nile River", "relation": "empties into", "tail": "Mediterranean Sea"},
-                {"head": "Cairo", "relation": "is the capital of", "tail": "Egypt"},
-                {"head": "Cairo", "relation": "is located along the banks of", "tail": "Nile River"}
+                {
+                    "head": "Nile River",
+                    "relation": "flows through",
+                    "tail": "Egypt"
+                },
+                {
+                    "head": "Nile River",
+                    "relation": "empties into",
+                    "tail": "Mediterranean Sea"
+                },
+                {
+                    "head": "Cairo",
+                    "relation": "is the capital of",
+                    "tail": "Egypt"
+                },
+                {
+                    "head": "Cairo",
+                    "relation": "is located along the banks of",
+                    "tail": "Nile River"
+                }
             ]
         }
     },
@@ -144,9 +252,21 @@
                 "Vishnu"
             ],
             "relations": [
-                {"head": "Angkor Wat", "relation": "is a temple complex in", "tail": "Cambodia"},
-                {"head": "Angkor Wat", "relation": "built by", "tail": "Suryavarman II"},
-                {"head": "Angkor Wat", "relation": "is dedicated to", "tail": "Vishnu"}
+                {
+                    "head": "Angkor Wat",
+                    "relation": "is a temple complex in",
+                    "tail": "Cambodia"
+                },
+                {
+                    "head": "Angkor Wat",
+                    "relation": "built by",
+                    "tail": "Suryavarman II"
+                },
+                {
+                    "head": "Angkor Wat",
+                    "relation": "is dedicated to",
+                    "tail": "Vishnu"
+                }
             ]
         }
     },
@@ -170,13 +290,41 @@
                 "Peace"
             ],
             "relations": [
-                {"head": "Nobel Prize", "relation": "was established by", "tail": "Alfred Nobel"},
-                {"head": "Alfred Nobel", "relation": "is the inventor of", "tail": "dynamite"},
-                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Physics"},
-                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Chemistry"},
-                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Medicine"},
-                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Literature"},
-                {"head": "Nobel Prize", "relation": "is awarded annually in fields including", "tail": "Peace"}
+                {
+                    "head": "Nobel Prize",
+                    "relation": "was established by",
+                    "tail": "Alfred Nobel"
+                },
+                {
+                    "head": "Alfred Nobel",
+                    "relation": "is the inventor of",
+                    "tail": "dynamite"
+                },
+                {
+                    "head": "Nobel Prize",
+                    "relation": "is awarded annually in fields including",
+                    "tail": "Physics"
+                },
+                {
+                    "head": "Nobel Prize",
+                    "relation": "is awarded annually in fields including",
+                    "tail": "Chemistry"
+                },
+                {
+                    "head": "Nobel Prize",
+                    "relation": "is awarded annually in fields including",
+                    "tail": "Medicine"
+                },
+                {
+                    "head": "Nobel Prize",
+                    "relation": "is awarded annually in fields including",
+                    "tail": "Literature"
+                },
+                {
+                    "head": "Nobel Prize",
+                    "relation": "is awarded annually in fields including",
+                    "tail": "Peace"
+                }
             ]
         }
     },
@@ -197,11 +345,31 @@
                 "Nobel Prize in Physiology or Medicine"
             ],
             "relations": [
-                {"head": "Penicillin", "relation": "was discovered by", "tail": "Alexander Fleming"},
-                {"head": "Penicillin", "relation": "was developed by", "tail": "Howard Florey"},
-                {"head": "Penicillin", "relation": "was developed by", "tail": "Ernst Boris Chain"},
-                {"head": "Howard Florey", "relation": "shared", "tail": "Nobel Prize in Physiology or Medicine"},
-                {"head": "Ernst Boris Chain", "relation": "shared", "tail": "Nobel Prize in Physiology or Medicine"}
+                {
+                    "head": "Penicillin",
+                    "relation": "was discovered by",
+                    "tail": "Alexander Fleming"
+                },
+                {
+                    "head": "Penicillin",
+                    "relation": "was developed by",
+                    "tail": "Howard Florey"
+                },
+                {
+                    "head": "Penicillin",
+                    "relation": "was developed by",
+                    "tail": "Ernst Boris Chain"
+                },
+                {
+                    "head": "Howard Florey",
+                    "relation": "shared",
+                    "tail": "Nobel Prize in Physiology or Medicine"
+                },
+                {
+                    "head": "Ernst Boris Chain",
+                    "relation": "shared",
+                    "tail": "Nobel Prize in Physiology or Medicine"
+                }
             ]
         }
     },
@@ -221,9 +389,21 @@
                 "Jumbo Jet"
             ],
             "relations": [
-                {"head": "Boeing 747", "relation": "developed by", "tail": "Boeing"},
-                {"head": "Boeing 747", "relation": "was introduced to service with", "tail": "Pan Am"},
-                {"head": "Boeing 747", "relation": "is nicknamed", "tail": "Jumbo Jet"}
+                {
+                    "head": "Boeing 747",
+                    "relation": "developed by",
+                    "tail": "Boeing"
+                },
+                {
+                    "head": "Boeing 747",
+                    "relation": "was introduced to service with",
+                    "tail": "Pan Am"
+                },
+                {
+                    "head": "Boeing 747",
+                    "relation": "is nicknamed",
+                    "tail": "Jumbo Jet"
+                }
             ]
         }
     },
@@ -245,10 +425,26 @@
                 "Saint Helena"
             ],
             "relations": [
-                {"head": "Battle of Waterloo", "relation": "was fought in", "tail": "Belgium"},
-                {"head": "Napoleon Bonaparte", "relation": "was defeated by", "tail": "Duke of Wellington"},
-                {"head": "Duke of Wellington", "relation": "leading", "tail": "allied coalition"},
-                {"head": "Napoleon Bonaparte", "relation": "was exiled to", "tail": "Saint Helena"}
+                {
+                    "head": "Battle of Waterloo",
+                    "relation": "was fought in",
+                    "tail": "Belgium"
+                },
+                {
+                    "head": "Napoleon Bonaparte",
+                    "relation": "was defeated by",
+                    "tail": "Duke of Wellington"
+                },
+                {
+                    "head": "Duke of Wellington",
+                    "relation": "leading",
+                    "tail": "allied coalition"
+                },
+                {
+                    "head": "Napoleon Bonaparte",
+                    "relation": "was exiled to",
+                    "tail": "Saint Helena"
+                }
             ]
         }
     },
@@ -287,7 +483,11 @@
                 "Xinhua Net"
             ],
             "relations": [
-                {"head": "Kunming Railway Station", "relation": "in", "tail": "Yunnan"}
+                {
+                    "head": "Kunming Railway Station",
+                    "relation": "in",
+                    "tail": "Yunnan"
+                }
             ]
         }
     },
@@ -313,14 +513,46 @@
                 "Spoty shortlist"
             ],
             "relations": [
-                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Lando Norris"},
-                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Rory McIlroy"},
-                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Luke Littler"},
-                {"head": "Chloe Kelly", "relation": "are up against", "tail": "Ellie Kildunne"},
-                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Lando Norris"},
-                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Rory McIlroy"},
-                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Luke Littler"},
-                {"head": "Hannah Hampton", "relation": "are up against", "tail": "Ellie Kildunne"}
+                {
+                    "head": "Chloe Kelly",
+                    "relation": "are up against",
+                    "tail": "Lando Norris"
+                },
+                {
+                    "head": "Chloe Kelly",
+                    "relation": "are up against",
+                    "tail": "Rory McIlroy"
+                },
+                {
+                    "head": "Chloe Kelly",
+                    "relation": "are up against",
+                    "tail": "Luke Littler"
+                },
+                {
+                    "head": "Chloe Kelly",
+                    "relation": "are up against",
+                    "tail": "Ellie Kildunne"
+                },
+                {
+                    "head": "Hannah Hampton",
+                    "relation": "are up against",
+                    "tail": "Lando Norris"
+                },
+                {
+                    "head": "Hannah Hampton",
+                    "relation": "are up against",
+                    "tail": "Rory McIlroy"
+                },
+                {
+                    "head": "Hannah Hampton",
+                    "relation": "are up against",
+                    "tail": "Luke Littler"
+                },
+                {
+                    "head": "Hannah Hampton",
+                    "relation": "are up against",
+                    "tail": "Ellie Kildunne"
+                }
             ]
         }
     },
@@ -343,8 +575,16 @@
                 "CDU"
             ],
             "relations": [
-                {"head": "Hendrik Wüst", "relation": "is the Minister-President of", "tail": "NRW"},
-                {"head": "Hendrik Wüst", "relation": "defends the ability of", "tail": "black-red government"}
+                {
+                    "head": "Hendrik Wüst",
+                    "relation": "is the Minister-President of",
+                    "tail": "NRW"
+                },
+                {
+                    "head": "Hendrik Wüst",
+                    "relation": "defends the ability of",
+                    "tail": "black-red government"
+                }
             ]
         }
     },
@@ -370,10 +610,26 @@
                 "Seoul"
             ],
             "relations": [
-                {"head": "Lee Won-mo", "relation": "appeared before", "tail": "special investigation team"},
-                {"head": "special investigation team", "relation": "led by", "tail": "Lee Myung-hyun"},
-                {"head": "Lee Jong-sup", "relation": "appointment as ambassador to", "tail": "Australia"},
-                {"head": "Lee Won-mo", "relation": "arrived at the office of", "tail": "special investigation team"}
+                {
+                    "head": "Lee Won-mo",
+                    "relation": "appeared before",
+                    "tail": "special investigation team"
+                },
+                {
+                    "head": "special investigation team",
+                    "relation": "led by",
+                    "tail": "Lee Myung-hyun"
+                },
+                {
+                    "head": "Lee Jong-sup",
+                    "relation": "appointment as ambassador to",
+                    "tail": "Australia"
+                },
+                {
+                    "head": "Lee Won-mo",
+                    "relation": "arrived at the office of",
+                    "tail": "special investigation team"
+                }
             ]
         }
     },
@@ -419,9 +675,21 @@
                 "International Organization for Migration"
             ],
             "relations": [
-                {"head": "Ebola epidemic", "relation": "caused by", "tail": "Zaire ebolavirus"},
-                {"head": "Ebola epidemic", "relation": "continues to spread in", "tail": "Democratic Republic of Congo"},
-                {"head": "Ebola epidemic", "relation": "has spread to", "tail": "Uganda"}
+                {
+                    "head": "Ebola epidemic",
+                    "relation": "caused by",
+                    "tail": "Zaire ebolavirus"
+                },
+                {
+                    "head": "Ebola epidemic",
+                    "relation": "continues to spread in",
+                    "tail": "Democratic Republic of Congo"
+                },
+                {
+                    "head": "Ebola epidemic",
+                    "relation": "has spread to",
+                    "tail": "Uganda"
+                }
             ]
         }
     },
@@ -463,8 +731,16 @@
                 "Economy First"
             ],
             "relations": [
-                {"head": "Taro Kono", "relation": "announced his candidacy for", "tail": "LDP presidential election"},
-                {"head": "Taro Kono", "relation": "announced his candidacy at a press conference in", "tail": "Tokyo"}
+                {
+                    "head": "Taro Kono",
+                    "relation": "announced his candidacy for",
+                    "tail": "LDP presidential election"
+                },
+                {
+                    "head": "Taro Kono",
+                    "relation": "announced his candidacy at a press conference in",
+                    "tail": "Tokyo"
+                }
             ]
         }
     },
@@ -494,8 +770,30 @@
             "doc_key": "ai-test-78"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "expectation-maximization (EM) algorithm",
+                "maximum likelihood",
+                "maximum a posteriori (MAP) estimates",
+                "statistical models",
+                "unobserved latent variables"
+            ],
+            "relations": [
+                {
+                    "head": "expectation-maximization (EM) algorithm",
+                    "relation": "is an iterative method to find",
+                    "tail": "maximum likelihood"
+                },
+                {
+                    "head": "expectation-maximization (EM) algorithm",
+                    "relation": "is an iterative method to find",
+                    "tail": "maximum a posteriori (MAP) estimates"
+                },
+                {
+                    "head": "statistical models",
+                    "relation": "depends on",
+                    "tail": "unobserved latent variables"
+                }
+            ]
         }
     },
     {
@@ -507,8 +805,41 @@
             "doc_key": "ai-test-16"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Tocibai Machine",
+                "Toshiba",
+                "CNC millings",
+                "submarine propellers",
+                "Soviet Union",
+                "CoCom agreement"
+            ],
+            "relations": [
+                {
+                    "head": "Tocibai Machine",
+                    "relation": "was a subsidiary of",
+                    "tail": "Toshiba"
+                },
+                {
+                    "head": "Tocibai Machine",
+                    "relation": "was accused of illegally selling",
+                    "tail": "CNC millings"
+                },
+                {
+                    "head": "CNC millings",
+                    "relation": "used to produce",
+                    "tail": "submarine propellers"
+                },
+                {
+                    "head": "Tocibai Machine",
+                    "relation": "was accused of illegally selling CNC millings to",
+                    "tail": "Soviet Union"
+                },
+                {
+                    "head": "Tocibai Machine",
+                    "relation": "in violation of",
+                    "tail": "CoCom agreement"
+                }
+            ]
         }
     },
     {
@@ -520,8 +851,18 @@
             "doc_key": "ai-test-184"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "LCA",
+                "factor analysis",
+                "maximum likelihood class membership"
+            ],
+            "relations": [
+                {
+                    "head": "LCA",
+                    "relation": "can also be used to classify case according to",
+                    "tail": "maximum likelihood class membership"
+                }
+            ]
         }
     },
     {
@@ -533,8 +874,29 @@
             "doc_key": "ai-test-165"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Thrun",
+                "Probabilistic Robotics",
+                "Dieter Fox",
+                "Wolfram Burgard"
+            ],
+            "relations": [
+                {
+                    "head": "Thrun",
+                    "relation": "published a textbook entitled",
+                    "tail": "Probabilistic Robotics"
+                },
+                {
+                    "head": "Thrun",
+                    "relation": "published Probabilistic Robotics together with",
+                    "tail": "Dieter Fox"
+                },
+                {
+                    "head": "Thrun",
+                    "relation": "published Probabilistic Robotics together with",
+                    "tail": "Wolfram Burgard"
+                }
+            ]
         }
     },
     {
@@ -546,8 +908,23 @@
             "doc_key": "ai-test-152"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "multinomial logistic regression",
+                "logistic regression",
+                "multiclass classification"
+            ],
+            "relations": [
+                {
+                    "head": "multinomial logistic regression",
+                    "relation": "is a classification method that generalizes",
+                    "tail": "logistic regression"
+                },
+                {
+                    "head": "multinomial logistic regression",
+                    "relation": "generalizes logistic regression to",
+                    "tail": "multiclass classification"
+                }
+            ]
         }
     },
     {
@@ -559,8 +936,23 @@
             "doc_key": "ai-test-95"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "experts",
+                "conference",
+                "Association for the Advancement of Artificial Intelligence (AAAI)"
+            ],
+            "relations": [
+                {
+                    "head": "experts",
+                    "relation": "attended",
+                    "tail": "conference"
+                },
+                {
+                    "head": "conference",
+                    "relation": "hosted by",
+                    "tail": "Association for the Advancement of Artificial Intelligence (AAAI)"
+                }
+            ]
         }
     },
     {
@@ -572,8 +964,18 @@
             "doc_key": "ai-test-73"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "knowledge-based MT",
+                "Statistical machine translation",
+                "generalized example-based MT"
+            ],
+            "relations": [
+                {
+                    "head": "Statistical machine translation",
+                    "relation": "such as",
+                    "tail": "generalized example-based MT"
+                }
+            ]
         }
     },
     {
@@ -585,8 +987,17 @@
             "doc_key": "ai-test-363"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "WSI",
+                "tauopathies"
+            ],
+            "relations": [
+                {
+                    "head": "WSI",
+                    "relation": "across",
+                    "tail": "tauopathies"
+                }
+            ]
         }
     },
     {
@@ -598,8 +1009,25 @@
             "doc_key": "ai-test-62"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "neural machine translation (NMT)",
+                "sequence-to-sequence transformations",
+                "word alignment",
+                "language modeling",
+                "statistical machine translation (SMT)"
+            ],
+            "relations": [
+                {
+                    "head": "word alignment",
+                    "relation": "used in",
+                    "tail": "statistical machine translation (SMT)"
+                },
+                {
+                    "head": "language modeling",
+                    "relation": "used in",
+                    "tail": "statistical machine translation (SMT)"
+                }
+            ]
         }
     },
     {
@@ -611,8 +1039,29 @@
             "doc_key": "ai-test-394"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Denso Wave",
+                "automatic identification products",
+                "industrial robots",
+                "programmable logic controllers"
+            ],
+            "relations": [
+                {
+                    "head": "Denso Wave",
+                    "relation": "is a subsidiary that produces",
+                    "tail": "automatic identification products"
+                },
+                {
+                    "head": "Denso Wave",
+                    "relation": "is a subsidiary that produces",
+                    "tail": "industrial robots"
+                },
+                {
+                    "head": "Denso Wave",
+                    "relation": "is a subsidiary that produces",
+                    "tail": "programmable logic controllers"
+                }
+            ]
         }
     },
     {
@@ -624,8 +1073,23 @@
             "doc_key": "literature-test-245"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "National Book Award",
+                "Walker Percy",
+                "The Moviegoer"
+            ],
+            "relations": [
+                {
+                    "head": "The Moviegoer",
+                    "relation": "by",
+                    "tail": "Walker Percy"
+                },
+                {
+                    "head": "The Moviegoer",
+                    "relation": "won",
+                    "tail": "National Book Award"
+                }
+            ]
         }
     },
     {
@@ -637,8 +1101,53 @@
             "doc_key": "literature-test-18"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Gide",
+                "Middle Congo",
+                "Republic of the Congo",
+                "Ubangi-Shari",
+                "Central African Republic",
+                "Chad",
+                "Cameroon",
+                "France"
+            ],
+            "relations": [
+                {
+                    "head": "Gide",
+                    "relation": "went successively to",
+                    "tail": "Middle Congo"
+                },
+                {
+                    "head": "Middle Congo",
+                    "relation": "now",
+                    "tail": "Republic of the Congo"
+                },
+                {
+                    "head": "Gide",
+                    "relation": "went successively to",
+                    "tail": "Ubangi-Shari"
+                },
+                {
+                    "head": "Ubangi-Shari",
+                    "relation": "now",
+                    "tail": "Central African Republic"
+                },
+                {
+                    "head": "Gide",
+                    "relation": "went briefly to",
+                    "tail": "Chad"
+                },
+                {
+                    "head": "Gide",
+                    "relation": "went to",
+                    "tail": "Cameroon"
+                },
+                {
+                    "head": "Gide",
+                    "relation": "returning to",
+                    "tail": "France"
+                }
+            ]
         }
     },
     {
@@ -650,8 +1159,18 @@
             "doc_key": "literature-test-17"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Quartet in Autumn",
+                "Booker Prize",
+                "Royal Society of Literature"
+            ],
+            "relations": [
+                {
+                    "head": "Quartet in Autumn",
+                    "relation": "was nominated for",
+                    "tail": "Booker Prize"
+                }
+            ]
         }
     },
     {
@@ -663,8 +1182,20 @@
             "doc_key": "literature-test-52"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "The Beast",
+                "Moonbeast",
+                "Rogue Ship",
+                "Quest for the Future",
+                "Supermind"
+            ],
+            "relations": [
+                {
+                    "head": "The Beast",
+                    "relation": "also known as",
+                    "tail": "Moonbeast"
+                }
+            ]
         }
     },
     {
@@ -676,8 +1207,25 @@
             "doc_key": "literature-test-122"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "bards",
+                "eisteddfod",
+                "Gorsedd",
+                "Iolo Morganwg",
+                "Wales"
+            ],
+            "relations": [
+                {
+                    "head": "bards",
+                    "relation": "assembled at",
+                    "tail": "eisteddfod"
+                },
+                {
+                    "head": "Gorsedd",
+                    "relation": "formed by",
+                    "tail": "Iolo Morganwg"
+                }
+            ]
         }
     },
     {
@@ -689,8 +1237,29 @@
             "doc_key": "literature-test-130"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Prahlādacharita",
+                "Rama Varma Parikshith Thampuran",
+                "Cochin",
+                "Champu style"
+            ],
+            "relations": [
+                {
+                    "head": "Prahlādacharita",
+                    "relation": "written by",
+                    "tail": "Rama Varma Parikshith Thampuran"
+                },
+                {
+                    "head": "Rama Varma Parikshith Thampuran",
+                    "relation": "former Maharaja of",
+                    "tail": "Cochin"
+                },
+                {
+                    "head": "Prahlādacharita",
+                    "relation": "is in",
+                    "tail": "Champu style"
+                }
+            ]
         }
     },
     {
@@ -702,8 +1271,41 @@
             "doc_key": "literature-test-290"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Ginsberg",
+                "Columbia",
+                "Lucien Carr",
+                "Jack Kerouac",
+                "William S. Burroughs",
+                "John Clellon Holmes"
+            ],
+            "relations": [
+                {
+                    "head": "Ginsberg",
+                    "relation": "was in his first year at",
+                    "tail": "Columbia"
+                },
+                {
+                    "head": "Ginsberg",
+                    "relation": "met",
+                    "tail": "Lucien Carr"
+                },
+                {
+                    "head": "Lucien Carr",
+                    "relation": "introduced Ginsberg to",
+                    "tail": "Jack Kerouac"
+                },
+                {
+                    "head": "Lucien Carr",
+                    "relation": "introduced Ginsberg to",
+                    "tail": "William S. Burroughs"
+                },
+                {
+                    "head": "Lucien Carr",
+                    "relation": "introduced Ginsberg to",
+                    "tail": "John Clellon Holmes"
+                }
+            ]
         }
     },
     {
@@ -715,8 +1317,42 @@
             "doc_key": "literature-test-351"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Brian Herbert",
+                "Kevin J. Anderson",
+                "Hunters of Dune",
+                "Sandworms of Dune",
+                "Frank Herbert",
+                "Dune 7",
+                "Dune series"
+            ],
+            "relations": [
+                {
+                    "head": "Brian Herbert",
+                    "relation": "was the son of",
+                    "tail": "Frank Herbert"
+                },
+                {
+                    "head": "Brian Herbert",
+                    "relation": "published",
+                    "tail": "Hunters of Dune"
+                },
+                {
+                    "head": "Brian Herbert",
+                    "relation": "published",
+                    "tail": "Sandworms of Dune"
+                },
+                {
+                    "head": "Brian Herbert",
+                    "relation": "published two sequels along with",
+                    "tail": "Kevin J. Anderson"
+                },
+                {
+                    "head": "Dune 7",
+                    "relation": "was a planned seventh novel in the",
+                    "tail": "Dune series"
+                }
+            ]
         }
     },
     {
@@ -728,8 +1364,43 @@
             "doc_key": "literature-test-14"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Hugo Awards",
+                "The Dragon Masters",
+                "The Last Castle",
+                "This is Me, Jack Vance!",
+                "Nebula Award",
+                "Jupiter Award",
+                "World Fantasy Award",
+                "Lyonesse: Madouc"
+            ],
+            "relations": [
+                {
+                    "head": "Hugo Awards",
+                    "relation": "for",
+                    "tail": "The Dragon Masters"
+                },
+                {
+                    "head": "Hugo Awards",
+                    "relation": "for",
+                    "tail": "The Last Castle"
+                },
+                {
+                    "head": "Hugo Awards",
+                    "relation": "for",
+                    "tail": "This is Me, Jack Vance!"
+                },
+                {
+                    "head": "Nebula Award",
+                    "relation": "for",
+                    "tail": "The Last Castle"
+                },
+                {
+                    "head": "World Fantasy Award",
+                    "relation": "for",
+                    "tail": "Lyonesse: Madouc"
+                }
+            ]
         }
     },
     {
@@ -741,8 +1412,17 @@
             "doc_key": "literature-test-325"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "No Country for Old Men",
+                "Cormac McCarthy"
+            ],
+            "relations": [
+                {
+                    "head": "No Country for Old Men",
+                    "relation": "by",
+                    "tail": "Cormac McCarthy"
+                }
+            ]
         }
     },
     {
@@ -754,8 +1434,26 @@
             "doc_key": "music-test-114"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Chambers Brothers",
+                "George Clinton",
+                "Parliament-Funkadelic",
+                "Sly and the Family Stone",
+                "Norman Whitfield",
+                "The Temptations"
+            ],
+            "relations": [
+                {
+                    "head": "George Clinton",
+                    "relation": "with",
+                    "tail": "Parliament-Funkadelic"
+                },
+                {
+                    "head": "Norman Whitfield",
+                    "relation": "with",
+                    "tail": "The Temptations"
+                }
+            ]
         }
     },
     {
@@ -767,8 +1465,21 @@
             "doc_key": "music-test-385"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Arthur Schwartz",
+                "Howard Dietz",
+                "Richard Rodgers",
+                "Oscar Hammerstein II",
+                "Lerner",
+                "Pygmalion"
+            ],
+            "relations": [
+                {
+                    "head": "Oscar Hammerstein II",
+                    "relation": "told",
+                    "tail": "Lerner"
+                }
+            ]
         }
     },
     {
@@ -780,8 +1491,84 @@
             "doc_key": "music-test-321"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Scotland",
+                "The Corries",
+                "Silly Wizard",
+                "Capercaillie",
+                "Runrig",
+                "Jackie Leven",
+                "Julie Fowlis",
+                "Karine Polwart",
+                "Alasdair Roberts",
+                "Dick Gaughan",
+                "Wolfstone",
+                "Boys of the Lough",
+                "The Silencers",
+                "Scottish folk"
+            ],
+            "relations": [
+                {
+                    "head": "The Corries",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Silly Wizard",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Capercaillie",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Runrig",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Jackie Leven",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Julie Fowlis",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Karine Polwart",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Alasdair Roberts",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Dick Gaughan",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Wolfstone",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "Boys of the Lough",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                },
+                {
+                    "head": "The Silencers",
+                    "relation": "have kept vibrant and fresh",
+                    "tail": "Scottish folk"
+                }
+            ]
         }
     },
     {
@@ -793,8 +1580,29 @@
             "doc_key": "music-test-247"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Love",
+                "Patti Smith",
+                "The Runaways",
+                "The Pretenders"
+            ],
+            "relations": [
+                {
+                    "head": "Love",
+                    "relation": "discovered",
+                    "tail": "Patti Smith"
+                },
+                {
+                    "head": "Love",
+                    "relation": "discovered",
+                    "tail": "The Runaways"
+                },
+                {
+                    "head": "Love",
+                    "relation": "discovered",
+                    "tail": "The Pretenders"
+                }
+            ]
         }
     },
     {
@@ -806,8 +1614,35 @@
             "doc_key": "music-test-129"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "2017 production",
+                "Laurence Olivier Awards",
+                "Laurence Olivier Award for Best Musical Revival",
+                "Laurence Olivier Award for Best Costume Design",
+                "Vicki Mortimer"
+            ],
+            "relations": [
+                {
+                    "head": "2017 production",
+                    "relation": "was nominated for",
+                    "tail": "Laurence Olivier Awards"
+                },
+                {
+                    "head": "2017 production",
+                    "relation": "won",
+                    "tail": "Laurence Olivier Award for Best Musical Revival"
+                },
+                {
+                    "head": "2017 production",
+                    "relation": "won",
+                    "tail": "Laurence Olivier Award for Best Costume Design"
+                },
+                {
+                    "head": "Laurence Olivier Award for Best Costume Design",
+                    "relation": "by",
+                    "tail": "Vicki Mortimer"
+                }
+            ]
         }
     },
     {
@@ -819,8 +1654,29 @@
             "doc_key": "music-test-264"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "The Elephant Man",
+                "Academy Award for Best Director",
+                "Academy Award for Best Adapted Screenplay",
+                "Lynch"
+            ],
+            "relations": [
+                {
+                    "head": "The Elephant Man",
+                    "relation": "earned nominations including",
+                    "tail": "Academy Award for Best Director"
+                },
+                {
+                    "head": "The Elephant Man",
+                    "relation": "earned nominations including",
+                    "tail": "Academy Award for Best Adapted Screenplay"
+                },
+                {
+                    "head": "Academy Award for Best Adapted Screenplay",
+                    "relation": "for",
+                    "tail": "Lynch"
+                }
+            ]
         }
     },
     {
@@ -832,8 +1688,63 @@
             "doc_key": "music-test-348"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "ARIA Music Awards",
+                "Tina Arena",
+                "ARIA Award for Best Pop Release",
+                "Song of the Year",
+                "ARIA Award for Album of the Year",
+                "ARIA Award for Best Female Artist",
+                "Chains",
+                "Don't Ask"
+            ],
+            "relations": [
+                {
+                    "head": "Tina Arena",
+                    "relation": "was nominated at",
+                    "tail": "ARIA Music Awards"
+                },
+                {
+                    "head": "Tina Arena",
+                    "relation": "won",
+                    "tail": "ARIA Award for Best Pop Release"
+                },
+                {
+                    "head": "Tina Arena",
+                    "relation": "won",
+                    "tail": "Song of the Year"
+                },
+                {
+                    "head": "Tina Arena",
+                    "relation": "won",
+                    "tail": "ARIA Award for Album of the Year"
+                },
+                {
+                    "head": "Tina Arena",
+                    "relation": "won",
+                    "tail": "ARIA Award for Best Female Artist"
+                },
+                {
+                    "head": "ARIA Award for Best Pop Release",
+                    "relation": "for",
+                    "tail": "Chains"
+                },
+                {
+                    "head": "Song of the Year",
+                    "relation": "for",
+                    "tail": "Chains"
+                },
+                {
+                    "head": "ARIA Award for Album of the Year",
+                    "relation": "for",
+                    "tail": "Don't Ask"
+                },
+                {
+                    "head": "ARIA Award for Best Female Artist",
+                    "relation": "for",
+                    "tail": "Don't Ask"
+                }
+            ]
         }
     },
     {
@@ -845,8 +1756,60 @@
             "doc_key": "music-test-164"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Baron Cohen",
+                "Best Newcomer",
+                "British Comedy Awards",
+                "The 11 O 'Clock Show",
+                "British Academy of Film and Television Arts Awards",
+                "Da Ali G Show",
+                "Emmy",
+                "Academy Award for Best Adapted Screenplay",
+                "Golden Globe for Best Actor",
+                "Borat"
+            ],
+            "relations": [
+                {
+                    "head": "Baron Cohen",
+                    "relation": "was named Best Newcomer at",
+                    "tail": "British Comedy Awards"
+                },
+                {
+                    "head": "Baron Cohen",
+                    "relation": "was named Best Newcomer for",
+                    "tail": "The 11 O 'Clock Show"
+                },
+                {
+                    "head": "Baron Cohen",
+                    "relation": "has received",
+                    "tail": "British Academy of Film and Television Arts Awards"
+                },
+                {
+                    "head": "British Academy of Film and Television Arts Awards",
+                    "relation": "for",
+                    "tail": "Da Ali G Show"
+                },
+                {
+                    "head": "Baron Cohen",
+                    "relation": "has received nominations for",
+                    "tail": "Emmy"
+                },
+                {
+                    "head": "Baron Cohen",
+                    "relation": "has received a nomination for",
+                    "tail": "Academy Award for Best Adapted Screenplay"
+                },
+                {
+                    "head": "Baron Cohen",
+                    "relation": "has received",
+                    "tail": "Golden Globe for Best Actor"
+                },
+                {
+                    "head": "Golden Globe for Best Actor",
+                    "relation": "for his work in the feature film",
+                    "tail": "Borat"
+                }
+            ]
         }
     },
     {
@@ -858,8 +1821,71 @@
             "doc_key": "music-test-4"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "United States",
+                "Steve Bach",
+                "Milton DeLugg",
+                "Orlando DiGirolamo",
+                "Dominic Frontiere",
+                "Guy Klucevsek",
+                "Yuri Lemeshev",
+                "Frank Marocco",
+                "John Serry Sr.",
+                "Lee Tomboulian",
+                "Art Van Damme"
+            ],
+            "relations": [
+                {
+                    "head": "Steve Bach",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Milton DeLugg",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Orlando DiGirolamo",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Dominic Frontiere",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Guy Klucevsek",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Yuri Lemeshev",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Frank Marocco",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "John Serry Sr.",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Lee Tomboulian",
+                    "relation": "from",
+                    "tail": "United States"
+                },
+                {
+                    "head": "Art Van Damme",
+                    "relation": "from",
+                    "tail": "United States"
+                }
+            ]
         }
     },
     {
@@ -871,8 +1897,17 @@
             "doc_key": "music-test-91"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Posible",
+                "2005 Southeast Asian Games"
+            ],
+            "relations": [
+                {
+                    "head": "Posible",
+                    "relation": "has been used as a theme song for",
+                    "tail": "2005 Southeast Asian Games"
+                }
+            ]
         }
     },
     {
@@ -884,7 +1919,13 @@
             "doc_key": "news-test-210"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "Brett Liddle",
+                "Hugh Baiocchi",
+                "Adilson da Silva",
+                "Brazil",
+                "Sammy Daniels"
+            ],
             "relations": []
         }
     },
@@ -897,7 +1938,10 @@
             "doc_key": "news-test-181"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "Split",
+                "Croatia"
+            ],
             "relations": []
         }
     },
@@ -910,7 +1954,10 @@
             "doc_key": "news-test-163"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "CSKA Moscow",
+                "Russia"
+            ],
             "relations": []
         }
     },
@@ -923,7 +1970,10 @@
             "doc_key": "news-test-61"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "Dominick Gauthier",
+                "Canada"
+            ],
             "relations": []
         }
     },
@@ -936,7 +1986,10 @@
             "doc_key": "news-test-81"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "Syria",
+                "Nader Jokhadar"
+            ],
             "relations": []
         }
     },
@@ -949,7 +2002,10 @@
             "doc_key": "news-test-180"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "Barcelona",
+                "Spain"
+            ],
             "relations": []
         }
     },
@@ -962,8 +2018,23 @@
             "doc_key": "news-test-44"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Bitar",
+                "Kazuyoshi Miura",
+                "Takagi"
+            ],
+            "relations": [
+                {
+                    "head": "Bitar",
+                    "relation": "produced a good double save from",
+                    "tail": "Kazuyoshi Miura"
+                },
+                {
+                    "head": "Bitar",
+                    "relation": "blocked a follow-up shot from",
+                    "tail": "Takagi"
+                }
+            ]
         }
     },
     {
@@ -975,7 +2046,10 @@
             "doc_key": "news-test-38"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "Takuya Takagi",
+                "Salem Bitar"
+            ],
             "relations": []
         }
     },
@@ -988,8 +2062,17 @@
             "doc_key": "news-test-194"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Little",
+                "Daniel Herbert"
+            ],
+            "relations": [
+                {
+                    "head": "Little",
+                    "relation": "is replaced by",
+                    "tail": "Daniel Herbert"
+                }
+            ]
         }
     },
     {
@@ -1001,8 +2084,23 @@
             "doc_key": "news-test-42"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Nader Jokhadar",
+                "Ammar Awad",
+                "Kenichi Shimokawa"
+            ],
+            "relations": [
+                {
+                    "head": "Nader Jokhadar",
+                    "relation": "headed a cross by",
+                    "tail": "Ammar Awad"
+                },
+                {
+                    "head": "Nader Jokhadar",
+                    "relation": "headed into the goal of",
+                    "tail": "Kenichi Shimokawa"
+                }
+            ]
         }
     },
     {
@@ -1014,7 +2112,11 @@
             "doc_key": "politics-test-212"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "British Columbia New Democratic Party",
+                "1972 British Columbia general election",
+                "1975 British Columbia general election"
+            ],
             "relations": []
         }
     },
@@ -1027,8 +2129,56 @@
             "doc_key": "politics-test-204"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Conservative",
+                "Liberal",
+                "Progressive Party of Canada",
+                "Co-operative Commonwealth Federation (CCF)",
+                "Reconstruction Party of Canada",
+                "Social Credit Party of Canada"
+            ],
+            "relations": [
+                {
+                    "head": "Conservative",
+                    "relation": "were challenged by",
+                    "tail": "Progressive Party of Canada"
+                },
+                {
+                    "head": "Conservative",
+                    "relation": "were challenged by",
+                    "tail": "Co-operative Commonwealth Federation (CCF)"
+                },
+                {
+                    "head": "Conservative",
+                    "relation": "were challenged by",
+                    "tail": "Reconstruction Party of Canada"
+                },
+                {
+                    "head": "Conservative",
+                    "relation": "were challenged by",
+                    "tail": "Social Credit Party of Canada"
+                },
+                {
+                    "head": "Liberal",
+                    "relation": "were challenged by",
+                    "tail": "Progressive Party of Canada"
+                },
+                {
+                    "head": "Liberal",
+                    "relation": "were challenged by",
+                    "tail": "Co-operative Commonwealth Federation (CCF)"
+                },
+                {
+                    "head": "Liberal",
+                    "relation": "were challenged by",
+                    "tail": "Reconstruction Party of Canada"
+                },
+                {
+                    "head": "Liberal",
+                    "relation": "were challenged by",
+                    "tail": "Social Credit Party of Canada"
+                }
+            ]
         }
     },
     {
@@ -1040,7 +2190,13 @@
             "doc_key": "politics-test-365"
         },
         "answer": {
-            "entities": [],
+            "entities": [
+                "McGillicuddy Serious Party",
+                "1993 New Zealand general election",
+                "Aotearoa Legalise Cannabis Party",
+                "1996 New Zealand general election",
+                "1999 New Zealand general election"
+            ],
             "relations": []
         }
     },
@@ -1053,8 +2209,21 @@
             "doc_key": "politics-test-153"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "48th Parliament",
+                "New Zealand Labour Party",
+                "Progressives",
+                "United Future",
+                "New Zealand First",
+                "Green Party"
+            ],
+            "relations": [
+                {
+                    "head": "New Zealand Labour Party",
+                    "relation": "was in a coalition with",
+                    "tail": "Progressives"
+                }
+            ]
         }
     },
     {
@@ -1066,8 +2235,35 @@
             "doc_key": "politics-test-26"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Jackson's state department",
+                "Russia",
+                "Spain",
+                "Turkey",
+                "United Kingdom"
+            ],
+            "relations": [
+                {
+                    "head": "Jackson's state department",
+                    "relation": "made trade agreements with",
+                    "tail": "Russia"
+                },
+                {
+                    "head": "Jackson's state department",
+                    "relation": "made trade agreements with",
+                    "tail": "Spain"
+                },
+                {
+                    "head": "Jackson's state department",
+                    "relation": "made trade agreements with",
+                    "tail": "Turkey"
+                },
+                {
+                    "head": "Jackson's state department",
+                    "relation": "made trade agreements with",
+                    "tail": "United Kingdom"
+                }
+            ]
         }
     },
     {
@@ -1079,8 +2275,41 @@
             "doc_key": "politics-test-274"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Levin",
+                "1984 United States Senate election in Michigan",
+                "1990 United States Senate election in Michigan",
+                "1996 United States Senate election in Michigan",
+                "2002 United States Senate election in Michigan",
+                "2008 United States Senate election in Michigan"
+            ],
+            "relations": [
+                {
+                    "head": "Levin",
+                    "relation": "was re-elected in",
+                    "tail": "1984 United States Senate election in Michigan"
+                },
+                {
+                    "head": "Levin",
+                    "relation": "was re-elected in",
+                    "tail": "1990 United States Senate election in Michigan"
+                },
+                {
+                    "head": "Levin",
+                    "relation": "was re-elected in",
+                    "tail": "1996 United States Senate election in Michigan"
+                },
+                {
+                    "head": "Levin",
+                    "relation": "was re-elected in",
+                    "tail": "2002 United States Senate election in Michigan"
+                },
+                {
+                    "head": "Levin",
+                    "relation": "was re-elected in",
+                    "tail": "2008 United States Senate election in Michigan"
+                }
+            ]
         }
     },
     {
@@ -1092,8 +2321,20 @@
             "doc_key": "politics-test-320"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "1963 Canadian federal election",
+                "Liberal Party of Canada",
+                "Port Arthur",
+                "New Democratic Party",
+                "Douglas Fisher"
+            ],
+            "relations": [
+                {
+                    "head": "Douglas Fisher",
+                    "relation": "was the candidate of",
+                    "tail": "New Democratic Party"
+                }
+            ]
         }
     },
     {
@@ -1105,8 +2346,46 @@
             "doc_key": "politics-test-70"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Aung San Suu Kyi",
+                "Michael Aris",
+                "Luc Besson",
+                "The Lady",
+                "Michelle Yeoh",
+                "David Thewlis"
+            ],
+            "relations": [
+                {
+                    "head": "Michael Aris",
+                    "relation": "was the husband of",
+                    "tail": "Aung San Suu Kyi"
+                },
+                {
+                    "head": "Aung San Suu Kyi",
+                    "relation": "is portrayed in",
+                    "tail": "The Lady"
+                },
+                {
+                    "head": "Michael Aris",
+                    "relation": "is portrayed in",
+                    "tail": "The Lady"
+                },
+                {
+                    "head": "The Lady",
+                    "relation": "was a film by",
+                    "tail": "Luc Besson"
+                },
+                {
+                    "head": "Aung San Suu Kyi",
+                    "relation": "is played by",
+                    "tail": "Michelle Yeoh"
+                },
+                {
+                    "head": "Michael Aris",
+                    "relation": "is played by",
+                    "tail": "David Thewlis"
+                }
+            ]
         }
     },
     {
@@ -1118,8 +2397,59 @@
             "doc_key": "politics-test-227"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Shalala",
+                "Council on Foreign Relations",
+                "National Academy of Education",
+                "National Academy of Public Administration",
+                "American Academy of Arts and Sciences",
+                "American Philosophical Society",
+                "National Academy of Social Insurance",
+                "American Academy of Political and Social Science",
+                "National Academy of Medicine"
+            ],
+            "relations": [
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "Council on Foreign Relations"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "National Academy of Education"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "National Academy of Public Administration"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "American Academy of Arts and Sciences"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "American Philosophical Society"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "National Academy of Social Insurance"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "American Academy of Political and Social Science"
+                },
+                {
+                    "head": "Shalala",
+                    "relation": "has been elected to",
+                    "tail": "National Academy of Medicine"
+                }
+            ]
         }
     },
     {
@@ -1131,8 +2461,35 @@
             "doc_key": "politics-test-45"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Old Assyrian Empire",
+                "Assyria",
+                "Early Assyrian Period",
+                "Middle Assyrian Empire",
+                "Neo-Assyrian Empire"
+            ],
+            "relations": [
+                {
+                    "head": "Old Assyrian Empire",
+                    "relation": "is a period of the history of",
+                    "tail": "Assyria"
+                },
+                {
+                    "head": "Early Assyrian Period",
+                    "relation": "is a period of the history of",
+                    "tail": "Assyria"
+                },
+                {
+                    "head": "Middle Assyrian Empire",
+                    "relation": "is a period of the history of",
+                    "tail": "Assyria"
+                },
+                {
+                    "head": "Neo-Assyrian Empire",
+                    "relation": "is a period of the history of",
+                    "tail": "Assyria"
+                }
+            ]
         }
     },
     {
@@ -1144,8 +2501,18 @@
             "doc_key": "science-test-399"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Lycée Louis-le-Grand",
+                "University of Paris",
+                "Musketeers"
+            ],
+            "relations": [
+                {
+                    "head": "Lycée Louis-le-Grand",
+                    "relation": "part of",
+                    "tail": "University of Paris"
+                }
+            ]
         }
     },
     {
@@ -1157,8 +2524,35 @@
             "doc_key": "science-test-213"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Kostiuk",
+                "calcium currents",
+                "neuron soma",
+                "ATP-receptors",
+                "Acid-sensing ion channel currents"
+            ],
+            "relations": [
+                {
+                    "head": "Kostiuk",
+                    "relation": "were first to measure",
+                    "tail": "calcium currents"
+                },
+                {
+                    "head": "calcium currents",
+                    "relation": "through",
+                    "tail": "neuron soma"
+                },
+                {
+                    "head": "Kostiuk",
+                    "relation": "were first to discover",
+                    "tail": "ATP-receptors"
+                },
+                {
+                    "head": "Kostiuk",
+                    "relation": "were first to discover",
+                    "tail": "Acid-sensing ion channel currents"
+                }
+            ]
         }
     },
     {
@@ -1170,8 +2564,32 @@
             "doc_key": "science-test-266"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "earthquakes",
+                "Aristotle",
+                "Meteorology",
+                "Naturalis Historia",
+                "Pliny the Elder",
+                "Strabo",
+                "Geographica"
+            ],
+            "relations": [
+                {
+                    "head": "Meteorology",
+                    "relation": "by",
+                    "tail": "Aristotle"
+                },
+                {
+                    "head": "Naturalis Historia",
+                    "relation": "by",
+                    "tail": "Pliny the Elder"
+                },
+                {
+                    "head": "Geographica",
+                    "relation": "by",
+                    "tail": "Strabo"
+                }
+            ]
         }
     },
     {
@@ -1183,8 +2601,29 @@
             "doc_key": "science-test-144"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Vital-IT infrastructure",
+                "University of Lausanne",
+                "EPFL",
+                "University of Geneva"
+            ],
+            "relations": [
+                {
+                    "head": "Vital-IT infrastructure",
+                    "relation": "is distributed to",
+                    "tail": "University of Lausanne"
+                },
+                {
+                    "head": "Vital-IT infrastructure",
+                    "relation": "is distributed to",
+                    "tail": "EPFL"
+                },
+                {
+                    "head": "Vital-IT infrastructure",
+                    "relation": "is distributed to",
+                    "tail": "University of Geneva"
+                }
+            ]
         }
     },
     {
@@ -1196,8 +2635,23 @@
             "doc_key": "science-test-48"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Walther Bothe",
+                "Robert Döpel",
+                "Hans Geiger",
+                "Wolfgang Gentner",
+                "Wilhelm Hanle",
+                "Gerhard Hoffmann",
+                "Georg Joos",
+                "Peter Debye"
+            ],
+            "relations": [
+                {
+                    "head": "Wolfgang Gentner",
+                    "relation": "probably sent by",
+                    "tail": "Walther Bothe"
+                }
+            ]
         }
     },
     {
@@ -1209,8 +2663,23 @@
             "doc_key": "science-test-29"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Alferov",
+                "Gallium arsenide",
+                "Aluminium arsenide"
+            ],
+            "relations": [
+                {
+                    "head": "Alferov",
+                    "relation": "worked on",
+                    "tail": "Gallium arsenide"
+                },
+                {
+                    "head": "Alferov",
+                    "relation": "worked on",
+                    "tail": "Aluminium arsenide"
+                }
+            ]
         }
     },
     {
@@ -1222,8 +2691,55 @@
             "doc_key": "science-test-167"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Temin",
+                "Baltimore",
+                "Nobel Prize in Physiology or Medicine",
+                "Dulbecco",
+                "viral genes",
+                "reverse transcriptase",
+                "viral genome",
+                "RNA",
+                "DNA",
+                "host genome"
+            ],
+            "relations": [
+                {
+                    "head": "Temin",
+                    "relation": "shared the Nobel Prize in Physiology or Medicine with",
+                    "tail": "Dulbecco"
+                },
+                {
+                    "head": "Baltimore",
+                    "relation": "shared the Nobel Prize in Physiology or Medicine with",
+                    "tail": "Dulbecco"
+                },
+                {
+                    "head": "reverse transcriptase",
+                    "relation": "mediates the transfer of",
+                    "tail": "viral genes"
+                },
+                {
+                    "head": "reverse transcriptase",
+                    "relation": "replicates",
+                    "tail": "viral genome"
+                },
+                {
+                    "head": "reverse transcriptase",
+                    "relation": "replicates the viral genome into",
+                    "tail": "DNA"
+                },
+                {
+                    "head": "viral genome",
+                    "relation": "made of",
+                    "tail": "RNA"
+                },
+                {
+                    "head": "DNA",
+                    "relation": "is later incorporated in",
+                    "tail": "host genome"
+                }
+            ]
         }
     },
     {
@@ -1235,8 +2751,26 @@
             "doc_key": "science-test-211"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "muscarinic receptors",
+                "heart rate",
+                "sinoatrial node",
+                "Gi alpha subunit",
+                "G protein-coupled receptor",
+                "muscarinic potassium channels"
+            ],
+            "relations": [
+                {
+                    "head": "muscarinic receptors",
+                    "relation": "decrease",
+                    "tail": "heart rate"
+                },
+                {
+                    "head": "muscarinic receptors",
+                    "relation": "inhibiting depolarization of",
+                    "tail": "sinoatrial node"
+                }
+            ]
         }
     },
     {
@@ -1248,8 +2782,23 @@
             "doc_key": "science-test-54"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Walther Bothe",
+                "Robert Döpel",
+                "Hans Geiger",
+                "Wolfgang Gentner",
+                "Wilhelm Hanle",
+                "Gerhard Hoffmann",
+                "Georg Joos",
+                "Peter Debye"
+            ],
+            "relations": [
+                {
+                    "head": "Wolfgang Gentner",
+                    "relation": "probably sent by",
+                    "tail": "Walther Bothe"
+                }
+            ]
         }
     },
     {
@@ -1261,8 +2810,23 @@
             "doc_key": "science-test-172"
         },
         "answer": {
-            "entities": [],
-            "relations": []
+            "entities": [
+                "Milutin Milankovic Medal",
+                "European Geophysical Society",
+                "European Geosciences Union"
+            ],
+            "relations": [
+                {
+                    "head": "Milutin Milankovic Medal",
+                    "relation": "has been awarded by",
+                    "tail": "European Geophysical Society"
+                },
+                {
+                    "head": "European Geophysical Society",
+                    "relation": "called",
+                    "tail": "European Geosciences Union"
+                }
+            ]
         }
     }
 ]
