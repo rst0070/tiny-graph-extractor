@@ -25,32 +25,32 @@ eval-0.5:
 eval-0.8:
 	python \
 	  -m script.run_inference \
-	  --test-file data/evaluation_set.json \
+	  --test-file data/testset.json \
 	  --mode pretrained \
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --content-as-list \
 	  --prompt-variant minimal \
-	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-minimal.jsonl
+	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-minimal-testset.jsonl
 	python \
 	  -m script.run_evaluation \
-	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-minimal.jsonl \
-	  --method pretrained:Qwen3.5-0.8B:minimal \
-	  --output outputs/eval/qwen3.5-0.8b-pretrained-minimal.json
+	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-minimal-testset.jsonl \
+	  --method pretrained:Qwen3.5-0.8B:minimal:testset \
+	  --output outputs/eval/qwen3.5-0.8b-pretrained-minimal-testset.json
 
 eval-0.8-schema-examples:
 	python \
 	  -m script.run_inference \
-	  --test-file data/evaluation_set.json \
+	  --test-file data/testset.json \
 	  --mode pretrained \
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --content-as-list \
 	  --prompt-variant schema_examples \
-	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-schema-examples.jsonl
+	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.jsonl
 	python \
 	  -m script.run_evaluation \
-	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-schema-examples.jsonl \
-	  --method pretrained:Qwen3.5-0.8B:schema_examples \
-	  --output outputs/eval/qwen3.5-0.8b-pretrained-schema-examples.json
+	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.jsonl \
+	  --method pretrained:Qwen3.5-0.8B:schema_examples:testset \
+	  --output outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.json
 
 eval-0.8-finetuned-step20000:
 	python \
