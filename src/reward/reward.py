@@ -156,13 +156,23 @@ def r_relation_correctness(nli_scores: list[float]) -> float:
     return sum(nli_scores) / len(nli_scores)
 
 
-def r_relation_coverage(nli_scores: list[float], weights: RewardWeights) -> float:
+def coverage_target(n_entities: int) -> int:
+    """Relations expected from a graph over n entities: a connected graph needs
+    at least n - 1 (spanning-tree intuition; 93/106 gold answers have exactly
+    that many). Clamped to 1 so the coverage denominator stays valid for
+    0/1-entity outputs."""
+    return max(n_entities - 1, 1)
+
+
+def r_relation_coverage(
+    nli_scores: list[float], n_entities: int, weights: RewardWeights
+) -> float:
     """Anti-collapse counterweight: without it every other component is a mean
     or a gate, maximized by extracting a single safe triple. Counts relations
-    whose NLI score clears accept_threshold, saturating at coverage_target so
-    over-generation past the target pays nothing."""
+    whose NLI score clears accept_threshold, saturating at the entity-derived
+    coverage_target so over-generation past the target pays nothing."""
     n_accepted = sum(1 for s in nli_scores if s > weights.accept_threshold)
-    return min(n_accepted / weights.coverage_target, 1.0)
+    return min(n_accepted / coverage_target(n_entities), 1.0)
 
 
 def compute_reward(
@@ -171,8 +181,14 @@ def compute_reward(
     *,
     nli: NLIScorer,
     weights: RewardWeights | None = None,
+    n_entities: int | None = None,
 ) -> RewardScore:
     """Score a model output string against the source text it was extracted from.
+
+    `n_entities` anchors the coverage target; pass a dataset-provided entity
+    count (e.g. REBEL's per-sample count) so the model cannot shrink its own
+    target by under-extracting entities. When None, falls back to the model's
+    own entity list -- gameable, acceptable only for reference-free scoring.
 
     Returns RewardScore.sentinel() when the output fails the structure gate
     (total_score -1.0); otherwise a fully-populated RewardScore in [0, 1].
@@ -182,6 +198,8 @@ def compute_reward(
         return RewardScore.sentinel()
 
     w = weights or RewardWeights()
+    if n_entities is None:
+        n_entities = len(pred.entities)
     nli_scores = per_triplet_nli_scores(pred, source_text, nli)
 
     entity_dedup = r_entity_dedup(pred)
@@ -189,7 +207,7 @@ def compute_reward(
     entity_grounding = r_entity_grounding(pred, source_text)
     relation_grounding = r_relation_grounding(pred)
     relation_correctness = r_relation_correctness(nli_scores)
-    relation_coverage = r_relation_coverage(nli_scores, w)
+    relation_coverage = r_relation_coverage(nli_scores, n_entities, w)
 
     total = (
         w.w_structure * structure

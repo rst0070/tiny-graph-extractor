@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 class NLIScorer(ABC):
@@ -54,4 +54,3 @@ class RewardWeights(BaseModel):
     w_relation_coverage: float = 0.15
 
     accept_threshold: float = 0.5
-    coverage_target: int = Field(default=3, ge=1)
