@@ -210,18 +210,32 @@ def test_correctness_empty_is_zero_not_vacuous_one():
 # --- r_relation_coverage ---
 
 
+def test_coverage_target_clamps_to_one_for_few_entities():
+    # Target is max(n_entities - 1, 1): one accepted relation suffices even
+    # when the entity count would make the raw target 0 or negative.
+    weights = RewardWeights(accept_threshold=0.5)
+    for n_entities in (0, 1, 2):
+        assert r_relation_coverage([0.9], n_entities, weights) == 1.0
+
+
 def test_coverage_saturates_at_target():
-    weights = RewardWeights(coverage_target=2, accept_threshold=0.5)
-    assert r_relation_coverage([0.9, 0.9, 0.9], weights) == 1.0
+    weights = RewardWeights(accept_threshold=0.5)
+    # 3 entities -> target 2; a third accepted relation pays nothing extra.
+    assert r_relation_coverage([0.9, 0.9, 0.9], 3, weights) == 1.0
 
 
 def test_coverage_excludes_below_threshold_scores():
-    weights = RewardWeights(coverage_target=2, accept_threshold=0.5)
-    assert r_relation_coverage([0.9, 0.1], weights) == 0.5
+    weights = RewardWeights(accept_threshold=0.5)
+    assert r_relation_coverage([0.9, 0.1], 3, weights) == 0.5
+
+
+def test_coverage_scales_with_entity_count():
+    weights = RewardWeights(accept_threshold=0.5)
+    assert r_relation_coverage([0.9], 5, weights) == 0.25
 
 
 def test_coverage_empty_is_zero():
-    assert r_relation_coverage([], RewardWeights()) == 0.0
+    assert r_relation_coverage([], 3, RewardWeights()) == 0.0
 
 
 # --- compute_reward: end-to-end ---
@@ -273,9 +287,9 @@ def test_compute_reward_full_weighted_sum_with_known_components():
         w_relation_grounding=0.10,
         w_relation_correctness=0.35,
         w_relation_coverage=0.15,
-        coverage_target=1,
         accept_threshold=0.5,
     )
+    # 2 predicted entities -> coverage target clamps to 1, met by the one relation.
     pred = Graph(
         entities=["Apple", "Steve Jobs"],
         relations=[Triplet("Apple", "founded_by", "Steve Jobs")],
@@ -317,7 +331,9 @@ def test_compute_reward_stays_in_unit_range_for_valid_output():
 
 def test_compute_reward_penalizes_single_triple_collapse():
     """A one-safe-triple extraction must score below a multi-triple one that is
-    equally clean -- coverage is the anti-collapse counterweight."""
+    equally clean -- coverage is the anti-collapse counterweight. The target is
+    anchored by the dataset-provided entity count, so shrinking the entity list
+    alongside the relations does not shrink the target."""
     source = "Apple was founded by Steve Jobs. Apple is headquartered in Cupertino."
     one = Graph(
         entities=["Apple", "Steve Jobs"],
@@ -333,9 +349,26 @@ def test_compute_reward_penalizes_single_triple_collapse():
     )
     nli = FakeNLIScorer(default=1.0)
 
-    one_score = compute_reward(one.to_json(), source, nli=nli).total_score
-    three_score = compute_reward(three.to_json(), source, nli=nli).total_score
-    assert one_score < three_score
+    one_score = compute_reward(one.to_json(), source, nli=nli, n_entities=3)
+    three_score = compute_reward(three.to_json(), source, nli=nli, n_entities=3)
+    assert one_score.total_score < three_score.total_score
+
+
+def test_compute_reward_injected_entity_count_blocks_under_extraction():
+    """Without injection the model's own entity list sets the target, so a
+    coherently shrunk graph aces coverage; a data-provided count blocks that."""
+    pred = Graph(
+        entities=["Apple", "Steve Jobs"],
+        relations=[Triplet("Apple", "founded_by", "Steve Jobs")],
+    )
+    source = "Apple was founded by Steve Jobs."
+    nli = FakeNLIScorer(default=1.0)
+
+    fallback = compute_reward(pred.to_json(), source, nli=nli)
+    anchored = compute_reward(pred.to_json(), source, nli=nli, n_entities=5)
+
+    assert fallback.relation_coverage == 1.0  # own count: target = max(2-1, 1) = 1
+    assert anchored.relation_coverage == 0.25  # injected: target = 4
 
 
 def test_reward_weights_reject_legacy_field_names():
@@ -343,3 +376,6 @@ def test_reward_weights_reject_legacy_field_names():
     not silently keep new defaults while ignoring the old fields."""
     with pytest.raises(Exception, match="l1_weight"):
         RewardWeights(l1_weight=0.5)
+    # Retired when the target became entity-count-derived (issue #18).
+    with pytest.raises(Exception, match="coverage_target"):
+        RewardWeights(coverage_target=3)
