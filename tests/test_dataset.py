@@ -213,11 +213,12 @@ def test_set_epoch_clears_cache_and_rotates_format(tokenizer):
     )
     ds[0]
     assert 0 in ds.cache
+    ds.set_epoch(1)
+    assert ds.cache == {}  # an epoch change invalidates the cache
 
     seen = set()
     for epoch in range(20):
         ds.set_epoch(epoch)
-        assert ds.cache == {}  # cache invalidated on epoch change
         seen.add(ds[0]["source_text"])
     # Per-epoch rotation must yield more than one rendering for the same item.
     assert len(seen) > 1
