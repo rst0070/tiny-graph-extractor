@@ -1,5 +1,36 @@
+from datasets import Dataset as HfDataset
+
 from src.dataset import GRPORebelDataset, SFTRebelDataset
 from src.type import Graph
+
+
+def _titled_dataset() -> HfDataset:
+    """REBEL rows whose subject lives only in the title (the 'he…' case)."""
+    return HfDataset.from_list(
+        [
+            {
+                "title": "Tove Jansson",
+                "context": "She was a Finnish author.",
+                "triplets": (
+                    "<triplet> Tove Jansson <subj> Finland <obj> country of citizenship"
+                ),
+            },
+        ]
+    )
+
+
+def _self_contained_dataset() -> HfDataset:
+    """A row whose gold endpoints already appear in context, so dropping the
+    title (the plain format) is safe."""
+    return HfDataset.from_list(
+        [
+            {
+                "title": "Apple",
+                "context": "Apple was founded by Steve Jobs.",
+                "triplets": "<triplet> Apple <subj> Steve Jobs <obj> founded by",
+            },
+        ]
+    )
 
 
 def test_sft_rebel_dataset_returns_input_ids_and_prompt_length(
@@ -133,3 +164,77 @@ def test_grpo_gold_output_matches_parsed_rebel(tokenizer, tiny_rebel_dataset):
         # exactly one relation per fixture row
         assert len(g.relations) == 1
         assert g.relations[0].relation == "founded by"
+
+
+def test_sft_dataset_injects_title_into_prompt(tokenizer):
+    ds = SFTRebelDataset(
+        raw_dataset=_titled_dataset(),
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+    )
+    decoded = tokenizer.decode(ds[0]["input_ids"])
+    assert "Tove Jansson" in decoded
+
+
+def test_grpo_source_text_carries_title_and_matches_prompt(tokenizer):
+    ds = GRPORebelDataset(
+        raw_dataset=_titled_dataset(),
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+    )
+    item = ds[0]
+    assert "Tove Jansson" in item["source_text"]
+    # The reward's reference text must be exactly what the model was prompted with.
+    decoded_prompt = tokenizer.decode(item["prompt_ids"])
+    assert item["source_text"] in decoded_prompt
+
+
+def test_title_always_injected_when_context_lacks_subject(tokenizer):
+    """The subject lives only in the title, so every epoch must keep it."""
+    ds = GRPORebelDataset(
+        raw_dataset=_titled_dataset(),
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+    )
+    for epoch in range(20):
+        ds.set_epoch(epoch)
+        assert "Tove Jansson" in ds[0]["source_text"]
+
+
+def test_set_epoch_clears_cache_and_rotates_format(tokenizer):
+    ds = GRPORebelDataset(
+        raw_dataset=_titled_dataset(),
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+    )
+    ds[0]
+    assert 0 in ds.cache
+    ds.set_epoch(1)
+    assert ds.cache == {}  # an epoch change invalidates the cache
+
+    seen = set()
+    for epoch in range(20):
+        ds.set_epoch(epoch)
+        seen.add(ds[0]["source_text"])
+    # Per-epoch rotation must yield more than one rendering for the same item.
+    assert len(seen) > 1
+
+
+def test_self_contained_context_may_drop_title(tokenizer):
+    """When gold endpoints are already in context, the plain (no-title) format
+    is eligible, so across epochs some rendering equals the bare context."""
+    ds = GRPORebelDataset(
+        raw_dataset=_self_contained_dataset(),
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+    )
+    seen = set()
+    for epoch in range(30):
+        ds.set_epoch(epoch)
+        seen.add(ds[0]["source_text"])
+    assert "Apple was founded by Steve Jobs." in seen

@@ -168,6 +168,7 @@ class GRPOTrainer(Trainer):
 
         for epoch in range(cfg.num_epochs):
             epoch_start = time.time()
+            self.dataset.set_epoch(epoch)
             order = list(range(len(self.dataset)))
             random.Random(epoch).shuffle(order)
 
