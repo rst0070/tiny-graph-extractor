@@ -8,7 +8,7 @@ train-sft-0.8:
 	python -m src.train.sft --config config/qwen3.5-0.8b-sft.yaml
 
 train-grpo:
-	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.yaml
+	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.1.yaml
 
 eval-0.5:
 	python \

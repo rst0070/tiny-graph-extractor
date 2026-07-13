@@ -27,7 +27,7 @@ learning_rate: 1e-6        # RL fine-tuning: much smaller than SFT's 2e-4
 warmup_steps: 50
 log_every: 10
 save_every: 200
-output_dir: "./outputs/qwen3.5-0.8b-grpo"
+output_dir: "./outputs/qwen3.5-0.8b-grpo/1"
 wandb_project: "kg-entity-extraction"  # set to null to disable
 
 # GRPO does one prompt per optimizer step and does not batch by token budget,

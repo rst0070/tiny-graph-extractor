@@ -1,7 +1,7 @@
 services:
-  train-sft-0.8:
+  train:
     build: .
-    command: make train-sft-0.8
+    command: make train-grpo
     container_name: graph-extractor-train
     init: true
     ipc: host
@@ -17,7 +17,6 @@ services:
       - ./config:/app/config:ro
       - ./src:/app/src:ro
       - ~/.cache/huggingface:/root/.cache/huggingface
-      - ./unsloth_compiled_cache:/app/unsloth_compiled_cache
     logging:
       driver: json-file
       options:
