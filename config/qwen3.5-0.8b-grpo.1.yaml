@@ -1,0 +1,44 @@
+# Experiment: Qwen3.5-0.8B GRPO, LoRA rank 16
+# On-policy loop: one prompt per optimizer step, G completions sampled and
+# scored with the reference-free reward (see docs/plan/26.07.12-grpo-training-loop.md).
+# Reward defaults (RewardWeights) stand; no reward_weights override here.
+
+# --- Model & architecture (shared BaseTrainerConfig) ---
+model_name: "unsloth/Qwen3.5-0.8B"
+content_as_list: true  # Qwen3.5 chat template requires list-of-typed-dicts content
+max_seq_length: 4096
+lora_rank: 16
+lora_alpha: 16
+
+# Prompt format for rollouts. "minimal" gives no schema hint and yields a
+# consistently broken output format; "schema" states the JSON schema,
+# "schema_examples" adds few-shot demonstrations.
+prompt_variant: "schema"
+
+# Continue-training a saved LoRA adapter dir (e.g. an SFT checkpoint) instead
+# of fresh adapters. null = fresh adapters from lora_rank/lora_alpha above;
+# when set, lora_rank/lora_alpha are unused (rank/alpha come from the adapter).
+adapter_path: null
+
+# --- Training loop (shared BaseTrainerConfig) ---
+num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the full set
+num_epochs: 1
+learning_rate: 1e-6        # RL fine-tuning: much smaller than SFT's 2e-4
+warmup_steps: 50
+log_every: 1
+save_every: 200
+output_dir: "./outputs/qwen3.5-0.8b-grpo/1"
+wandb_project: "kg-entity-extraction"  # set to null to disable
+
+# GRPO does one prompt per optimizer step and does not batch by token budget,
+# so these two base fields are required-but-unused (see plan §2 non-goals).
+token_budget: 4096
+min_examples_per_gradient_update: 1
+
+# --- GRPO-specific ---
+beta: 0.04            # KL penalty coefficient toward the frozen reference policy
+epsilon: 0.2          # PPO clip range (inert safety net under strict on-policy)
+group_size: 8         # completions sampled per prompt for advantage normalization
+temperature: 0.9      # rollout sampling temperature
+max_new_tokens: 512   # completion length cap during rollout
+nli_device: null      # null = same auto-detect as policy; "cpu" if both don't fit one GPU

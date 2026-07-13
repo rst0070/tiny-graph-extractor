@@ -106,13 +106,18 @@ class Graph:
             return None
         if not all(isinstance(e, str) for e in entities):
             return None
-        try:
-            relations = [
-                Triplet(head=r["head"], relation=r["relation"], tail=r["tail"])
-                for r in raw_relations
-            ]
-        except (KeyError, TypeError):
-            return None
+        relations: list[Triplet] = []
+        for r in raw_relations:
+            if not isinstance(r, dict):
+                return None
+            head, relation, tail = r.get("head"), r.get("relation"), r.get("tail")
+            if not (
+                isinstance(head, str)
+                and isinstance(relation, str)
+                and isinstance(tail, str)
+            ):
+                return None
+            relations.append(Triplet(head=head, relation=relation, tail=tail))
         return cls(entities=entities, relations=relations)
 
 

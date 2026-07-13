@@ -340,34 +340,52 @@ class GRPOTrainer(Trainer):
         from src.util import load_unsloth_model
 
         cfg = self.config
-        model, tokenizer = load_unsloth_model(
+        base, tokenizer = load_unsloth_model(
             model_name=cfg.model_name,
             max_seq_length=cfg.max_seq_length,
             load_in_4bit=True,
             dtype=None,
         )
 
-        model = FastLanguageModel.get_peft_model(
-            model,
-            r=cfg.lora_rank,
-            lora_alpha=cfg.lora_alpha,
-            lora_dropout=0,
-            target_modules=[
-                "q_proj",
-                "k_proj",
-                "v_proj",
-                "o_proj",
-                "gate_proj",
-                "up_proj",
-                "down_proj",
-            ],
-            bias="none",
-            use_gradient_checkpointing="unsloth",
-            random_state=42,
-            max_seq_length=cfg.max_seq_length,
-        )
+        if cfg.adapter_path:
+            model = self._load_saved_adapter(base)
+        else:
+            model = FastLanguageModel.get_peft_model(
+                base,
+                r=cfg.lora_rank,
+                lora_alpha=cfg.lora_alpha,
+                lora_dropout=0,
+                target_modules=[
+                    "q_proj",
+                    "k_proj",
+                    "v_proj",
+                    "o_proj",
+                    "gate_proj",
+                    "up_proj",
+                    "down_proj",
+                ],
+                bias="none",
+                use_gradient_checkpointing="unsloth",
+                random_state=42,
+                max_seq_length=cfg.max_seq_length,
+            )
         assert isinstance(model, PeftModelForCausalLM)
         return model, tokenizer
+
+    def _load_saved_adapter(self, base) -> PeftModelForCausalLM:
+        """Continue-train a saved LoRA adapter; rank/alpha come from its
+        adapter_config.json, so config lora_rank/lora_alpha are unused here."""
+        from peft import PeftModel
+
+        print(f"Loading saved adapter from {self.config.adapter_path}")
+        # is_trainable=True: without it the loaded adapter params stay frozen
+        # (the inference path in src/eval/finetuned.py loads without it).
+        model = PeftModel.from_pretrained(
+            base, self.config.adapter_path, is_trainable=True
+        )
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
+        return model
 
     def _setup_dataset(self) -> GRPORebelDataset:
         raw_dataset = hf_load_dataset("Babelscape/rebel-dataset", split="train")
@@ -376,6 +394,7 @@ class GRPOTrainer(Trainer):
             tokenizer=self.tokenizer,
             content_as_list=self.config.content_as_list,
             num_samples=self.config.num_train_samples,
+            prompt_variant=self.config.prompt_variant,
         )
 
     def _setup_optimizer(self) -> torch.optim.Optimizer:
