@@ -25,7 +25,7 @@ num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the ful
 num_epochs: 1
 learning_rate: 1e-6        # RL fine-tuning: much smaller than SFT's 2e-4
 warmup_steps: 50
-log_every: 10
+log_every: 1
 save_every: 200
 output_dir: "./outputs/qwen3.5-0.8b-grpo/1"
 wandb_project: "kg-entity-extraction"  # set to null to disable
