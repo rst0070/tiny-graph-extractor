@@ -67,6 +67,18 @@ def main():
         "prompt; 'schema' adds schema text; 'schema_examples' adds 3 few-shot examples.",
     )
     parser.add_argument("--predictions-out", default="predictions.jsonl")
+    parser.add_argument(
+        "--max-seq-length",
+        type=int,
+        default=4096,
+        help="Max sequence length the model is loaded with.",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=8,
+        help="Prompts generated per batch. Larger values trade GPU memory for throughput.",
+    )
     args = parser.parse_args()
 
     if args.source == "file":
@@ -81,6 +93,7 @@ def main():
             model_name=args.model_name,
             content_as_list=args.content_as_list,
             prompt_variant=args.prompt_variant,
+            max_seq_length=args.max_seq_length,
         )
     else:
         if not args.adapter_path:
@@ -90,9 +103,10 @@ def main():
             adapter_path=args.adapter_path,
             content_as_list=args.content_as_list,
             prompt_variant=args.prompt_variant,
+            max_seq_length=args.max_seq_length,
         )
 
-    results = run_inference(extractor, test_set)
+    results = run_inference(extractor, test_set, batch_size=args.batch_size)
     save_inference(results, args.predictions_out)
     print(f"Saved {len(results)} inference outputs to {args.predictions_out}")
 

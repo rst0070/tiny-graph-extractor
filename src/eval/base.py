@@ -31,7 +31,11 @@ class EvalReport:
 
 class Extractor(ABC):
     @abstractmethod
-    def extract(self, text: str) -> ExtractionResult: ...
+    def extract_batch(self, texts: list[str]) -> list[ExtractionResult]:
+        """Extract graphs for a batch of texts, one result per input in order."""
+
+    def extract(self, text: str) -> ExtractionResult:
+        return self.extract_batch([text])[0]
 
 
 # Persisted to JSONL so the expensive model pass runs once while reference-free
@@ -43,9 +47,18 @@ InferenceResult = tuple[str, ExtractionResult]
 def run_inference(
     extractor: Extractor,
     test_set: list[str],
+    *,
+    batch_size: int = 8,
 ) -> list[InferenceResult]:
-    """Run the (expensive) model over the test set. No scoring."""
-    return [(text, extractor.extract(text)) for text in test_set]
+    """Run the (expensive) model over the test set in batches. No scoring.
+
+    `batch_size` prompts are generated per `extract_batch` call; larger values
+    trade GPU memory for throughput. Output order matches `test_set`."""
+    results: list[InferenceResult] = []
+    for start in range(0, len(test_set), batch_size):
+        chunk = test_set[start : start + batch_size]
+        results.extend(zip(chunk, extractor.extract_batch(chunk)))
+    return results
 
 
 # --- inference persistence -------------------------------------------------- #

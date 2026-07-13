@@ -30,6 +30,7 @@ eval-0.8:
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --content-as-list \
 	  --prompt-variant minimal \
+	  --batch-size 32 \
 	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-minimal-testset.jsonl
 	python \
 	  -m script.run_evaluation \
@@ -45,6 +46,7 @@ eval-0.8-schema-examples:
 	  --model-name unsloth/Qwen3.5-0.8B \
 	  --content-as-list \
 	  --prompt-variant schema_examples \
+	  --batch-size 32 \
 	  --predictions-out outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.jsonl
 	python \
 	  -m script.run_evaluation \
