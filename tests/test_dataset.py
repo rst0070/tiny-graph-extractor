@@ -224,6 +224,63 @@ def test_set_epoch_clears_cache_and_rotates_format(tokenizer):
     assert len(seen) > 1
 
 
+def test_grpo_prompt_variant_defaults_to_minimal(tokenizer, tiny_rebel_dataset):
+    ds = GRPORebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+    )
+    decoded = tokenizer.decode(ds[0]["prompt_ids"])
+    assert "Output only valid JSON with no additional text." in decoded
+    assert "list of unique entity strings" not in decoded
+
+
+def test_grpo_schema_variant_renders_schema_system_prompt(
+    tokenizer, tiny_rebel_dataset
+):
+    ds = GRPORebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+        prompt_variant="schema",
+    )
+    decoded = tokenizer.decode(ds[0]["prompt_ids"])
+    assert "list of unique entity strings" in decoded
+
+
+def test_grpo_schema_examples_variant_includes_few_shot_turns(
+    tokenizer, tiny_rebel_dataset
+):
+    ds = GRPORebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+        prompt_variant="schema_examples",
+    )
+    decoded = tokenizer.decode(ds[0]["prompt_ids"])
+    assert "Galileo Galilei" in decoded  # a few-shot demonstration
+
+
+def test_sft_schema_variant_reaches_both_prompt_and_full_sequence(
+    tokenizer, tiny_rebel_dataset
+):
+    """The variant must apply to both build_messages calls so the prompt
+    boundary stays consistent."""
+    ds = SFTRebelDataset(
+        raw_dataset=tiny_rebel_dataset,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=1,
+        prompt_variant="schema",
+    )
+    item = ds[0]
+    prompt_decoded = tokenizer.decode(item["input_ids"][: item["prompt_length"]])
+    assert "list of unique entity strings" in prompt_decoded
+
+
 def test_self_contained_context_may_drop_title(tokenizer):
     """When gold endpoints are already in context, the plain (no-title) format
     is eligible, so across epochs some rendering equals the bare context."""

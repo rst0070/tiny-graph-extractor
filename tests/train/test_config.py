@@ -75,6 +75,26 @@ def test_grpo_config_has_grpo_specific_defaults():
     assert cfg.reward_weights.w_relation_correctness == 0.35
 
 
+def test_prompt_variant_defaults_to_minimal_and_accepts_valid_choice():
+    assert GRPOConfig(**VALID_SFT_DICT).prompt_variant == "minimal"
+    assert (
+        GRPOConfig(**VALID_SFT_DICT, prompt_variant="schema").prompt_variant == "schema"
+    )
+
+
+def test_prompt_variant_rejects_unknown_value():
+    with pytest.raises(ValidationError) as exc_info:
+        GRPOConfig(**VALID_SFT_DICT, prompt_variant="bogus")
+
+    assert "prompt_variant" in str(exc_info.value)
+
+
+def test_adapter_path_defaults_to_none_and_round_trips():
+    assert GRPOConfig(**VALID_SFT_DICT).adapter_path is None
+    cfg = GRPOConfig(**VALID_SFT_DICT, adapter_path="./outputs/sft/step_400")
+    assert cfg.adapter_path == "./outputs/sft/step_400"
+
+
 def test_grpo_config_accepts_reward_weights_override():
     cfg = GRPOConfig(
         **VALID_SFT_DICT,

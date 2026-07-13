@@ -10,6 +10,16 @@ max_seq_length: 4096
 lora_rank: 16
 lora_alpha: 16
 
+# Prompt format for rollouts. "minimal" gives no schema hint and yields a
+# consistently broken output format; "schema" states the JSON schema,
+# "schema_examples" adds few-shot demonstrations.
+prompt_variant: "schema"
+
+# Continue-training a saved LoRA adapter dir (e.g. an SFT checkpoint) instead
+# of fresh adapters. null = fresh adapters from lora_rank/lora_alpha above;
+# when set, lora_rank/lora_alpha are unused (rank/alpha come from the adapter).
+adapter_path: null
+
 # --- Training loop (shared BaseTrainerConfig) ---
 num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the full set
 num_epochs: 1

@@ -270,6 +270,7 @@ class SFTTrainer(Trainer):
             tokenizer=self.tokenizer,
             content_as_list=self.config.content_as_list,
             num_samples=self.config.num_train_samples,
+            prompt_variant=self.config.prompt_variant,
         )
         print(f"Preparing dataset: tokenizing {len(dataset)} examples ...")
         total_lengths, label_lengths = dataset.precompute_lengths()

@@ -6,7 +6,7 @@ from datasets import Dataset as HfDataset
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 
 from src.type import Graph
-from src.prompt import build_messages
+from src.prompt import PromptVariant, build_messages
 
 
 class SFTRebelItem(TypedDict):
@@ -47,9 +47,11 @@ class _RebelDatasetBase(Dataset):
         tokenizer: PreTrainedTokenizerBase,
         content_as_list: bool,
         num_samples: int = 5000,
+        prompt_variant: PromptVariant = "minimal",
     ):
         self.tokenizer = tokenizer
         self.content_as_list = content_as_list
+        self.prompt_variant = prompt_variant
         self.raw_dataset: HfDataset = raw_dataset.shuffle(seed=42).select(
             range(min(num_samples, len(raw_dataset)))
         )
@@ -116,11 +118,14 @@ class SFTRebelDataset(_RebelDatasetBase):
         source_text = self._render_source(raw_item, graph, idx)
 
         prompt_messages = build_messages(
-            source_text, content_as_list=self.content_as_list
+            source_text,
+            content_as_list=self.content_as_list,
+            prompt_variant=self.prompt_variant,
         )
         full_messages = build_messages(
             source_text,
             content_as_list=self.content_as_list,
+            prompt_variant=self.prompt_variant,
             assistant_response=graph.to_response(),
         )
 
@@ -154,7 +159,9 @@ class GRPORebelDataset(_RebelDatasetBase):
         source_text = self._render_source(raw_item, gold, idx)
 
         prompt_messages = build_messages(
-            source_text, content_as_list=self.content_as_list
+            source_text,
+            content_as_list=self.content_as_list,
+            prompt_variant=self.prompt_variant,
         )
         prompt_text = self.tokenizer.apply_chat_template(
             prompt_messages, tokenize=False, add_generation_prompt=True
