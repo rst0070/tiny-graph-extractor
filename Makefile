@@ -92,16 +92,16 @@ eval-0.8-finetuned-step20000-validation:
 eval-api:
 	python \
 	  -m script.run_inference \
-	  --test-file data/evaluation_set.json \
+	  --test-file data/testset.json \
 	  --mode api \
 	  --api-model gemini-2.5-flash-lite \
 	  --prompt-variant schema_examples \
 	  --predictions-out outputs/eval/api-gemini-2.5-flash-lite-schema-examples.jsonl
 	python \
 	  -m script.run_evaluation \
-	  --predictions outputs/eval/api-gemini-2.5-flash-lite-schema-examples.jsonl \
+	  --predictions outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.jsonl \
 	  --method api:gemini-2.5-flash-lite:schema_examples \
-	  --output outputs/eval/api-gemini-2.5-flash-lite-schema-examples.json
+	  --output outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.json
 
 test:
 	pytest tests/
