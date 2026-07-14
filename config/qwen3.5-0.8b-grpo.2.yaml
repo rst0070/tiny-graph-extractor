@@ -1,0 +1,52 @@
+# Experiment: Qwen3.5-0.8B GRPO run 2 -- continue-training the run-1 adapter.
+# On-policy loop: one prompt per optimizer step, G completions sampled and
+# scored with the reference-free reward (see docs/plan/26.07.12-grpo-training-loop.md).
+# Changes vs run 1 (see docs/plan/26.07.14-grpo-1-reward-analysis.md): resume the
+# run-1 adapter, reallocate reward weight to relation_grounding, train on the next
+# disjoint 2000 REBEL samples, and raise group_size.
+
+# --- Model & architecture (shared BaseTrainerConfig) ---
+model_name: "unsloth/Qwen3.5-0.8B"
+content_as_list: true  # Qwen3.5 chat template requires list-of-typed-dicts content
+max_seq_length: 4096
+lora_rank: 16          # inert on resume: rank/alpha come from the adapter
+lora_alpha: 16
+
+prompt_variant: "schema"
+
+# Continue-training the run-1 checkpoint (final save = step_2000) instead of
+# fresh adapters; lora_rank/lora_alpha above are unused when this is set.
+adapter_path: "./outputs/qwen3.5-0.8b-grpo/1/step_2000"
+
+# --- Training loop (shared BaseTrainerConfig) ---
+num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the full set
+sample_offset: 2000       # next disjoint 2000 of the seed-42 shuffle, after run 1
+num_epochs: 1
+learning_rate: 1e-6        # RL fine-tuning: much smaller than a supervised LR
+warmup_steps: 50
+log_every: 1
+save_every: 200
+output_dir: "./outputs/qwen3.5-0.8b-grpo/2"
+wandb_project: "kg-entity-extraction"  # set to null to disable
+
+# --- GRPO-specific ---
+beta: 0.04            # KL penalty coefficient toward the frozen reference policy
+epsilon: 0.2          # PPO clip range (inert safety net under strict on-policy)
+group_size: 12        # up from 8: advantage-estimation noise shrinks as ~1/sqrt(G)
+temperature: 0.9      # rollout sampling temperature
+max_new_tokens: 512   # completion length cap during rollout
+nli_device: null      # null = same auto-detect as policy; "cpu" if both don't fit one GPU
+
+# Weight reallocated toward relation_grounding (0.10 -> 0.25), the largest
+# deterministic NLI-free gap vs Gemini (0.52 vs 0.88); the four saturated
+# components drop to 0.05 each. Still sums to 1.0, preserving the [0, 1] range
+# and the -1.0 structure-gate sentinel. accept_threshold unchanged.
+reward_weights:
+  w_structure: 0.05
+  w_entity_dedup: 0.05
+  w_relation_dedup: 0.05
+  w_entity_grounding: 0.05
+  w_relation_grounding: 0.25
+  w_relation_correctness: 0.35
+  w_relation_coverage: 0.20
+  accept_threshold: 0.5

@@ -2,7 +2,7 @@ install:
 	pip install -r requirements.txt
 
 train-grpo:
-	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.1.yaml
+	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.2.yaml
 
 eval-0.8:
 	python \

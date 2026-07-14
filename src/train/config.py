@@ -19,6 +19,9 @@ class BaseTrainerConfig(BaseModel):
 
     # Training loop
     num_train_samples: int
+    # Skip this many samples of the shuffled set before selecting num_train_samples,
+    # so a continuation run can train on a slice disjoint from an earlier run.
+    sample_offset: int = 0
     num_epochs: int
     learning_rate: float
     warmup_steps: int = 50

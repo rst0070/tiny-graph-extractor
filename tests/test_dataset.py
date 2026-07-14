@@ -19,6 +19,30 @@ def _titled_dataset() -> HfDataset:
     )
 
 
+def _four_row_dataset() -> HfDataset:
+    """Four distinct 'founded by' rows for exercising sample_offset slicing."""
+    return HfDataset.from_list(
+        [
+            {
+                "context": "Apple was founded by Steve Jobs.",
+                "triplets": "<triplet> Apple <subj> Steve Jobs <obj> founded by",
+            },
+            {
+                "context": "Microsoft was founded by Bill Gates.",
+                "triplets": "<triplet> Microsoft <subj> Bill Gates <obj> founded by",
+            },
+            {
+                "context": "Amazon was founded by Jeff Bezos.",
+                "triplets": "<triplet> Amazon <subj> Jeff Bezos <obj> founded by",
+            },
+            {
+                "context": "Tesla was founded by Elon Musk.",
+                "triplets": "<triplet> Tesla <subj> Elon Musk <obj> founded by",
+            },
+        ]
+    )
+
+
 def _self_contained_dataset() -> HfDataset:
     """A row whose gold endpoints already appear in context, so dropping the
     title (the plain format) is safe."""
@@ -86,6 +110,62 @@ def test_grpo_gold_output_matches_parsed_rebel(tokenizer, tiny_rebel_dataset):
         # exactly one relation per fixture row
         assert len(g.relations) == 1
         assert g.relations[0].relation == "founded by"
+
+
+def _entity_sets(ds) -> set:
+    return {tuple(ds[i]["gold_output"].entities) for i in range(len(ds))}
+
+
+def test_sample_offset_selects_disjoint_slice(tokenizer):
+    """offset 0 and offset N over the same shuffle select non-overlapping,
+    together-exhaustive slices."""
+    raw = _four_row_dataset()
+    first = GRPORebelDataset(
+        raw_dataset=raw, tokenizer=tokenizer, content_as_list=False, num_samples=2
+    )
+    second = GRPORebelDataset(
+        raw_dataset=raw,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
+        offset=2,
+    )
+
+    a, b = _entity_sets(first), _entity_sets(second)
+    assert len(a) == 2 and len(b) == 2
+    assert a.isdisjoint(b)
+    assert a | b == _entity_sets(
+        GRPORebelDataset(
+            raw_dataset=raw, tokenizer=tokenizer, content_as_list=False, num_samples=4
+        )
+    )
+
+
+def test_sample_offset_defaults_to_zero(tokenizer):
+    raw = _four_row_dataset()
+    default = GRPORebelDataset(
+        raw_dataset=raw, tokenizer=tokenizer, content_as_list=False, num_samples=2
+    )
+    explicit = GRPORebelDataset(
+        raw_dataset=raw,
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=2,
+        offset=0,
+    )
+    assert _entity_sets(default) == _entity_sets(explicit)
+
+
+def test_sample_offset_clamps_past_end(tokenizer):
+    """offset + num_samples beyond the set truncates rather than erroring."""
+    ds = GRPORebelDataset(
+        raw_dataset=_four_row_dataset(),
+        tokenizer=tokenizer,
+        content_as_list=False,
+        num_samples=10,
+        offset=3,
+    )
+    assert len(ds) == 1
 
 
 def test_grpo_source_text_carries_title_and_matches_prompt(tokenizer):

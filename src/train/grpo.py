@@ -388,12 +388,15 @@ class GRPOTrainer(Trainer):
         return model
 
     def _setup_dataset(self) -> GRPORebelDataset:
-        raw_dataset = hf_load_dataset("Babelscape/rebel-dataset", split="train")
+        raw_dataset = hf_load_dataset(
+            "Babelscape/rebel-dataset", split="train", trust_remote_code=True
+        )
         return GRPORebelDataset(
             raw_dataset=raw_dataset,
             tokenizer=self.tokenizer,
             content_as_list=self.config.content_as_list,
             num_samples=self.config.num_train_samples,
+            offset=self.config.sample_offset,
             prompt_variant=self.config.prompt_variant,
         )
 

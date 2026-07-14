@@ -27,6 +27,8 @@
 
 from datasets import load_dataset as hf_load_dataset
 
-raw_dataset = hf_load_dataset("Babelscape/rebel-dataset", split="train")
+raw_dataset = hf_load_dataset(
+    "Babelscape/rebel-dataset", split="train", trust_remote_code=True
+)
 
 print(type(raw_dataset))
