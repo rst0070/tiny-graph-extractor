@@ -17,17 +17,14 @@ class ModelSpec:
     completion_kwargs: dict[str, Any] = field(default_factory=dict)
 
 
-# Aliases are the stable CLI interface; specs carry the per-provider knobs
-# that keep the comparison with the local baselines fair (reasoning dialed to
-# the provider's minimum, deterministic decoding where the model accepts it).
+# Per-model kwargs keep the comparison with the local baselines fair:
+# reasoning at the provider's minimum, deterministic decoding where accepted.
 MODEL_REGISTRY: dict[str, ModelSpec] = {
-    # Thinking is off by default on flash-lite; no override needed.
     "gemini-2.5-flash-lite": ModelSpec(
         model="gemini/gemini-2.5-flash-lite",
         completion_kwargs={"temperature": 0.0},
     ),
-    # Reasoning-first model: "minimal" effort approximates no reasoning.
-    # gpt-5 models reject non-default temperature, so none is set.
+    # "minimal" reasoning ~= off; gpt-5 rejects non-default temperature.
     "gpt-5-nano": ModelSpec(
         model="openai/gpt-5-nano",
         completion_kwargs={"reasoning_effort": "minimal"},
@@ -42,11 +39,9 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
 class APIExtractor(Extractor):
     """Extractor calling a hosted chat model through litellm.
 
-    Credentials come from provider env vars only (GEMINI_API_KEY,
-    OPENAI_API_KEY, ANTHROPIC_API_KEY, ...); a missing key fails at
-    construction rather than mid-run. A request that still fails after
-    retries yields a sentinel parse-failure result instead of raising, so
-    one flaky call cannot kill a paid inference pass.
+    Credentials come from provider env vars, checked at construction; a
+    request that still fails after retries yields a sentinel parse-failure
+    result instead of aborting the batch.
     """
 
     def __init__(
@@ -81,8 +76,8 @@ class APIExtractor(Extractor):
     def _complete(self, text: str) -> str:
         import litellm
 
-        # content_as_list is a Qwen chat-template quirk; API chat models
-        # take plain string content.
+        # content_as_list is a Qwen chat-template quirk; API models take
+        # plain string content.
         response = litellm.completion(
             model=self.spec.model,
             messages=build_messages(
@@ -107,6 +102,8 @@ class APIExtractor(Extractor):
                 )
                 continue
             results.append(
-                ExtractionResult(graph=Graph.from_json(extract_json(raw)), raw_output=raw)
+                ExtractionResult(
+                    graph=Graph.from_json(extract_json(raw)), raw_output=raw
+                )
             )
         return results

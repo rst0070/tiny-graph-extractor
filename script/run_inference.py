@@ -97,8 +97,7 @@ def main():
         test_set = load_validation_set(args.num_validation_samples)
         print(f"Loaded {len(test_set)} rebel-validation examples")
 
-    # Extractor imports stay inside their branches so api mode runs on
-    # machines without the GPU stack installed.
+    # Extractors import lazily so api mode needs no GPU stack.
     if args.mode == "api":
         if not args.api_model:
             raise SystemExit("--api-model required for api mode")

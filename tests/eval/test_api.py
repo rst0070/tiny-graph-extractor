@@ -46,7 +46,10 @@ def test_missing_credentials_raise_at_init(monkeypatch):
     monkeypatch.setattr(
         litellm,
         "validate_environment",
-        lambda model: {"keys_in_environment": False, "missing_keys": ["GEMINI_API_KEY"]},
+        lambda model: {
+            "keys_in_environment": False,
+            "missing_keys": ["GEMINI_API_KEY"],
+        },
     )
     with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         APIExtractor(model=ALIAS)
