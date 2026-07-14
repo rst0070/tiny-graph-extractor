@@ -1,0 +1,1 @@
+prefix `schema-example` means it used few shot examples - for the details: `src/prompt.py`
