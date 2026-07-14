@@ -46,22 +46,9 @@ The model will be trained to output structured JSON:
 The full training-loop design is in `docs/plan/26.07.12-grpo-training-loop.md`; the run config is `config/qwen3.5-0.8b-grpo.1.yaml`.
 
 
-## Experiment Design
+## Evaluation
 
-### Evaluation Metrics
+Models are compared by mean reward on a fixed test set (`data/testset.json`), using the same reference-free reward as training (`src/reward/`). Results live in `data/result/`.
 
-- **Entity Extraction F1**: How accurately does the model identify entities from the sentence? Precision (no hallucinated entities), recall (no missed entities), and F1.
-- **Triplet Extraction F1**: How accurately does the model recover the full (subject, relation, object) triplets? A triplet is counted as correct only when all three components match ground truth.
-- **Latency**: Wall-clock time from receiving an input sentence to returning structured output.
-- **Cost**: API cost vs. amortized GPU cost per extraction call.
-
-### Evaluation Concerns
-
-Evaluation is still an open question. The model's **known contract** is *Wikipedia style* — Wikipedia-style entity surface forms and Wikidata-style relation definitions — so it is only fair to grade it inside that contract.
-
-The first attempt was to generate an eval set with Frontier-LLM, but its outputs use a different vocabulary and relation granularity than Wikidata/REBEL, so comparing against it would penalize the model for staying on-contract rather than for being wrong. Still deciding between:
-
-- Holding out a portion of REBEL itself (on-contract, but similar distribution as training)
-- Generating an eval set with Sonnet 4.6 and projecting it into the Wikidata vocabulary
-- Some hybrid
+**Caveat**: the reward design itself is still evolving with experiments, so scores are only comparable under the same reward version.
 
