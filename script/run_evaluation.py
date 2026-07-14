@@ -79,7 +79,7 @@ def main():
             {
                 "text": it.text,
                 "predicted_raw": it.extraction.raw_output,
-                "predicted_parsed": it.extraction.graph.to_json()
+                "predicted_parsed": it.extraction.graph.to_dict()
                 if it.extraction.graph
                 else None,
                 "reward": asdict(it.reward),
