@@ -42,13 +42,14 @@ class _RebelDatasetBase(Dataset):
         tokenizer: PreTrainedTokenizerBase,
         content_as_list: bool,
         num_samples: int = 5000,
+        offset: int = 0,
         prompt_variant: PromptVariant = "minimal",
     ):
         self.tokenizer = tokenizer
         self.content_as_list = content_as_list
         self.prompt_variant = prompt_variant
         self.raw_dataset: HfDataset = raw_dataset.shuffle(seed=42).select(
-            range(min(num_samples, len(raw_dataset)))
+            range(offset, min(offset + num_samples, len(raw_dataset)))
         )
         self.cache: dict = {}
         self.epoch = 0

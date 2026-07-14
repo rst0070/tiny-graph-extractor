@@ -394,6 +394,7 @@ class GRPOTrainer(Trainer):
             tokenizer=self.tokenizer,
             content_as_list=self.config.content_as_list,
             num_samples=self.config.num_train_samples,
+            offset=self.config.sample_offset,
             prompt_variant=self.config.prompt_variant,
         )
 
