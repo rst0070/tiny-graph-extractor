@@ -37,13 +37,13 @@ The model will be trained to output structured JSON:
 
 ### Training
 
-**Step 1 — SFT.** The approach is to keep the supervised target as close as possible to the model's natural output, minimizing the gap the model has to close:
+**GRPO** — on-policy RL where the model learns directly from a reward on its own outputs:
 
-1. **Observe**: probe the base model on REBEL inputs with no fine-tuning, see what format and phrasing it produces naturally.
-2. **Align target**: construct the SFT answer to deviate as little as possible from that observed output, while still being correct.
-3. **Train**: run SFT (QLoRA) against that aligned target.
-  
-[LoRA adapter on HF](https://huggingface.co/rst0070/tiny-graph-extractor-qwen3.5-0.8b-lora).  
+1. **Rollout**: sample a group of G completions per prompt from the current policy.
+2. **Score**: compute a reference-free reward per completion — a structure gate (parseable JSON) plus components for entity/relation dedup, grounding in the source text, and NLI-judged relation correctness and coverage (FactCG-DeBERTa as the judge). See `src/reward/`.
+3. **Update**: normalize rewards within the group to advantages and take one optimizer step with the clipped GRPO objective, KL-regularized toward the base model.
+
+The full training-loop design is in `docs/plan/26.07.12-grpo-training-loop.md`; the run config is `config/qwen3.5-0.8b-grpo.1.yaml`.
 
 
 ## Experiment Design

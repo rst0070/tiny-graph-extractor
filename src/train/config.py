@@ -21,17 +21,11 @@ class BaseTrainerConfig(BaseModel):
     num_train_samples: int
     num_epochs: int
     learning_rate: float
-    token_budget: int
-    min_examples_per_gradient_update: int
     warmup_steps: int = 50
     log_every: int = 10
     save_every: int = 200
     output_dir: str = "./model_output"
     wandb_project: Optional[str] = None
-
-
-class SFTConfig(BaseTrainerConfig):
-    pass
 
 
 class GRPOConfig(BaseTrainerConfig):

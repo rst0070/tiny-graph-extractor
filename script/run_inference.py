@@ -72,8 +72,9 @@ def main():
         "--prompt-variant",
         choices=["minimal", "schema", "schema_examples"],
         required=True,
-        help="Prompt variant to use at eval time. 'minimal' matches SFT training "
-        "prompt; 'schema' adds schema text; 'schema_examples' adds 3 few-shot examples.",
+        help="Prompt variant to use at eval time. 'minimal' gives no schema hint; "
+        "'schema' adds schema text; 'schema_examples' adds 3 few-shot examples. "
+        "Should match the prompt_variant the checkpoint was trained with.",
     )
     parser.add_argument("--predictions-out", default="predictions.jsonl")
     parser.add_argument(
