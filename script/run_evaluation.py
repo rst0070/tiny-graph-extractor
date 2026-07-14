@@ -18,6 +18,9 @@ def print_report(r: EvalReport) -> None:
     print(f"  Examples:        {r.n_examples}")
     print(f"  Parse failures:  {r.n_parse_failures}")
     print(f"  Mean reward:     {r.mean_reward:.3f}")
+    for name, value in r.component_means.items():
+        shown = f"{value:.3f}" if value is not None else "n/a"
+        print(f"  mean_{name:<22} {shown}")
 
 
 def main():
@@ -75,11 +78,12 @@ def main():
         "n_examples": report.n_examples,
         "n_parse_failures": report.n_parse_failures,
         "mean_reward": report.mean_reward,
+        "component_means": report.component_means,
         "items": [
             {
                 "text": it.text,
                 "predicted_raw": it.extraction.raw_output,
-                "predicted_parsed": it.extraction.graph.to_json()
+                "predicted_parsed": it.extraction.graph.to_dict()
                 if it.extraction.graph
                 else None,
                 "reward": asdict(it.reward),

@@ -20,10 +20,26 @@ class EvalItem:
     reward: RewardScore
 
 
+# RewardScore's per-component fields, in declaration order, excluding
+# total_score (aggregated separately as mean_reward).
+REWARD_COMPONENTS: tuple[str, ...] = (
+    "structure",
+    "entity_dedup",
+    "relation_dedup",
+    "entity_grounding",
+    "relation_grounding",
+    "relation_correctness",
+    "relation_coverage",
+)
+
+
 @dataclass(slots=True)
 class EvalReport:
     method: str
     mean_reward: float  # mean total_score across items (sentinels included)
+    # Per-component mean over items where the component was scored (None values
+    # from the structure gate are skipped); None when no item scored it.
+    component_means: dict[str, float | None]
     n_examples: int
     n_parse_failures: int
     items: list[EvalItem] = field(default_factory=list)
@@ -153,9 +169,15 @@ def score_inference(
     n = len(items)
     mean_reward = sum(it.reward.total_score for it in items) / n if n else 0.0
 
+    component_means: dict[str, float | None] = {}
+    for name in REWARD_COMPONENTS:
+        values = [v for it in items if (v := getattr(it.reward, name)) is not None]
+        component_means[name] = sum(values) / len(values) if values else None
+
     return EvalReport(
         method=method,
         mean_reward=mean_reward,
+        component_means=component_means,
         n_examples=n,
         n_parse_failures=n_parse_failures,
         items=items,

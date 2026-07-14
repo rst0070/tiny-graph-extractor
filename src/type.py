@@ -66,17 +66,17 @@ class Graph:
         )
         return cls(entities=entities, relations=relations)
 
+    def to_dict(self) -> dict:
+        return {
+            "entities": self.entities,
+            "relations": [
+                {"head": t.head, "relation": t.relation, "tail": t.tail}
+                for t in self.relations
+            ],
+        }
+
     def to_json(self) -> str:
-        return json.dumps(
-            {
-                "entities": self.entities,
-                "relations": [
-                    {"head": t.head, "relation": t.relation, "tail": t.tail}
-                    for t in self.relations
-                ],
-            },
-            ensure_ascii=False,
-        )
+        return json.dumps(self.to_dict(), ensure_ascii=False)
 
     def to_response(self) -> str:
         body = json.dumps(
