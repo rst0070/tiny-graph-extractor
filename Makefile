@@ -89,5 +89,19 @@ eval-0.8-finetuned-step20000-validation:
 	  --method finetuned:step_20000:minimal:validation \
 	  --output outputs/eval/qwen3.5-0.8b-sft-step20000-minimal-validation.json
 
+eval-api:
+	python \
+	  -m script.run_inference \
+	  --test-file data/testset.json \
+	  --mode api \
+	  --api-model gemini-2.5-flash-lite \
+	  --prompt-variant schema_examples \
+	  --predictions-out outputs/eval/api-gemini-2.5-flash-lite-schema-examples.jsonl
+	python \
+	  -m script.run_evaluation \
+	  --predictions outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.jsonl \
+	  --method api:gemini-2.5-flash-lite:schema_examples \
+	  --output outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.json
+
 test:
 	pytest tests/

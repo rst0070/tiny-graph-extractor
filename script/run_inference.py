@@ -9,9 +9,8 @@ import json
 
 from datasets import load_dataset as hf_load_dataset
 
+from src.eval.api import MODEL_REGISTRY
 from src.eval.base import run_inference, save_inference
-from src.eval.finetuned import FinetunedExtractor
-from src.eval.pretrained import PretrainedExtractor
 
 
 def load_test_set(path: str) -> list[str]:
@@ -46,7 +45,9 @@ def main():
         default=100,
         help="Number of examples to sample when --source=rebel-validation.",
     )
-    parser.add_argument("--mode", choices=["pretrained", "finetuned"], required=True)
+    parser.add_argument(
+        "--mode", choices=["pretrained", "finetuned", "api"], required=True
+    )
     parser.add_argument(
         "--model-name", default="unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit"
     )
@@ -54,10 +55,18 @@ def main():
         "--adapter-path", default=None, help="LoRA adapter path (finetuned mode)"
     )
     parser.add_argument(
+        "--api-model",
+        choices=sorted(MODEL_REGISTRY),
+        default=None,
+        help="Registry alias of the hosted model (api mode).",
+    )
+    parser.add_argument(
         "--content-as-list",
         action=argparse.BooleanOptionalAction,
-        required=True,
-        help="True for Qwen3.5-style list-of-typed-dicts content, False for Qwen2.5 string content",
+        default=None,
+        help="True for Qwen3.5-style list-of-typed-dicts content, False for "
+        "Qwen2.5 string content. Required for pretrained/finetuned modes; "
+        "ignored in api mode.",
     )
     parser.add_argument(
         "--prompt-variant",
@@ -88,7 +97,24 @@ def main():
         test_set = load_validation_set(args.num_validation_samples)
         print(f"Loaded {len(test_set)} rebel-validation examples")
 
-    if args.mode == "pretrained":
+    # Extractors import lazily so api mode needs no GPU stack.
+    if args.mode == "api":
+        if not args.api_model:
+            raise SystemExit("--api-model required for api mode")
+        from src.eval.api import APIExtractor
+
+        extractor = APIExtractor(
+            model=args.api_model,
+            prompt_variant=args.prompt_variant,
+        )
+    elif args.content_as_list is None:
+        raise SystemExit(
+            "--content-as-list/--no-content-as-list required for "
+            "pretrained/finetuned mode"
+        )
+    elif args.mode == "pretrained":
+        from src.eval.pretrained import PretrainedExtractor
+
         extractor = PretrainedExtractor(
             model_name=args.model_name,
             content_as_list=args.content_as_list,
@@ -98,6 +124,8 @@ def main():
     else:
         if not args.adapter_path:
             raise SystemExit("--adapter-path required for finetuned mode")
+        from src.eval.finetuned import FinetunedExtractor
+
         extractor = FinetunedExtractor(
             model_name=args.model_name,
             adapter_path=args.adapter_path,
