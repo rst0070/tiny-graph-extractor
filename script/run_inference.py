@@ -22,7 +22,9 @@ def load_test_set(path: str) -> list[str]:
 
 
 def load_validation_set(num_samples: int, seed: int = 42) -> list[str]:
-    raw = hf_load_dataset("Babelscape/rebel-dataset", split="validation")
+    raw = hf_load_dataset(
+        "Babelscape/rebel-dataset", split="validation", trust_remote_code=True
+    )
     raw = raw.shuffle(seed=seed).select(range(min(num_samples, len(raw))))
     return [item["context"] for item in raw]
 
