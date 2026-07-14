@@ -5,4 +5,5 @@ datasets<4.0.0
 peft
 pydantic>=2
 PyYAML
+litellm==1.92.0
 pytest
