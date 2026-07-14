@@ -53,7 +53,8 @@ build from the text alone, phrased the way the text phrases it. This differs
 from v1, whose relations were canonicalized and voice-flipped
 (`Steve Jobs —founded→ Apple` for "Apple was founded by Steve Jobs"). Model
 outputs naturally follow the source phrasing (see
-`docs/eval/qwen3.5-0.8b-pretrained-schema-examples.json`), so v1-style gold
+`docs/eval/qwen3.5-0.8b-pretrained-schema-examples.json` at the `sft/final`
+tag), so v1-style gold
 punished correct extractions on wording alone — relation F1 0.21 vs entity
 F1 0.71 on the same predictions.
 
