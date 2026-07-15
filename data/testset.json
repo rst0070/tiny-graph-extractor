@@ -449,24 +449,6 @@
         }
     },
     {
-        "text": "After 5 years... The owner of a ship linked to the Beirut port explosion is arrested - Sky News Arabia",
-        "metadata": {
-            "dataset": "news",
-            "source_file": "exp/evaluation_set_v2.json",
-            "source_index": 1,
-            "form": "headline",
-            "domain": "crime-justice",
-            "origin_language": "ar"
-        },
-        "answer": {
-            "entities": [
-                "Beirut port explosion",
-                "Sky News Arabia"
-            ],
-            "relations": []
-        }
-    },
-    {
         "text": "Accident Occurs at Kunming Railway Station in Yunnan: Test Train Collides with Construction Workers, Resulting in 11 Deaths - Xinhua Net",
         "metadata": {
             "dataset": "news",
@@ -634,27 +616,6 @@
         }
     },
     {
-        "text": "Finance Minister Fernando Haddad said today that the collection of IOF (Tax on Financial Transactions) on the 'risco sacado' (discounted risk) was the reason there was no conciliation agreement between the government and Congress in the STF (Supreme Federal Court)",
-        "metadata": {
-            "dataset": "news",
-            "source_file": "exp/evaluation_set_v2.json",
-            "source_index": 13,
-            "form": "snippet",
-            "domain": "economy-markets",
-            "origin_language": "pt"
-        },
-        "answer": {
-            "entities": [
-                "Fernando Haddad",
-                "IOF",
-                "risco sacado",
-                "Congress",
-                "STF"
-            ],
-            "relations": []
-        }
-    },
-    {
         "text": "The World Health Organization stated on Friday that the Ebola epidemic caused by the Zaire ebolavirus continues to spread in the Democratic Republic of Congo and has already spread to Uganda. As of June 17 and 18, a cumulative total of 915 confirmed cases and 234 deaths have been reported in both countries. The UN Refugee Agency and the International Organization for Migration issued warnings on the same day that the epidemic poses a serious threat to displaced communities and cross-border mobile populations.",
         "metadata": {
             "dataset": "news",
@@ -694,25 +655,6 @@
         }
     },
     {
-        "text": "On Highway 581: A private car driver was killed in a collision with a bus. Near Nabi Musa: 10 people were injured in a small bus overturned, including a young man whose condition is defined as moderate. In the center of Tel Aviv: Two women pedestrians, about 70 years old, were injured by a bus, one of them unconscious",
-        "metadata": {
-            "dataset": "news",
-            "source_file": "exp/evaluation_set_v2.json",
-            "source_index": 26,
-            "form": "snippet",
-            "domain": "disaster-accident",
-            "origin_language": "he"
-        },
-        "answer": {
-            "entities": [
-                "Highway 581",
-                "Nabi Musa",
-                "Tel Aviv"
-            ],
-            "relations": []
-        }
-    },
-    {
         "text": "Japanese Minister of Agriculture Taro Kono (Liberal Democratic Party) officially announced his candidacy for the LDP presidential election at a press conference in Tokyo on the morning of the 20th. He also announced his campaign promises. Among them, \"Economy First\" was listed as the core content,",
         "metadata": {
             "dataset": "news",
@@ -742,23 +684,6 @@
                     "tail": "Tokyo"
                 }
             ]
-        }
-    },
-    {
-        "text": "After questions to the government, the Prime Minister will make a statement around 3 p.m., which will be followed by a debate, then a vote, expected around 7:30 p.m., in application of article 50-1 of the Constitution.",
-        "metadata": {
-            "dataset": "news",
-            "source_file": "exp/evaluation_set_v2.json",
-            "source_index": 96,
-            "form": "stress-role-refs",
-            "domain": "politics",
-            "origin_language": "fr"
-        },
-        "answer": {
-            "entities": [
-                "article 50-1 of the Constitution"
-            ],
-            "relations": []
         }
     },
     {
@@ -1911,25 +1836,6 @@
         }
     },
     {
-        "text": "70, Brett Liddle 75 65, Hugh Baiocchi 73 67 141 Adilson da Silva (Brazil) 72 69, Sammy Daniels 73",
-        "metadata": {
-            "dataset": "CrossRE",
-            "split": "test",
-            "domain": "news",
-            "doc_key": "news-test-210"
-        },
-        "answer": {
-            "entities": [
-                "Brett Liddle",
-                "Hugh Baiocchi",
-                "Adilson da Silva",
-                "Brazil",
-                "Sammy Daniels"
-            ],
-            "relations": []
-        }
-    },
-    {
         "text": "A minute later, Bitar produced a good double save, first from Kazuyoshi Miura's header and then blocked a Takagi follow-up shot.",
         "metadata": {
             "dataset": "CrossRE",
@@ -1955,22 +1861,6 @@
                     "tail": "Takagi"
                 }
             ]
-        }
-    },
-    {
-        "text": "Takuya Takagi headed the winner in the 88th minute of the group C game after goalkeeper Salem Bitar spoiled a mistake-free display by allowing the ball to slip under his body.",
-        "metadata": {
-            "dataset": "CrossRE",
-            "split": "test",
-            "domain": "news",
-            "doc_key": "news-test-38"
-        },
-        "answer": {
-            "entities": [
-                "Takuya Takagi",
-                "Salem Bitar"
-            ],
-            "relations": []
         }
     },
     {
@@ -2021,23 +1911,6 @@
                     "tail": "Kenichi Shimokawa"
                 }
             ]
-        }
-    },
-    {
-        "text": "For four decades, the party dominated the British Columbian political scene, with the only break occurring between the 1972 British Columbia general election and 1975 British Columbia general election when the British Columbia New Democratic Party governed.",
-        "metadata": {
-            "dataset": "CrossRE",
-            "split": "test",
-            "domain": "politics",
-            "doc_key": "politics-test-212"
-        },
-        "answer": {
-            "entities": [
-                "British Columbia New Democratic Party",
-                "1972 British Columbia general election",
-                "1975 British Columbia general election"
-            ],
-            "relations": []
         }
     },
     {
@@ -2099,25 +1972,6 @@
                     "tail": "Social Credit Party of Canada"
                 }
             ]
-        }
-    },
-    {
-        "text": "She was a candidate for the McGillicuddy Serious Party in the 1993 New Zealand general election, for the Aotearoa Legalise Cannabis Party in the 1996 New Zealand general election and for McGillicuddy Serious again in the 1999 New Zealand general election.",
-        "metadata": {
-            "dataset": "CrossRE",
-            "split": "test",
-            "domain": "politics",
-            "doc_key": "politics-test-365"
-        },
-        "answer": {
-            "entities": [
-                "McGillicuddy Serious Party",
-                "1993 New Zealand general election",
-                "Aotearoa Legalise Cannabis Party",
-                "1996 New Zealand general election",
-                "1999 New Zealand general election"
-            ],
-            "relations": []
         }
     },
     {
@@ -2745,6 +2599,941 @@
                     "head": "European Geophysical Society",
                     "relation": "called",
                     "tail": "European Geosciences Union"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Beethoven composed Symphony No. 9 and Moonlight Sonata. He was born in Bonn, Germany, and lived most of his adult life in Vienna, Austria.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 17,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Beethoven",
+                "Symphony No. 9",
+                "Moonlight Sonata",
+                "Bonn",
+                "Germany",
+                "Vienna",
+                "Austria"
+            ],
+            "relations": [
+                {
+                    "head": "Beethoven",
+                    "relation": "composed",
+                    "tail": "Symphony No. 9"
+                },
+                {
+                    "head": "Beethoven",
+                    "relation": "composed",
+                    "tail": "Moonlight Sonata"
+                },
+                {
+                    "head": "Beethoven",
+                    "relation": "was born in",
+                    "tail": "Bonn"
+                },
+                {
+                    "head": "Beethoven",
+                    "relation": "was born in",
+                    "tail": "Germany"
+                },
+                {
+                    "head": "Beethoven",
+                    "relation": "lived most of his adult life in",
+                    "tail": "Vienna"
+                },
+                {
+                    "head": "Beethoven",
+                    "relation": "lived most of his adult life in",
+                    "tail": "Austria"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The human heart pumps blood through the circulatory system. It consists of four chambers: the left atrium, right atrium, left ventricle, and right ventricle.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 21,
+            "topic": "science-concept"
+        },
+        "answer": {
+            "entities": [
+                "human heart",
+                "blood",
+                "circulatory system",
+                "left atrium",
+                "right atrium",
+                "left ventricle",
+                "right ventricle"
+            ],
+            "relations": [
+                {
+                    "head": "human heart",
+                    "relation": "pumps",
+                    "tail": "blood"
+                },
+                {
+                    "head": "human heart",
+                    "relation": "pumps blood through",
+                    "tail": "circulatory system"
+                },
+                {
+                    "head": "human heart",
+                    "relation": "consists of",
+                    "tail": "left atrium"
+                },
+                {
+                    "head": "human heart",
+                    "relation": "consists of",
+                    "tail": "right atrium"
+                },
+                {
+                    "head": "human heart",
+                    "relation": "consists of",
+                    "tail": "left ventricle"
+                },
+                {
+                    "head": "human heart",
+                    "relation": "consists of",
+                    "tail": "right ventricle"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Mahatma Gandhi led the Indian independence movement against British rule. He was born in Porbandar, Gujarat, and studied law in London.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 23,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Mahatma Gandhi",
+                "Indian independence movement",
+                "British rule",
+                "Porbandar",
+                "Gujarat",
+                "London"
+            ],
+            "relations": [
+                {
+                    "head": "Mahatma Gandhi",
+                    "relation": "led",
+                    "tail": "Indian independence movement"
+                },
+                {
+                    "head": "Indian independence movement",
+                    "relation": "against",
+                    "tail": "British rule"
+                },
+                {
+                    "head": "Mahatma Gandhi",
+                    "relation": "was born in",
+                    "tail": "Porbandar"
+                },
+                {
+                    "head": "Mahatma Gandhi",
+                    "relation": "was born in",
+                    "tail": "Gujarat"
+                },
+                {
+                    "head": "Mahatma Gandhi",
+                    "relation": "studied law in",
+                    "tail": "London"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Mount Everest is the highest peak in the world, located in the Himalayas on the border between Nepal and Tibet. It was first summited by Edmund Hillary and Tenzing Norgay in 1953.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 24,
+            "topic": "geography"
+        },
+        "answer": {
+            "entities": [
+                "Mount Everest",
+                "Himalayas",
+                "Nepal",
+                "Tibet",
+                "Edmund Hillary",
+                "Tenzing Norgay"
+            ],
+            "relations": [
+                {
+                    "head": "Mount Everest",
+                    "relation": "is located in",
+                    "tail": "Himalayas"
+                },
+                {
+                    "head": "Mount Everest",
+                    "relation": "is located on the border between",
+                    "tail": "Nepal"
+                },
+                {
+                    "head": "Mount Everest",
+                    "relation": "is located on the border between",
+                    "tail": "Tibet"
+                },
+                {
+                    "head": "Mount Everest",
+                    "relation": "was first summited by",
+                    "tail": "Edmund Hillary"
+                },
+                {
+                    "head": "Mount Everest",
+                    "relation": "was first summited by",
+                    "tail": "Tenzing Norgay"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Pablo Picasso co-founded the Cubism art movement alongside Georges Braque. He was born in Málaga, Spain, and spent much of his adult life in Paris, France.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 27,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Pablo Picasso",
+                "Cubism art movement",
+                "Georges Braque",
+                "Málaga",
+                "Spain",
+                "Paris",
+                "France"
+            ],
+            "relations": [
+                {
+                    "head": "Pablo Picasso",
+                    "relation": "co-founded",
+                    "tail": "Cubism art movement"
+                },
+                {
+                    "head": "Georges Braque",
+                    "relation": "co-founded",
+                    "tail": "Cubism art movement"
+                },
+                {
+                    "head": "Pablo Picasso",
+                    "relation": "was born in",
+                    "tail": "Málaga"
+                },
+                {
+                    "head": "Pablo Picasso",
+                    "relation": "was born in",
+                    "tail": "Spain"
+                },
+                {
+                    "head": "Pablo Picasso",
+                    "relation": "spent much of his adult life in",
+                    "tail": "Paris"
+                },
+                {
+                    "head": "Pablo Picasso",
+                    "relation": "spent much of his adult life in",
+                    "tail": "France"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The International Space Station (ISS) orbits Earth and is a collaborative project between NASA, Roscosmos, ESA, JAXA, and CSA.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 28,
+            "topic": "tech"
+        },
+        "answer": {
+            "entities": [
+                "International Space Station",
+                "Earth",
+                "NASA",
+                "Roscosmos",
+                "ESA",
+                "JAXA",
+                "CSA"
+            ],
+            "relations": [
+                {
+                    "head": "International Space Station",
+                    "relation": "orbits",
+                    "tail": "Earth"
+                },
+                {
+                    "head": "International Space Station",
+                    "relation": "is a collaborative project between",
+                    "tail": "NASA"
+                },
+                {
+                    "head": "International Space Station",
+                    "relation": "is a collaborative project between",
+                    "tail": "Roscosmos"
+                },
+                {
+                    "head": "International Space Station",
+                    "relation": "is a collaborative project between",
+                    "tail": "ESA"
+                },
+                {
+                    "head": "International Space Station",
+                    "relation": "is a collaborative project between",
+                    "tail": "JAXA"
+                },
+                {
+                    "head": "International Space Station",
+                    "relation": "is a collaborative project between",
+                    "tail": "CSA"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Taj Mahal is a mausoleum located in Agra, India. It was commissioned by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 33,
+            "topic": "landmarks"
+        },
+        "answer": {
+            "entities": [
+                "Taj Mahal",
+                "Agra",
+                "India",
+                "Shah Jahan",
+                "Mumtaz Mahal"
+            ],
+            "relations": [
+                {
+                    "head": "Taj Mahal",
+                    "relation": "is a mausoleum located in",
+                    "tail": "Agra"
+                },
+                {
+                    "head": "Taj Mahal",
+                    "relation": "is a mausoleum located in",
+                    "tail": "India"
+                },
+                {
+                    "head": "Taj Mahal",
+                    "relation": "was commissioned by",
+                    "tail": "Shah Jahan"
+                },
+                {
+                    "head": "Taj Mahal",
+                    "relation": "was commissioned in memory of",
+                    "tail": "Mumtaz Mahal"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Christopher Columbus sailed from Spain in 1492 and reached the Caribbean. His voyage was funded by Queen Isabella I and King Ferdinand II of Spain.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 42,
+            "topic": "historical-event"
+        },
+        "answer": {
+            "entities": [
+                "Christopher Columbus",
+                "Spain",
+                "Caribbean",
+                "Queen Isabella I",
+                "King Ferdinand II of Spain"
+            ],
+            "relations": [
+                {
+                    "head": "Christopher Columbus",
+                    "relation": "sailed from",
+                    "tail": "Spain"
+                },
+                {
+                    "head": "Christopher Columbus",
+                    "relation": "reached",
+                    "tail": "Caribbean"
+                },
+                {
+                    "head": "Christopher Columbus",
+                    "relation": "was funded by",
+                    "tail": "Queen Isabella I"
+                },
+                {
+                    "head": "Christopher Columbus",
+                    "relation": "was funded by",
+                    "tail": "King Ferdinand II of Spain"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Confucius was a Chinese philosopher born in the state of Lu. His teachings emphasized morality, social relationships, and justice, and became the foundation of Confucianism.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 45,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Confucius",
+                "Lu",
+                "morality",
+                "social relationships",
+                "justice",
+                "Confucianism"
+            ],
+            "relations": [
+                {
+                    "head": "Confucius",
+                    "relation": "was a Chinese philosopher born in the state of",
+                    "tail": "Lu"
+                },
+                {
+                    "head": "Confucius",
+                    "relation": "teachings emphasized",
+                    "tail": "morality"
+                },
+                {
+                    "head": "Confucius",
+                    "relation": "teachings emphasized",
+                    "tail": "social relationships"
+                },
+                {
+                    "head": "Confucius",
+                    "relation": "teachings emphasized",
+                    "tail": "justice"
+                },
+                {
+                    "head": "Confucius",
+                    "relation": "teachings became the foundation of",
+                    "tail": "Confucianism"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Sahara Desert is the largest hot desert in the world, covering much of North Africa. It spans countries including Algeria, Libya, Egypt, and Mali.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 50,
+            "topic": "geography"
+        },
+        "answer": {
+            "entities": [
+                "Sahara Desert",
+                "North Africa",
+                "Algeria",
+                "Libya",
+                "Egypt",
+                "Mali"
+            ],
+            "relations": [
+                {
+                    "head": "Sahara Desert",
+                    "relation": "covering much of",
+                    "tail": "North Africa"
+                },
+                {
+                    "head": "Sahara Desert",
+                    "relation": "spans countries including",
+                    "tail": "Algeria"
+                },
+                {
+                    "head": "Sahara Desert",
+                    "relation": "spans countries including",
+                    "tail": "Libya"
+                },
+                {
+                    "head": "Sahara Desert",
+                    "relation": "spans countries including",
+                    "tail": "Egypt"
+                },
+                {
+                    "head": "Sahara Desert",
+                    "relation": "spans countries including",
+                    "tail": "Mali"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Toyota Motor Corporation is a Japanese multinational automotive company headquartered in Toyota City, Aichi, Japan. It produces models such as the Camry and the Prius.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 51,
+            "topic": "company"
+        },
+        "answer": {
+            "entities": [
+                "Toyota Motor Corporation",
+                "Toyota City",
+                "Aichi",
+                "Japan",
+                "Camry",
+                "Prius"
+            ],
+            "relations": [
+                {
+                    "head": "Toyota Motor Corporation",
+                    "relation": "is headquartered in",
+                    "tail": "Toyota City"
+                },
+                {
+                    "head": "Toyota Motor Corporation",
+                    "relation": "is headquartered in",
+                    "tail": "Aichi"
+                },
+                {
+                    "head": "Toyota Motor Corporation",
+                    "relation": "is headquartered in",
+                    "tail": "Japan"
+                },
+                {
+                    "head": "Toyota Motor Corporation",
+                    "relation": "produces",
+                    "tail": "Camry"
+                },
+                {
+                    "head": "Toyota Motor Corporation",
+                    "relation": "produces",
+                    "tail": "Prius"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Louvre Museum in Paris, France, is the world's largest art museum. It houses Leonardo da Vinci's Mona Lisa and the ancient Greek statue Venus de Milo.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 61,
+            "topic": "landmarks"
+        },
+        "answer": {
+            "entities": [
+                "Louvre Museum",
+                "Paris",
+                "France",
+                "Leonardo da Vinci",
+                "Mona Lisa",
+                "Venus de Milo"
+            ],
+            "relations": [
+                {
+                    "head": "Louvre Museum",
+                    "relation": "in",
+                    "tail": "Paris"
+                },
+                {
+                    "head": "Louvre Museum",
+                    "relation": "in",
+                    "tail": "France"
+                },
+                {
+                    "head": "Louvre Museum",
+                    "relation": "houses",
+                    "tail": "Mona Lisa"
+                },
+                {
+                    "head": "Louvre Museum",
+                    "relation": "houses",
+                    "tail": "Venus de Milo"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Martin Luther King Jr. led the American civil rights movement. He delivered his famous 'I Have a Dream' speech in Washington D.C. and was awarded the Nobel Peace Prize in 1964.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 62,
+            "topic": "person-bio"
+        },
+        "answer": {
+            "entities": [
+                "Martin Luther King Jr.",
+                "American civil rights movement",
+                "I Have a Dream",
+                "Washington D.C.",
+                "Nobel Peace Prize"
+            ],
+            "relations": [
+                {
+                    "head": "Martin Luther King Jr.",
+                    "relation": "led",
+                    "tail": "American civil rights movement"
+                },
+                {
+                    "head": "Martin Luther King Jr.",
+                    "relation": "delivered",
+                    "tail": "I Have a Dream"
+                },
+                {
+                    "head": "Martin Luther King Jr.",
+                    "relation": "delivered his 'I Have a Dream' speech in",
+                    "tail": "Washington D.C."
+                },
+                {
+                    "head": "Martin Luther King Jr.",
+                    "relation": "was awarded",
+                    "tail": "Nobel Peace Prize"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Photosynthesis is a process used by plants to convert sunlight into food. It takes place in the chloroplasts and requires carbon dioxide and water to produce glucose and oxygen.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 63,
+            "topic": "science-concept"
+        },
+        "answer": {
+            "entities": [
+                "Photosynthesis",
+                "plants",
+                "sunlight",
+                "food",
+                "chloroplasts",
+                "carbon dioxide",
+                "water",
+                "glucose",
+                "oxygen"
+            ],
+            "relations": [
+                {
+                    "head": "Photosynthesis",
+                    "relation": "is a process used by",
+                    "tail": "plants"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "converts",
+                    "tail": "sunlight"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "converts sunlight into",
+                    "tail": "food"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "takes place in",
+                    "tail": "chloroplasts"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "requires",
+                    "tail": "carbon dioxide"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "requires",
+                    "tail": "water"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "produces",
+                    "tail": "glucose"
+                },
+                {
+                    "head": "Photosynthesis",
+                    "relation": "produces",
+                    "tail": "oxygen"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Ottoman Empire was a multi-ethnic state founded by Osman I around 1299. At its peak, it encompassed territories in Southeast Europe, Western Asia, and North Africa, and was ruled from Constantinople.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 68,
+            "topic": "historical-event"
+        },
+        "answer": {
+            "entities": [
+                "Ottoman Empire",
+                "Osman I",
+                "Southeast Europe",
+                "Western Asia",
+                "North Africa",
+                "Constantinople"
+            ],
+            "relations": [
+                {
+                    "head": "Ottoman Empire",
+                    "relation": "was founded by",
+                    "tail": "Osman I"
+                },
+                {
+                    "head": "Ottoman Empire",
+                    "relation": "encompassed territories in",
+                    "tail": "Southeast Europe"
+                },
+                {
+                    "head": "Ottoman Empire",
+                    "relation": "encompassed territories in",
+                    "tail": "Western Asia"
+                },
+                {
+                    "head": "Ottoman Empire",
+                    "relation": "encompassed territories in",
+                    "tail": "North Africa"
+                },
+                {
+                    "head": "Ottoman Empire",
+                    "relation": "was ruled from",
+                    "tail": "Constantinople"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Red Cross was founded by Henry Dunant in 1863 in Geneva, Switzerland. It provides humanitarian assistance in conflict zones and natural disasters.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 75,
+            "topic": "organizations"
+        },
+        "answer": {
+            "entities": [
+                "Red Cross",
+                "Henry Dunant",
+                "Geneva",
+                "Switzerland",
+                "humanitarian assistance",
+                "conflict zones",
+                "natural disasters"
+            ],
+            "relations": [
+                {
+                    "head": "Red Cross",
+                    "relation": "was founded by",
+                    "tail": "Henry Dunant"
+                },
+                {
+                    "head": "Red Cross",
+                    "relation": "was founded in",
+                    "tail": "Geneva"
+                },
+                {
+                    "head": "Red Cross",
+                    "relation": "was founded in",
+                    "tail": "Switzerland"
+                },
+                {
+                    "head": "Red Cross",
+                    "relation": "provides",
+                    "tail": "humanitarian assistance"
+                },
+                {
+                    "head": "Red Cross",
+                    "relation": "provides humanitarian assistance in",
+                    "tail": "conflict zones"
+                },
+                {
+                    "head": "Red Cross",
+                    "relation": "provides humanitarian assistance in",
+                    "tail": "natural disasters"
+                }
+            ]
+        }
+    },
+    {
+        "text": "CRISPR-Cas9 is a gene-editing technology developed by Jennifer Doudna and Emmanuelle Charpentier. It allows scientists to edit DNA sequences and is used in medical research and agriculture.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 82,
+            "topic": "science-concept"
+        },
+        "answer": {
+            "entities": [
+                "CRISPR-Cas9",
+                "Jennifer Doudna",
+                "Emmanuelle Charpentier",
+                "DNA sequences",
+                "medical research",
+                "agriculture"
+            ],
+            "relations": [
+                {
+                    "head": "CRISPR-Cas9",
+                    "relation": "developed by",
+                    "tail": "Jennifer Doudna"
+                },
+                {
+                    "head": "CRISPR-Cas9",
+                    "relation": "developed by",
+                    "tail": "Emmanuelle Charpentier"
+                },
+                {
+                    "head": "CRISPR-Cas9",
+                    "relation": "allows scientists to edit",
+                    "tail": "DNA sequences"
+                },
+                {
+                    "head": "CRISPR-Cas9",
+                    "relation": "is used in",
+                    "tail": "medical research"
+                },
+                {
+                    "head": "CRISPR-Cas9",
+                    "relation": "is used in",
+                    "tail": "agriculture"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Jazz music genre originated in New Orleans, Louisiana, in the late 19th and early 20th centuries. It was influenced by blues, ragtime, and African musical traditions.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 83,
+            "topic": "music"
+        },
+        "answer": {
+            "entities": [
+                "Jazz",
+                "New Orleans",
+                "Louisiana",
+                "blues",
+                "ragtime",
+                "African musical traditions"
+            ],
+            "relations": [
+                {
+                    "head": "Jazz",
+                    "relation": "originated in",
+                    "tail": "New Orleans"
+                },
+                {
+                    "head": "Jazz",
+                    "relation": "originated in",
+                    "tail": "Louisiana"
+                },
+                {
+                    "head": "Jazz",
+                    "relation": "was influenced by",
+                    "tail": "blues"
+                },
+                {
+                    "head": "Jazz",
+                    "relation": "was influenced by",
+                    "tail": "ragtime"
+                },
+                {
+                    "head": "Jazz",
+                    "relation": "was influenced by",
+                    "tail": "African musical traditions"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Wright Brothers, Orville and Wilbur Wright, made the first successful powered airplane flight in Kitty Hawk, North Carolina, in 1903.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 90,
+            "topic": "tech"
+        },
+        "answer": {
+            "entities": [
+                "Wright Brothers",
+                "Orville",
+                "Wilbur Wright",
+                "Kitty Hawk",
+                "North Carolina"
+            ],
+            "relations": [
+                {
+                    "head": "Wright Brothers",
+                    "relation": "made the first successful powered airplane flight in",
+                    "tail": "Kitty Hawk"
+                },
+                {
+                    "head": "Wright Brothers",
+                    "relation": "made the first successful powered airplane flight in",
+                    "tail": "North Carolina"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Strait of Gibraltar separates Europe from Africa and connects the Atlantic Ocean to the Mediterranean Sea. It lies between Spain to the north and Morocco to the south.",
+        "metadata": {
+            "dataset": "v1",
+            "source_file": "exp/evaluation_set_v1.json",
+            "source_index": 100,
+            "topic": "geography"
+        },
+        "answer": {
+            "entities": [
+                "Strait of Gibraltar",
+                "Europe",
+                "Africa",
+                "Atlantic Ocean",
+                "Mediterranean Sea",
+                "Spain",
+                "Morocco"
+            ],
+            "relations": [
+                {
+                    "head": "Strait of Gibraltar",
+                    "relation": "separates",
+                    "tail": "Europe"
+                },
+                {
+                    "head": "Strait of Gibraltar",
+                    "relation": "separates Europe from",
+                    "tail": "Africa"
+                },
+                {
+                    "head": "Strait of Gibraltar",
+                    "relation": "connects",
+                    "tail": "Atlantic Ocean"
+                },
+                {
+                    "head": "Strait of Gibraltar",
+                    "relation": "connects the Atlantic Ocean to",
+                    "tail": "Mediterranean Sea"
+                },
+                {
+                    "head": "Strait of Gibraltar",
+                    "relation": "lies between",
+                    "tail": "Spain"
+                },
+                {
+                    "head": "Strait of Gibraltar",
+                    "relation": "lies between",
+                    "tail": "Morocco"
                 }
             ]
         }
