@@ -55,6 +55,7 @@ eval-grpo:
 	  -m script.run_evaluation \
 	  --predictions outputs/eval/qwen3.5-0.8b-grpo-$(CONFIG_VERSION)-$(ADAPTER_STEP)-$(PROMPT_VARIANT)-testset.jsonl \
 	  --method finetuned:grpo:$(PROMPT_VARIANT):testset \
+	  --gold-file data/testset.json \
 	  --output data/result/$(PROMPT_VARIANT)_qwen3.5-0.8b-grpo-$(CONFIG_VERSION)-$(ADAPTER_STEP).json
 	
 eval-api:
@@ -67,9 +68,10 @@ eval-api:
 	  --predictions-out outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.jsonl
 	python \
 	  -m script.run_evaluation \
-	  --predictions outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.jsonl \
+	  --predictions outputs/eval/api-gemini-2.5-flash-lite-schema-examples.jsonl \
 	  --method api:gemini-2.5-flash-lite:schema_examples \
-	  --output outputs/eval/api-gemini-2.5-flash-lite-schema-examples-testset.json
+	  --gold-file data/testset.json \
+	  --output data/result/schema-examples_gemini2.5-flash-lite.json
 
 test:
 	pytest tests/
