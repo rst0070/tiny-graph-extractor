@@ -35,7 +35,7 @@ eval-0.8-schema-examples:
 	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.jsonl \
 	  --method pretrained:Qwen3.5-0.8B:schema_examples:testset \
 	  --gold-file data/testset.json \
-	  --output data/result/schema-examples_qwen3.5-0.8b-pretrained.json
+	  --output data/result/schema_examples_qwen3.5-0.8b-pretrained.json
 
 ADAPTER_ROOT ?= outputs/qwen3.5-0.8b-grpo
 CONFIG_VERSION ?= 1
