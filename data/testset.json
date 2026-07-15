@@ -369,6 +369,11 @@
                     "head": "Ernst Boris Chain",
                     "relation": "shared",
                     "tail": "Nobel Prize in Physiology or Medicine"
+                },
+                {
+                    "head": "Alexander Fleming",
+                    "relation": "shared",
+                    "tail": "Nobel Prize in Physiology or Medicine"
                 }
             ]
         }
@@ -558,9 +563,9 @@
             ],
             "relations": [
                 {
-                    "head": "Hendrik Wüst",
-                    "relation": "is the Minister-President of",
-                    "tail": "NRW"
+                    "head": "NRW",
+                    "relation": "Minister-President",
+                    "tail": "Hendrik Wüst"
                 },
                 {
                     "head": "Hendrik Wüst",
@@ -609,8 +614,13 @@
                 },
                 {
                     "head": "Lee Won-mo",
-                    "relation": "arrived at the office of",
-                    "tail": "special investigation team"
+                    "relation": "arrived at the special investigation team's office in",
+                    "tail": "Seocho-gu"
+                },
+                {
+                    "head": "Lee Won-mo",
+                    "relation": "arrived at the special investigation team's office in",
+                    "tail": "Seoul"
                 }
             ]
         }
@@ -741,7 +751,7 @@
             "relations": [
                 {
                     "head": "Tocibai Machine",
-                    "relation": "was a subsidiary of",
+                    "relation": "a subsidiary of",
                     "tail": "Toshiba"
                 },
                 {
@@ -813,12 +823,12 @@
                 },
                 {
                     "head": "Thrun",
-                    "relation": "published Probabilistic Robotics together with",
+                    "relation": "published a textbook entitled Probabilistic Robotics together with",
                     "tail": "Dieter Fox"
                 },
                 {
                     "head": "Thrun",
-                    "relation": "published Probabilistic Robotics together with",
+                    "relation": "published a textbook entitled Probabilistic Robotics together with",
                     "tail": "Wolfram Burgard"
                 }
             ]
@@ -944,12 +954,12 @@
             "relations": [
                 {
                     "head": "word alignment",
-                    "relation": "used in",
+                    "relation": "was used in",
                     "tail": "statistical machine translation (SMT)"
                 },
                 {
                     "head": "language modeling",
-                    "relation": "used in",
+                    "relation": "was used in",
                     "tail": "statistical machine translation (SMT)"
                 }
             ]
@@ -1005,9 +1015,9 @@
             ],
             "relations": [
                 {
-                    "head": "The Moviegoer",
-                    "relation": "by",
-                    "tail": "Walker Percy"
+                    "head": "Walker Percy",
+                    "relation": "'s",
+                    "tail": "The Moviegoer"
                 },
                 {
                     "head": "The Moviegoer",
@@ -1142,12 +1152,12 @@
             "relations": [
                 {
                     "head": "bards",
-                    "relation": "assembled at",
+                    "relation": "assembling at",
                     "tail": "eisteddfod"
                 },
                 {
                     "head": "Gorsedd",
-                    "relation": "formed by",
+                    "relation": "formation by",
                     "tail": "Iolo Morganwg"
                 }
             ]
@@ -1696,6 +1706,11 @@
             "relations": [
                 {
                     "head": "Baron Cohen",
+                    "relation": "was named",
+                    "tail": "Best Newcomer"
+                },
+                {
+                    "head": "Baron Cohen",
                     "relation": "was named Best Newcomer at",
                     "tail": "British Comedy Awards"
                 },
@@ -1989,13 +2004,29 @@
                 "Progressives",
                 "United Future",
                 "New Zealand First",
-                "Green Party"
+                "Green Party",
+                "government"
             ],
             "relations": [
                 {
-                    "head": "New Zealand Labour Party",
-                    "relation": "was in a coalition with",
+                    "head": "government",
+                    "relation": "was a coalition between",
+                    "tail": "New Zealand Labour Party"
+                },
+                {
+                    "head": "government",
+                    "relation": "was a coalition between",
                     "tail": "Progressives"
+                },
+                {
+                    "head": "United Future",
+                    "relation": "had an agreement to support",
+                    "tail": "government"
+                },
+                {
+                    "head": "New Zealand First",
+                    "relation": "had an agreement to support",
+                    "tail": "government"
                 }
             ]
         }
@@ -2019,22 +2050,22 @@
             "relations": [
                 {
                     "head": "Jackson's state department",
-                    "relation": "made trade agreements with",
+                    "relation": "was active and successful at making trade agreements with",
                     "tail": "Russia"
                 },
                 {
                     "head": "Jackson's state department",
-                    "relation": "made trade agreements with",
+                    "relation": "was active and successful at making trade agreements with",
                     "tail": "Spain"
                 },
                 {
                     "head": "Jackson's state department",
-                    "relation": "made trade agreements with",
+                    "relation": "was active and successful at making trade agreements with",
                     "tail": "Turkey"
                 },
                 {
                     "head": "Jackson's state department",
-                    "relation": "made trade agreements with",
+                    "relation": "was active and successful at making trade agreements with",
                     "tail": "United Kingdom"
                 }
             ]
@@ -2131,7 +2162,7 @@
             "relations": [
                 {
                     "head": "Michael Aris",
-                    "relation": "was the husband of",
+                    "relation": "husband of",
                     "tail": "Aung San Suu Kyi"
                 },
                 {
@@ -2146,17 +2177,17 @@
                 },
                 {
                     "head": "The Lady",
-                    "relation": "was a film by",
+                    "relation": "film by",
                     "tail": "Luc Besson"
                 },
                 {
                     "head": "Aung San Suu Kyi",
-                    "relation": "is played by",
+                    "relation": "are played by",
                     "tail": "Michelle Yeoh"
                 },
                 {
                     "head": "Michael Aris",
-                    "relation": "is played by",
+                    "relation": "are played by",
                     "tail": "David Thewlis"
                 }
             ]
@@ -2490,11 +2521,6 @@
                 },
                 {
                     "head": "reverse transcriptase",
-                    "relation": "mediates the transfer of",
-                    "tail": "viral genes"
-                },
-                {
-                    "head": "reverse transcriptase",
                     "relation": "replicates",
                     "tail": "viral genome"
                 },
@@ -2773,17 +2799,17 @@
             "relations": [
                 {
                     "head": "Mount Everest",
-                    "relation": "is located in",
+                    "relation": "located in",
                     "tail": "Himalayas"
                 },
                 {
                     "head": "Mount Everest",
-                    "relation": "is located on the border between",
+                    "relation": "on the border between",
                     "tail": "Nepal"
                 },
                 {
                     "head": "Mount Everest",
-                    "relation": "is located on the border between",
+                    "relation": "on the border between",
                     "tail": "Tibet"
                 },
                 {
@@ -2972,12 +2998,12 @@
                 },
                 {
                     "head": "Christopher Columbus",
-                    "relation": "was funded by",
+                    "relation": "voyage was funded by",
                     "tail": "Queen Isabella I"
                 },
                 {
                     "head": "Christopher Columbus",
-                    "relation": "was funded by",
+                    "relation": "voyage was funded by",
                     "tail": "King Ferdinand II of Spain"
                 }
             ]
@@ -3230,12 +3256,12 @@
                 },
                 {
                     "head": "Photosynthesis",
-                    "relation": "converts",
+                    "relation": "to convert",
                     "tail": "sunlight"
                 },
                 {
                     "head": "Photosynthesis",
-                    "relation": "converts sunlight into",
+                    "relation": "to convert sunlight into",
                     "tail": "food"
                 },
                 {
@@ -3255,12 +3281,12 @@
                 },
                 {
                     "head": "Photosynthesis",
-                    "relation": "produces",
+                    "relation": "to produce",
                     "tail": "glucose"
                 },
                 {
                     "head": "Photosynthesis",
-                    "relation": "produces",
+                    "relation": "to produce",
                     "tail": "oxygen"
                 }
             ]
@@ -3482,6 +3508,26 @@
                     "head": "Wright Brothers",
                     "relation": "made the first successful powered airplane flight in",
                     "tail": "North Carolina"
+                },
+                {
+                    "head": "Orville",
+                    "relation": "made the first successful powered airplane flight in",
+                    "tail": "Kitty Hawk"
+                },
+                {
+                    "head": "Orville",
+                    "relation": "made the first successful powered airplane flight in",
+                    "tail": "North Carolina"
+                },
+                {
+                    "head": "Wilbur Wright",
+                    "relation": "made the first successful powered airplane flight in",
+                    "tail": "Kitty Hawk"
+                },
+                {
+                    "head": "Wilbur Wright",
+                    "relation": "made the first successful powered airplane flight in",
+                    "tail": "North Carolina"
                 }
             ]
         }
@@ -3534,6 +3580,713 @@
                     "head": "Strait of Gibraltar",
                     "relation": "lies between",
                     "tail": "Morocco"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The airline stopped advertising on Louis Theroux's podcast after he interviewed the lead singer of the band who called for \"death to the IDF\" during a summer music festival.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 3,
+            "form": "snippet",
+            "domain": "media",
+            "origin_language": "en"
+        },
+        "answer": {
+            "entities": [
+                "airline",
+                "Louis Theroux",
+                "Louis Theroux's podcast",
+                "lead singer",
+                "band",
+                "IDF",
+                "summer music festival"
+            ],
+            "relations": [
+                {
+                    "head": "airline",
+                    "relation": "stopped advertising on",
+                    "tail": "Louis Theroux's podcast"
+                },
+                {
+                    "head": "Louis Theroux",
+                    "relation": "interviewed",
+                    "tail": "lead singer"
+                },
+                {
+                    "head": "lead singer",
+                    "relation": "is the lead singer of",
+                    "tail": "band"
+                },
+                {
+                    "head": "band",
+                    "relation": "called for death to",
+                    "tail": "IDF"
+                },
+                {
+                    "head": "band",
+                    "relation": "called for death to the IDF during",
+                    "tail": "summer music festival"
+                }
+            ]
+        }
+    },
+    {
+        "text": "A 50-year-old man stabbed and killed another man he had never met in a restaurant in Wonju, Gangwon Province. Wonju Police Station announced on the 12th that they arrested Mr. G (50s) on charges of stabbing and killing a 50-year-old man he had never met in a restaurant in Myeongnyun-dong, Wonju, at around 8:10 p.m. on the 11th. The victim...",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 4,
+            "form": "snippet-truncated",
+            "domain": "crime-justice",
+            "origin_language": "ko"
+        },
+        "answer": {
+            "entities": [
+                "Mr. G",
+                "Wonju",
+                "Gangwon Province",
+                "Wonju Police Station",
+                "Myeongnyun-dong"
+            ],
+            "relations": [
+                {
+                    "head": "Wonju Police Station",
+                    "relation": "arrested",
+                    "tail": "Mr. G"
+                },
+                {
+                    "head": "Mr. G",
+                    "relation": "stabbed and killed another man he had never met in a restaurant in",
+                    "tail": "Wonju"
+                },
+                {
+                    "head": "Mr. G",
+                    "relation": "stabbed and killed another man he had never met in a restaurant in",
+                    "tail": "Gangwon Province"
+                },
+                {
+                    "head": "Mr. G",
+                    "relation": "stabbed and killed another man he had never met in a restaurant in",
+                    "tail": "Myeongnyun-dong"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Most of the preliminary round matches of the 2026 FIFA World Cup in the USA, Canada and Mexico have been drawn. Germany has drawn a manageable group.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 5,
+            "form": "snippet",
+            "domain": "sports",
+            "origin_language": "de"
+        },
+        "answer": {
+            "entities": [
+                "2026 FIFA World Cup",
+                "USA",
+                "Canada",
+                "Mexico",
+                "Germany",
+                "manageable group"
+            ],
+            "relations": [
+                {
+                    "head": "2026 FIFA World Cup",
+                    "relation": "in",
+                    "tail": "USA"
+                },
+                {
+                    "head": "2026 FIFA World Cup",
+                    "relation": "in",
+                    "tail": "Canada"
+                },
+                {
+                    "head": "2026 FIFA World Cup",
+                    "relation": "in",
+                    "tail": "Mexico"
+                },
+                {
+                    "head": "Germany",
+                    "relation": "has drawn",
+                    "tail": "manageable group"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Lebanese President Michel Aoun affirmed that Lebanon's message is clear: Iran's non-interference in Lebanese affairs. Aoun said in an interview with Al Arabiya that he informed the Secretary-General of the Iranian National Security Council, Ali Larijani, that relations between the two countries must be based on...",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 9,
+            "form": "snippet-truncated",
+            "domain": "politics",
+            "origin_language": "ar"
+        },
+        "answer": {
+            "entities": [
+                "Michel Aoun",
+                "Lebanon",
+                "Iran",
+                "Al Arabiya",
+                "Ali Larijani",
+                "Iranian National Security Council"
+            ],
+            "relations": [
+                {
+                    "head": "Michel Aoun",
+                    "relation": "is the President of",
+                    "tail": "Lebanon"
+                },
+                {
+                    "head": "Michel Aoun",
+                    "relation": "said in an interview with",
+                    "tail": "Al Arabiya"
+                },
+                {
+                    "head": "Michel Aoun",
+                    "relation": "informed",
+                    "tail": "Ali Larijani"
+                },
+                {
+                    "head": "Ali Larijani",
+                    "relation": "is the Secretary-General of",
+                    "tail": "Iranian National Security Council"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Finance Minister Fernando Haddad said today that the collection of IOF (Tax on Financial Transactions) on the 'risco sacado' (discounted risk) was the reason there was no conciliation agreement between the government and Congress in the STF (Supreme Federal Court)",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 13,
+            "form": "snippet",
+            "domain": "economy",
+            "origin_language": "pt"
+        },
+        "answer": {
+            "entities": [
+                "Fernando Haddad",
+                "IOF (Tax on Financial Transactions)",
+                "risco sacado",
+                "government",
+                "Congress",
+                "STF (Supreme Federal Court)"
+            ],
+            "relations": [
+                {
+                    "head": "IOF (Tax on Financial Transactions)",
+                    "relation": "was collected on",
+                    "tail": "risco sacado"
+                },
+                {
+                    "head": "government",
+                    "relation": "had no conciliation agreement with",
+                    "tail": "Congress"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Hakeem Jeffries called Trump’s deepfake post ‘racist.’ JD Vance said it was ‘funny.’ - Politico",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 14,
+            "form": "headline",
+            "domain": "politics",
+            "origin_language": "en"
+        },
+        "answer": {
+            "entities": [
+                "Hakeem Jeffries",
+                "Trump",
+                "deepfake post",
+                "JD Vance",
+                "Politico"
+            ],
+            "relations": [
+                {
+                    "head": "Hakeem Jeffries",
+                    "relation": "called 'racist'",
+                    "tail": "deepfake post"
+                },
+                {
+                    "head": "JD Vance",
+                    "relation": "said was 'funny'",
+                    "tail": "deepfake post"
+                }
+            ]
+        }
+    },
+    {
+        "text": "VfB Stuttgart has made contact with the top group in the Bundesliga with a home win against FC St. Pauli. St. Pauli suffered their first defeat of the season.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 16,
+            "form": "snippet",
+            "domain": "sports",
+            "origin_language": "de"
+        },
+        "answer": {
+            "entities": [
+                "VfB Stuttgart",
+                "Bundesliga",
+                "FC St. Pauli"
+            ],
+            "relations": [
+                {
+                    "head": "VfB Stuttgart",
+                    "relation": "with a home win against",
+                    "tail": "FC St. Pauli"
+                },
+                {
+                    "head": "VfB Stuttgart",
+                    "relation": "has made contact with the top group in",
+                    "tail": "Bundesliga"
+                }
+            ]
+        }
+    },
+    {
+        "text": "SoftBank's Shota Takeda pitcher (32) is out of the team's plans for the next season, it was revealed on September 30. He was active, winning double-digit victories for two consecutive years in 2015 and 2016, but had surgery on his right elbow in April last year and has been in the team for two consecutive years until this season.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 28,
+            "form": "snippet",
+            "domain": "sports",
+            "origin_language": "ja"
+        },
+        "answer": {
+            "entities": [
+                "SoftBank",
+                "Shota Takeda"
+            ],
+            "relations": [
+                {
+                    "head": "Shota Takeda",
+                    "relation": "is a pitcher for",
+                    "tail": "SoftBank"
+                },
+                {
+                    "head": "Shota Takeda",
+                    "relation": "is out of the plans for the next season of",
+                    "tail": "SoftBank"
+                }
+            ]
+        }
+    },
+    {
+        "text": "In a new move to restrict freedom of expression, Russia has imposed restrictions on calls via the WhatsApp and Telegram applications, according to authorities on Wednesday. Russian authorities accuse the two applications of facilitating fraud and \"involving citizens…\"",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 31,
+            "form": "snippet-truncated",
+            "domain": "tech-policy",
+            "origin_language": "ar"
+        },
+        "answer": {
+            "entities": [
+                "Russia",
+                "WhatsApp",
+                "Telegram",
+                "Russian authorities"
+            ],
+            "relations": [
+                {
+                    "head": "Russia",
+                    "relation": "has imposed restrictions on calls via",
+                    "tail": "WhatsApp"
+                },
+                {
+                    "head": "Russia",
+                    "relation": "has imposed restrictions on calls via",
+                    "tail": "Telegram"
+                },
+                {
+                    "head": "Russian authorities",
+                    "relation": "accuse of facilitating fraud",
+                    "tail": "WhatsApp"
+                },
+                {
+                    "head": "Russian authorities",
+                    "relation": "accuse of facilitating fraud",
+                    "tail": "Telegram"
+                }
+            ]
+        }
+    },
+    {
+        "text": "As investigations into the high-rise apartment fire in Hong Kong on the 26th of last month proceed, explanations are gaining traction that the disaster was caused by a combination of factors, including 'bamboo scaffolding.' However, the controversy surrounding bamboo scaffolding remains heated. Bamboo scaffolding has become a symbol of the identity conflict between mainland China and Hong Kong. Hong Kong Security Bureau Director Chris Tang Ping-keung said in a briefing on the 28th of last month that the cause of the fire...",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 36,
+            "form": "snippet-truncated",
+            "domain": "disaster-accident",
+            "origin_language": "ko"
+        },
+        "answer": {
+            "entities": [
+                "high-rise apartment fire",
+                "Hong Kong",
+                "bamboo scaffolding",
+                "mainland China",
+                "Chris Tang Ping-keung",
+                "Hong Kong Security Bureau"
+            ],
+            "relations": [
+                {
+                    "head": "high-rise apartment fire",
+                    "relation": "in",
+                    "tail": "Hong Kong"
+                },
+                {
+                    "head": "high-rise apartment fire",
+                    "relation": "was caused by a combination of factors including",
+                    "tail": "bamboo scaffolding"
+                },
+                {
+                    "head": "bamboo scaffolding",
+                    "relation": "has become a symbol of the identity conflict between",
+                    "tail": "mainland China"
+                },
+                {
+                    "head": "bamboo scaffolding",
+                    "relation": "has become a symbol of the identity conflict between",
+                    "tail": "Hong Kong"
+                },
+                {
+                    "head": "Chris Tang Ping-keung",
+                    "relation": "is the Director of",
+                    "tail": "Hong Kong Security Bureau"
+                }
+            ]
+        }
+    },
+    {
+        "text": "The Houthis sink two ships in the Red Sea: 4 sailors killed and 15 others missing",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 37,
+            "form": "headline",
+            "domain": "conflict",
+            "origin_language": "ar"
+        },
+        "answer": {
+            "entities": [
+                "Houthis",
+                "Red Sea"
+            ],
+            "relations": [
+                {
+                    "head": "Houthis",
+                    "relation": "sink two ships in",
+                    "tail": "Red Sea"
+                }
+            ]
+        }
+    },
+    {
+        "text": "A young man in his 20s, who entered the job market to help his mother who raised him alone after graduating from high school, passed away in a traffic accident and gave new life to three people. The Korea Organ Donation Agency announced on October 9 that Ahn Jae-gwan (22) donated his liver and kidneys (both sides) through brain death organ donation at Eulji University Hospital in Daejeon.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 40,
+            "form": "snippet",
+            "domain": "society",
+            "origin_language": "ko"
+        },
+        "answer": {
+            "entities": [
+                "Ahn Jae-gwan",
+                "Korea Organ Donation Agency",
+                "Eulji University Hospital",
+                "Daejeon"
+            ],
+            "relations": [
+                {
+                    "head": "Korea Organ Donation Agency",
+                    "relation": "announced that",
+                    "tail": "Ahn Jae-gwan"
+                },
+                {
+                    "head": "Ahn Jae-gwan",
+                    "relation": "donated his liver and kidneys at",
+                    "tail": "Eulji University Hospital"
+                },
+                {
+                    "head": "Eulji University Hospital",
+                    "relation": "is in",
+                    "tail": "Daejeon"
+                }
+            ]
+        }
+    },
+    {
+        "text": "President Trump said he would fire Lisa Cook, a Federal Reserve governor, if she did not resign. But his ability to fire a Fed governor is limited.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 49,
+            "form": "snippet",
+            "domain": "politics",
+            "origin_language": "en"
+        },
+        "answer": {
+            "entities": [
+                "Trump",
+                "Lisa Cook",
+                "Federal Reserve"
+            ],
+            "relations": [
+                {
+                    "head": "Lisa Cook",
+                    "relation": "is a governor of",
+                    "tail": "Federal Reserve"
+                },
+                {
+                    "head": "Trump",
+                    "relation": "said he would fire",
+                    "tail": "Lisa Cook"
+                }
+            ]
+        }
+    },
+    {
+        "text": "\"The unity between Americans and Europeans on the Ukrainian issue is essential,\" added the French President during a trip with Xi Jinping in the city of Chengdu, in the Sichuan province, China.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 52,
+            "form": "snippet",
+            "domain": "politics",
+            "origin_language": "fr"
+        },
+        "answer": {
+            "entities": [
+                "French President",
+                "Xi Jinping",
+                "Chengdu",
+                "Sichuan",
+                "China"
+            ],
+            "relations": [
+                {
+                    "head": "French President",
+                    "relation": "was on a trip with",
+                    "tail": "Xi Jinping"
+                },
+                {
+                    "head": "Chengdu",
+                    "relation": "is in",
+                    "tail": "Sichuan"
+                },
+                {
+                    "head": "Chengdu",
+                    "relation": "is in",
+                    "tail": "China"
+                }
+            ]
+        }
+    },
+    {
+        "text": "A Fazenda 17: Who will win the reality show? Dudu Camargo, Gaby Spanic and Yoná Sousa form the podium at the beginning of the program",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 60,
+            "form": "headline",
+            "domain": "entertainment",
+            "origin_language": "pt"
+        },
+        "answer": {
+            "entities": [
+                "A Fazenda 17",
+                "Dudu Camargo",
+                "Gaby Spanic",
+                "Yoná Sousa"
+            ],
+            "relations": [
+                {
+                    "head": "Dudu Camargo",
+                    "relation": "forms the podium at the beginning of",
+                    "tail": "A Fazenda 17"
+                },
+                {
+                    "head": "Gaby Spanic",
+                    "relation": "forms the podium at the beginning of",
+                    "tail": "A Fazenda 17"
+                },
+                {
+                    "head": "Yoná Sousa",
+                    "relation": "forms the podium at the beginning of",
+                    "tail": "A Fazenda 17"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Police are searching for convicted murderer Benjamin Fricke. According to the LKA, the 42-year-old escaped on a motorcycle during a supervised leave in Peine. He has been in Celle prison since 2010.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 74,
+            "form": "snippet",
+            "domain": "crime-justice",
+            "origin_language": "de"
+        },
+        "answer": {
+            "entities": [
+                "Police",
+                "Benjamin Fricke",
+                "LKA",
+                "Peine",
+                "Celle prison"
+            ],
+            "relations": [
+                {
+                    "head": "Police",
+                    "relation": "are searching for",
+                    "tail": "Benjamin Fricke"
+                },
+                {
+                    "head": "Benjamin Fricke",
+                    "relation": "escaped during a supervised leave in",
+                    "tail": "Peine"
+                },
+                {
+                    "head": "Benjamin Fricke",
+                    "relation": "has been in",
+                    "tail": "Celle prison"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Canada Lifts Climate Laws for Alberta Oil Sands, Planning Pipeline - The New York Times",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 79,
+            "form": "headline",
+            "domain": "environment",
+            "origin_language": "en"
+        },
+        "answer": {
+            "entities": [
+                "Canada",
+                "climate laws",
+                "Alberta oil sands",
+                "pipeline",
+                "The New York Times"
+            ],
+            "relations": [
+                {
+                    "head": "Canada",
+                    "relation": "lifts climate laws for",
+                    "tail": "Alberta oil sands"
+                },
+                {
+                    "head": "Canada",
+                    "relation": "is planning",
+                    "tail": "pipeline"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Jasveen Sangha has agreed to plead guilty to five federal charges, including selling actor Matthew Perry the dose of ketamine that caused his death in October 2023.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 86,
+            "form": "snippet",
+            "domain": "crime-justice",
+            "origin_language": "en"
+        },
+        "answer": {
+            "entities": [
+                "Jasveen Sangha",
+                "Matthew Perry",
+                "ketamine"
+            ],
+            "relations": [
+                {
+                    "head": "Jasveen Sangha",
+                    "relation": "selling the dose of ketamine to",
+                    "tail": "Matthew Perry"
+                },
+                {
+                    "head": "ketamine",
+                    "relation": "caused the death of",
+                    "tail": "Matthew Perry"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Several airlines, including Iberia and TAP Air Portugal, have suspended flights to Venezuela after receiving warnings about \"increased military activity\" in the region.",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 94,
+            "form": "snippet",
+            "domain": "aviation",
+            "origin_language": "es"
+        },
+        "answer": {
+            "entities": [
+                "Iberia",
+                "TAP Air Portugal",
+                "Venezuela"
+            ],
+            "relations": [
+                {
+                    "head": "Iberia",
+                    "relation": "has suspended flights to",
+                    "tail": "Venezuela"
+                },
+                {
+                    "head": "TAP Air Portugal",
+                    "relation": "has suspended flights to",
+                    "tail": "Venezuela"
+                }
+            ]
+        }
+    },
+    {
+        "text": "Approximately 2,000 Israeli Druze have declared: \"We intend to join the fighting in Syria\" - Kan 11",
+        "metadata": {
+            "dataset": "news",
+            "source_file": "exp/evaluation_set_v2.json",
+            "source_index": 95,
+            "form": "headline",
+            "domain": "conflict",
+            "origin_language": "he"
+        },
+        "answer": {
+            "entities": [
+                "Israeli Druze",
+                "Syria",
+                "Kan 11"
+            ],
+            "relations": [
+                {
+                    "head": "Israeli Druze",
+                    "relation": "intend to join the fighting in",
+                    "tail": "Syria"
                 }
             ]
         }
