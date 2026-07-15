@@ -89,9 +89,8 @@ def test_score_inference_populates_reward_per_item():
     for it in report.items:
         assert it.reward.total_score != -1.0
         assert it.reward.structure is not None
-    # mean_reward is the mean of the per-item total scores.
-    expected = sum(it.reward.total_score for it in report.items) / 2
-    assert report.mean_reward == expected
+    # Component means are populated where at least one item scored them.
+    assert report.component_means["structure"] is not None
 
 
 def test_score_inference_counts_parse_failures_as_sentinel():
@@ -106,13 +105,14 @@ def test_score_inference_counts_parse_failures_as_sentinel():
     (item,) = report.items
     assert item.reward.total_score == -1.0
     assert item.reward.structure is None
-    assert report.mean_reward == -1.0
+    # No item scored any component, so every component mean is None.
+    assert all(v is None for v in report.component_means.values())
 
 
 def test_score_inference_empty_results():
     report = score_inference([], nli=FakeNLIScorer())
     assert report.n_examples == 0
-    assert report.mean_reward == 0.0
+    assert all(v is None for v in report.component_means.values())
 
 
 def test_inference_save_load_roundtrip(tmp_path):
@@ -138,6 +138,6 @@ def test_inference_save_load_roundtrip(tmp_path):
     # Scoring the reloaded predictions reproduces the original report.
     nli = FakeNLIScorer()
     assert (
-        score_inference(loaded, nli=nli).mean_reward
-        == score_inference(results, nli=nli).mean_reward
+        score_inference(loaded, nli=nli).component_means
+        == score_inference(results, nli=nli).component_means
     )
