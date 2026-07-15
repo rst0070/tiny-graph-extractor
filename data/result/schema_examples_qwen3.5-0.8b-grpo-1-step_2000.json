@@ -1,16 +1,15 @@
 {
-  "method": "finetuned:grpo-config-1:schema_examples",
+  "method": "finetuned:grpo:schema_examples:testset",
   "n_examples": 75,
   "n_parse_failures": 8,
-  "mean_reward": 0.5427247955747956,
   "component_means": {
-    "structure": 0.9928926794598437,
+    "structure": 0.9950248756218906,
     "entity_dedup": 0.9952736318407961,
-    "relation_dedup": 0.9835820895522389,
-    "entity_grounding": 0.9960199004975124,
-    "relation_grounding": 0.5247808576166785,
-    "relation_correctness": 0.5683546552949538,
-    "relation_coverage": 0.5250113071008594
+    "relation_dedup": 0.9874911158493248,
+    "entity_grounding": 0.9934192672998644,
+    "relation_grounding": 0.5126822596971851,
+    "relation_correctness": 0.576332084167905,
+    "relation_coverage": 0.7775764036958067
   },
   "items": [
     {
@@ -106,8 +105,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.75,
-        "relation_coverage": 0.6,
-        "total_score": 0.8524999999999999
+        "relation_coverage": 0.75,
+        "total_score": 0.875
       }
     },
     {
@@ -163,8 +162,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.8333333333333334,
-        "total_score": 0.9583333333333333
+        "relation_coverage": 1.0,
+        "total_score": 0.9833333333333333
       }
     },
     {
@@ -220,8 +219,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.16666666666666666,
-        "total_score": 0.5833333333333334
+        "relation_coverage": 0.1,
+        "total_score": 0.5733333333333334
       }
     },
     {
@@ -259,8 +258,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
         "relation_correctness": 1.0,
-        "relation_coverage": 1.0,
-        "total_score": 0.9666666666666667
+        "relation_coverage": 0.75,
+        "total_score": 0.9291666666666667
       }
     },
     {
@@ -310,8 +309,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.8,
-        "relation_coverage": 0.8,
-        "total_score": 0.9
+        "relation_coverage": 1.0,
+        "total_score": 0.93
       }
     },
     {
@@ -526,8 +525,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.6,
         "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.84
+        "relation_coverage": 1.0,
+        "total_score": 0.89
       }
     },
     {
@@ -557,8 +556,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.4
+        "relation_coverage": 1.0,
+        "total_score": 0.55
       }
     },
     {
@@ -603,8 +602,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.4,
-        "total_score": 0.685
+        "relation_coverage": 1.0,
+        "total_score": 0.775
       }
     },
     {
@@ -664,13 +663,13 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.8,
-        "total_score": 0.87
+        "relation_coverage": 1.0,
+        "total_score": 0.9
       }
     },
     {
       "text": "Former Presidential Personnel Secretary Lee Won-mo appeared before the special investigation team led by special prosecutor Lee Myung-hyun on the 1st to investigate allegations of external pressure in the Marine Corps' death case. This is an investigation of a suspect related to the allegations of the appointment of former Minister of National Defense Lee Jong-sup as ambassador to Australia. Former Secretary Lee arrived at the special investigation team's office in Seocho-gu, Seoul at around 9:47 a.m. that day.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Lee Won-mo\",\n        \"special investigation team\",\n        \"special prosecutor Lee Myung-hyun\",\n        \"Lee Jong-sup\",\n        \"Minister of National Defense Lee Jong-sup\",\n        \"Seocho-gu\",\n        \"Seoul\",\n        \"9:47 a.m.\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Former Presidential Personnel Secretary Lee Won-mo\",\n            \"relation\": \"appeared before\",\n            \"tail\": \"the special investigation team\"\n        },\n        {\n            \"head\": \"special investigation team\",\n            \"relation\": \"led by\",\n            \"tail\": \"special prosecutor Lee Myung-hyun\"\n        },\n        {\n            \"head\": \"Lee Myung-hyun\",\n            \"relation\": \"investigation of\",\n            \"tail\": \"suspect related to\"\n        },\n        {\n            \"head\": \"Lee Jong-sup\",\n            \"relation\": \"appointment of\",\n            \"tail\": \"former Minister of National Defense Lee Jong-sup\"\n        },\n        {\n            \"head\": \"Lee Jong-sup\",\n            \"relation\": \"as\",\n            \"tail\": \"ambassador to Australia\"\n        },\n        {\n            \"head\": \"Former Secretary Lee\",\n            \"relation\": \"arrived at\",\n            \"tail\": \"the special investigation team's office\"\n        },\n        {\n            \"head\": \"Seocho-gu\",\n            \"relation\": \"in\",\n            \"tail\": \"Seoul\"\n        },\n        {\n            \"head\": \"Lee Won-mo\",\n            \"relation\": \"arrived at\",\n            \"tail\": \"the special investigation team's office\"\n        },\n        {\n            \"head\": \"Lee Won-mo\",\n            \"relation\": \"at\",\n            \"tail\": \"around 9:47 a.m.\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Lee Won-mo\",\n        \"special investigation team\",\n        \"special prosecutor Lee Myung-hyun\",\n        \"Lee Jong-sup\",\n        \"Minister of National Defense Lee Jong-sup\",\n        \"Seocho-gu\",\n        \"Seoul\",\n        \"9:47 a.m.\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Former Presidential Personnel Secretary Lee Won-mo\",\n            \"relation\": \"appeared before\",\n            \"tail\": \"the special investigation team\"\n        },\n        {\n            \"head\": \"special investigation team\",\n            \"relation\": \"led by\",\n            \"tail\": \"special prosecutor Lee Myung-hyun\"\n        },\n        {\n            \"head\": \"Lee Myung-hyun\",\n            \"relation\": \"investigation of\",\n            \"tail\": \"suspect related to\"\n        },\n        {\n            \"head\": \"Lee Jong-sup\",\n            \"relation\": \"appointment of\",\n            \"tail\": \"former Minister of National Defense Lee Jong-sup\"\n        },\n        {\n            \"head\": \"Lee Jong-sup\",\n            \"relation\": \"as ambassador to\",\n            \"tail\": \"Australia\"\n        },\n        {\n            \"head\": \"Former Secretary Lee\",\n            \"relation\": \"arrived at\",\n            \"tail\": \"the special investigation team's office\"\n        },\n        {\n            \"head\": \"Seocho-gu\",\n            \"relation\": \"in\",\n            \"tail\": \"Seoul\"\n        },\n        {\n            \"head\": \"Lee Won-mo\",\n            \"relation\": \"arrived at\",\n            \"tail\": \"the special investigation team's office\"\n        },\n        {\n            \"head\": \"Lee Won-mo\",\n            \"relation\": \"at\",\n            \"tail\": \"around 9:47 a.m.\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "Lee Won-mo",
@@ -705,8 +704,8 @@
           },
           {
             "head": "Lee Jong-sup",
-            "relation": "as",
-            "tail": "ambassador to Australia"
+            "relation": "as ambassador to",
+            "tail": "Australia"
           },
           {
             "head": "Former Secretary Lee",
@@ -743,67 +742,7 @@
     },
     {
       "text": "Finance Minister Fernando Haddad said today that the collection of IOF (Tax on Financial Transactions) on the 'risco sacado' (discounted risk) was the reason there was no conciliation agreement between the government and Congress in the STF (Supreme Federal Court)",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Finance Minister Fernando Haddad\",\n        \"IOF\",\n        \"Tax on Financial Transactions\",\n        \"risco sacado\",\n        \"STF\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Fernando Haddad\",\n            \"relation\": \"said\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"on\",\n            \"tail\": \"the 'risco sacado'\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the reason\"\n        },\n        {\n            \"head\": \"the collection of IOF\",\n            \"relation\": \"there was\",\n            \"tail\": \"no conciliation agreement\"\n        },\n        {\n            \"head\": \"the government\",\n            \"relation\": \"and\",\n            \"tail\": \"Congress\"\n        },\n        {\n            \"head\": \"the STF\",\n            \"relation\": \"in\",\n            \"tail\": \"the STF\"\n        }\n    ]\n}\n```\n",
-      "predicted_parsed": {
-        "entities": [
-          "Finance Minister Fernando Haddad",
-          "IOF",
-          "Tax on Financial Transactions",
-          "risco sacado",
-          "STF"
-        ],
-        "relations": [
-          {
-            "head": "Fernando Haddad",
-            "relation": "said",
-            "tail": "the collection of IOF"
-          },
-          {
-            "head": "IOF",
-            "relation": "was",
-            "tail": "the collection of IOF"
-          },
-          {
-            "head": "IOF",
-            "relation": "on",
-            "tail": "the 'risco sacado'"
-          },
-          {
-            "head": "IOF",
-            "relation": "was",
-            "tail": "the reason"
-          },
-          {
-            "head": "the collection of IOF",
-            "relation": "there was",
-            "tail": "no conciliation agreement"
-          },
-          {
-            "head": "the government",
-            "relation": "and",
-            "tail": "Congress"
-          },
-          {
-            "head": "the STF",
-            "relation": "in",
-            "tail": "the STF"
-          }
-        ]
-      },
-      "reward": {
-        "structure": 0.8571428571428571,
-        "entity_dedup": 1.0,
-        "relation_dedup": 1.0,
-        "entity_grounding": 1.0,
-        "relation_grounding": 0.0,
-        "relation_correctness": 0.2857142857142857,
-        "relation_coverage": 0.5,
-        "total_score": 0.5607142857142856
-      }
-    },
-    {
-      "text": "The World Health Organization stated on Friday that the Ebola epidemic caused by the Zaire ebolavirus continues to spread in the Democratic Republic of Congo and has already spread to Uganda. As of June 17 and 18, a cumulative total of 915 confirmed cases and 234 deaths have been reported in both countries. The UN Refugee Agency and the International Organization for Migration issued warnings on the same day that the epidemic poses a serious threat to displaced communities and cross-border mobile populations.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"World Health Organization\",\n        \"Ebola epidemic\",\n        \"Zaire ebolavirus\",\n        \"Democratic Republic of Congo\",\n        \"Uganda\",\n        \"June 17\",\n        \"June 18\",\n        \"915 confirmed cases\",\n        \"234 deaths\",\n        \"UN Refugee Agency\",\n        \"International Organization for Migration\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Ebola epidemic\",\n            \"relation\": \"caused by\",\n            \"tail\": \"Zaire ebolavirus\"\n        },\n        {\n            \"head\": \"Ebola epidemic\",\n            \"relation\": \"has spread in\",\n            \"tail\": \"Democratic Republic of Congo\"\n        },\n        {\n            \"head\": \"Ebola epidemic\",\n            \"relation\": \"has spread to\",\n            \"tail\": \"Uganda\"\n        },\n        {\n            \"head\": \"Democratic Republic of Congo\",\n            \"relation\": \"has spread to\",\n            \"tail\": \"Uganda\"\n        },\n        {\n            \"head\": \"June 17\",\n            \"relation\": \"as of\",\n            \"tail\": \"June 17\"\n        },\n        {\n            \"head\": \"June 18\",\n            \"relation\": \"as of\",\n            \"tail\": \"June 18\"\n        },\n        {\n            \"head\": \"915 confirmed cases\",\n            \"relation\": \"reported in\",\n            \"tail\": \"Democratic Republic of Congo\"\n        },\n        {\n            \"head\": \"915 confirmed cases\",\n            \"relation\": \"reported in\",\n            \"tail\": \"Uganda\"\n        },\n        {\n            \"head\": \"234 deaths\",\n            \"relation\": \"reported in\",\n            \"tail\": \"Democratic Republic of Congo\"\n        },\n        {\n            \"head\": \"234 deaths\",\n            \"relation\": \"reported in\",\n            \"tail\": \"Uganda\"\n        },\n        {\n            \"head\": \"UN Refugee Agency\",\n            \"relation\": \"issued warnings on\",\n            \"tail\": \"the same day\"\n        },\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Finance Minister Fernando Haddad\",\n        \"IOF\",\n        \"Tax on Financial Transactions\",\n        \"risco sacado\",\n        \"STF\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Fernando Haddad\",\n            \"relation\": \"said\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"\n        },\n        {\n            \"head\": \"IOF\",\n            \"relation\": \"was\",\n            \"tail\": \"the collection of IOF\"",
       "predicted_parsed": null,
       "reward": {
         "structure": null,
@@ -814,6 +753,92 @@
         "relation_correctness": null,
         "relation_coverage": null,
         "total_score": -1.0
+      }
+    },
+    {
+      "text": "The World Health Organization stated on Friday that the Ebola epidemic caused by the Zaire ebolavirus continues to spread in the Democratic Republic of Congo and has already spread to Uganda. As of June 17 and 18, a cumulative total of 915 confirmed cases and 234 deaths have been reported in both countries. The UN Refugee Agency and the International Organization for Migration issued warnings on the same day that the epidemic poses a serious threat to displaced communities and cross-border mobile populations.",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"World Health Organization\",\n        \"Ebola epidemic\",\n        \"Zaire ebolavirus\",\n        \"Democratic Republic of Congo\",\n        \"Uganda\",\n        \"June 17\",\n        \"June 18\",\n        \"915 confirmed cases\",\n        \"234 deaths\",\n        \"UN Refugee Agency\",\n        \"International Organization for Migration\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Ebola epidemic\",\n            \"relation\": \"caused by\",\n            \"tail\": \"Zaire ebolavirus\"\n        },\n        {\n            \"head\": \"Democratic Republic of Congo\",\n            \"relation\": \"has spread to\",\n            \"tail\": \"Uganda\"\n        },\n        {\n            \"head\": \"Uganda\",\n            \"relation\": \"has spread to\",\n            \"tail\": \"Democratic Republic of Congo\"\n        },\n        {\n            \"head\": \"June 17\",\n            \"relation\": \"is\",\n            \"tail\": \"a date\"\n        },\n        {\n            \"head\": \"June 18\",\n            \"relation\": \"is\",\n            \"tail\": \"a date\"\n        },\n        {\n            \"head\": \"915 confirmed cases\",\n            \"relation\": \"reported in\",\n            \"tail\": \"both countries\"\n        },\n        {\n            \"head\": \"234 deaths\",\n            \"relation\": \"reported in\",\n            \"tail\": \"both countries\"\n        },\n        {\n            \"head\": \"UN Refugee Agency\",\n            \"relation\": \"issued warnings on\",\n            \"tail\": \"the same day\"\n        },\n        {\n            \"head\": \"International Organization for Migration\",\n            \"relation\": \"issued warnings on\",\n            \"tail\": \"the same day\"\n        },\n        {\n            \"head\": \"Ebola epidemic\",\n            \"relation\": \"poses a serious threat to\",\n            \"tail\": \"displaced communities\"\n        },\n        {\n            \"head\": \"displaced communities\",\n            \"relation\": \"and cross-border mobile populations\",\n            \"tail\": \"the epidemic\"\n        }\n    ]\n}\n```",
+      "predicted_parsed": {
+        "entities": [
+          "World Health Organization",
+          "Ebola epidemic",
+          "Zaire ebolavirus",
+          "Democratic Republic of Congo",
+          "Uganda",
+          "June 17",
+          "June 18",
+          "915 confirmed cases",
+          "234 deaths",
+          "UN Refugee Agency",
+          "International Organization for Migration"
+        ],
+        "relations": [
+          {
+            "head": "Ebola epidemic",
+            "relation": "caused by",
+            "tail": "Zaire ebolavirus"
+          },
+          {
+            "head": "Democratic Republic of Congo",
+            "relation": "has spread to",
+            "tail": "Uganda"
+          },
+          {
+            "head": "Uganda",
+            "relation": "has spread to",
+            "tail": "Democratic Republic of Congo"
+          },
+          {
+            "head": "June 17",
+            "relation": "is",
+            "tail": "a date"
+          },
+          {
+            "head": "June 18",
+            "relation": "is",
+            "tail": "a date"
+          },
+          {
+            "head": "915 confirmed cases",
+            "relation": "reported in",
+            "tail": "both countries"
+          },
+          {
+            "head": "234 deaths",
+            "relation": "reported in",
+            "tail": "both countries"
+          },
+          {
+            "head": "UN Refugee Agency",
+            "relation": "issued warnings on",
+            "tail": "the same day"
+          },
+          {
+            "head": "International Organization for Migration",
+            "relation": "issued warnings on",
+            "tail": "the same day"
+          },
+          {
+            "head": "Ebola epidemic",
+            "relation": "poses a serious threat to",
+            "tail": "displaced communities"
+          },
+          {
+            "head": "displaced communities",
+            "relation": "and cross-border mobile populations",
+            "tail": "the epidemic"
+          }
+        ]
+      },
+      "reward": {
+        "structure": 1.0,
+        "entity_dedup": 1.0,
+        "relation_dedup": 1.0,
+        "entity_grounding": 0.9090909090909091,
+        "relation_grounding": 0.2727272727272727,
+        "relation_correctness": 0.9090909090909091,
+        "relation_coverage": 1.0,
+        "total_score": 0.8863636363636365
       }
     },
     {
@@ -860,8 +885,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.08333333333333333,
-        "total_score": 0.5291666666666667
+        "relation_coverage": 1.0,
+        "total_score": 0.6666666666666667
       }
     },
     {
@@ -903,8 +928,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
         "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.2857142857142857,
-        "total_score": 0.7095238095238094
+        "relation_coverage": 1.0,
+        "total_score": 0.8166666666666667
       }
     },
     {
@@ -957,8 +982,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.6166666666666667
+        "relation_coverage": 1.0,
+        "total_score": 0.6666666666666667
       }
     },
     {
@@ -1009,8 +1034,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.6,
-        "relation_coverage": 0.5,
-        "total_score": 0.6849999999999999
+        "relation_coverage": 1.0,
+        "total_score": 0.76
       }
     },
     {
@@ -1104,8 +1129,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.7333333333333333
+        "relation_coverage": 1.0,
+        "total_score": 0.7833333333333333
       }
     },
     {
@@ -1149,7 +1174,7 @@
     },
     {
       "text": "In statistics, multinomial logistic regression is a classification method that generalizes logistic regression to multiclass classification, i.e. with more than two possible discrete outcomes.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"multinomial logistic regression\",\n        \"classification\",\n        \"logistic regression\",\n        \"multiclass classification\",\n        \"discrete outcomes\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"is a\",\n            \"tail\": \"classification method\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"logistic regression\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"multiclass classification\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"multiclass classification\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"multiclass classification\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"discrete outcomes\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"multinomial logistic regression\",\n        \"classification\",\n        \"logistic regression\",\n        \"multiclass classification\",\n        \"discrete outcomes\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"is a\",\n            \"tail\": \"classification method\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"logistic regression\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"multiclass classification\"\n        },\n        {\n            \"head\": \"multinomial logistic regression\",\n            \"relation\": \"generalizes\",\n            \"tail\": \"more than two possible discrete outcomes\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "multinomial logistic regression",
@@ -1177,29 +1202,19 @@
           {
             "head": "multinomial logistic regression",
             "relation": "generalizes",
-            "tail": "multiclass classification"
-          },
-          {
-            "head": "multinomial logistic regression",
-            "relation": "generalizes",
-            "tail": "multiclass classification"
-          },
-          {
-            "head": "multinomial logistic regression",
-            "relation": "generalizes",
-            "tail": "discrete outcomes"
+            "tail": "more than two possible discrete outcomes"
           }
         ]
       },
       "reward": {
         "structure": 1.0,
         "entity_dedup": 1.0,
-        "relation_dedup": 0.6666666666666666,
+        "relation_dedup": 1.0,
         "entity_grounding": 1.0,
-        "relation_grounding": 0.8333333333333334,
-        "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.5,
-        "total_score": 0.6416666666666667
+        "relation_grounding": 0.5,
+        "relation_correctness": 0.5,
+        "relation_coverage": 1.0,
+        "total_score": 0.775
       }
     },
     {
@@ -1266,8 +1281,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.2,
-        "relation_coverage": 0.14285714285714285,
-        "total_score": 0.5914285714285714
+        "relation_coverage": 1.0,
+        "total_score": 0.72
       }
     },
     {
@@ -1321,8 +1336,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.2,
         "relation_correctness": 0.2,
-        "relation_coverage": 0.1111111111111111,
-        "total_score": 0.5066666666666667
+        "relation_coverage": 1.0,
+        "total_score": 0.64
       }
     },
     {
@@ -1377,13 +1392,13 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.2,
-        "total_score": 0.6466666666666667
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.6666666666666667
       }
     },
     {
       "text": "It received good notices and was nominated for the National Book Award in March 1962, though Walker Percy's The Moviegoer won.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"It\",\n        \"received\",\n        \"good notices\",\n        \"National Book Award\",\n        \"March 1962\",\n        \"Walker Percy's The Moviegoer\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"It\",\n            \"relation\": \"was nominated for\",\n            \"tail\": \"National Book Award\"\n        },\n        {\n            \"head\": \"It\",\n            \"relation\": \"won\",\n            \"tail\": \"Walker Percy's The Moviegoer\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"It\",\n        \"received\",\n        \"good notices\",\n        \"National Book Award\",\n        \"March 1962\",\n        \"Walker Percy\",\n        \"The Moviegoer\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"It\",\n            \"relation\": \"was nominated for\",\n            \"tail\": \"National Book Award\"\n        },\n        {\n            \"head\": \"It\",\n            \"relation\": \"won\",\n            \"tail\": \"Walker Percy's The Moviegoer\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "It",
@@ -1391,7 +1406,8 @@
           "good notices",
           "National Book Award",
           "March 1962",
-          "Walker Percy's The Moviegoer"
+          "Walker Percy",
+          "The Moviegoer"
         ],
         "relations": [
           {
@@ -1411,10 +1427,10 @@
         "entity_dedup": 1.0,
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
-        "relation_grounding": 1.0,
+        "relation_grounding": 0.5,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.2,
-        "total_score": 0.7050000000000001
+        "relation_coverage": 0.5,
+        "total_score": 0.7
       }
     },
     {
@@ -1464,8 +1480,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 1.0,
-        "total_score": 1.0
+        "relation_coverage": 0.7142857142857143,
+        "total_score": 0.9571428571428571
       }
     },
     {
@@ -1498,13 +1514,13 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.625
+        "relation_coverage": 1.0,
+        "total_score": 0.725
       }
     },
     {
       "text": "His later novels included fix-ups such as The Beast (also known as Moonbeast) (1963), Rogue Ship (1965), Quest for the Future (1970) and Supermind (1977).",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"His later novels\",\n        \"fix-ups\",\n        \"The Beast\",\n        \"Moonbeast\",\n        \"1963\",\n        \"Rogue Ship\",\n        \"1965\",\n        \"Quest for the Future\",\n        \"1970\",\n        \"Supermind\",\n        \"1977\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"His later novels\",\n            \"relation\": \"included\",\n            \"tail\": \"fix-ups\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"The Beast\"\n        },\n        {\n            \"head\": \"The Beast\",\n            \"relation\": \"also known as\",\n            \"tail\": \"Moonbeast\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"included\",\n            \"tail\": \"Rogue Ship\"\n        },\n        {\n            \"head\": \"Rogue Ship\",\n            \"relation\": \"included\",\n            \"tail\": \"1965\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"included\",\n            \"tail\": \"Quest for the Future\"\n        },\n        {\n            \"head\": \"Quest for the Future\",\n            \"relation\": \"included\",\n            \"tail\": \"1970\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"included\",\n            \"tail\": \"Supermind\"\n        },\n        {\n            \"head\": \"Supermind\",\n            \"relation\": \"included\",\n            \"tail\": \"1977\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"His later novels\",\n        \"fix-ups\",\n        \"The Beast\",\n        \"Moonbeast\",\n        \"1963\",\n        \"Rogue Ship\",\n        \"1965\",\n        \"Quest for the Future\",\n        \"1970\",\n        \"Supermind\",\n        \"1977\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"His later novels\",\n            \"relation\": \"included\",\n            \"tail\": \"fix-ups\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"The Beast\"\n        },\n        {\n            \"head\": \"The Beast\",\n            \"relation\": \"also known as\",\n            \"tail\": \"Moonbeast\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"Rogue Ship\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"Quest for the Future\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"Supermind\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"1963\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"1965\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"1970\"\n        },\n        {\n            \"head\": \"fix-ups\",\n            \"relation\": \"such as\",\n            \"tail\": \"1977\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "His later novels",
@@ -1537,32 +1553,37 @@
           },
           {
             "head": "fix-ups",
-            "relation": "included",
+            "relation": "such as",
             "tail": "Rogue Ship"
           },
           {
-            "head": "Rogue Ship",
-            "relation": "included",
+            "head": "fix-ups",
+            "relation": "such as",
+            "tail": "Quest for the Future"
+          },
+          {
+            "head": "fix-ups",
+            "relation": "such as",
+            "tail": "Supermind"
+          },
+          {
+            "head": "fix-ups",
+            "relation": "such as",
+            "tail": "1963"
+          },
+          {
+            "head": "fix-ups",
+            "relation": "such as",
             "tail": "1965"
           },
           {
             "head": "fix-ups",
-            "relation": "included",
-            "tail": "Quest for the Future"
-          },
-          {
-            "head": "Quest for the Future",
-            "relation": "included",
+            "relation": "such as",
             "tail": "1970"
           },
           {
             "head": "fix-ups",
-            "relation": "included",
-            "tail": "Supermind"
-          },
-          {
-            "head": "Supermind",
-            "relation": "included",
+            "relation": "such as",
             "tail": "1977"
           }
         ]
@@ -1573,9 +1594,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.8888888888888888,
-        "relation_coverage": 0.8,
-        "total_score": 0.9311111111111111
+        "relation_correctness": 0.5,
+        "relation_coverage": 1.0,
+        "total_score": 0.8250000000000001
       }
     },
     {
@@ -1637,8 +1658,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5714285714285714,
         "relation_correctness": 0.5714285714285714,
-        "relation_coverage": 0.5714285714285714,
-        "total_score": 0.7428571428571429
+        "relation_coverage": 1.0,
+        "total_score": 0.8071428571428572
       }
     },
     {
@@ -1775,8 +1796,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
         "relation_correctness": 0.8333333333333334,
-        "relation_coverage": 0.8333333333333334,
-        "total_score": 0.8500000000000001
+        "relation_coverage": 1.0,
+        "total_score": 0.8750000000000001
       }
     },
     {
@@ -1860,8 +1881,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.7,
-        "relation_coverage": 0.5,
-        "total_score": 0.8033333333333333
+        "relation_coverage": 1.0,
+        "total_score": 0.8783333333333334
       }
     },
     {
@@ -1889,8 +1910,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.775
+        "relation_coverage": 1.0,
+        "total_score": 0.875
       }
     },
     {
@@ -1940,7 +1961,7 @@
     },
     {
       "text": "Arthur Schwartz and Howard Dietz first tried, and then Richard Rodgers and Oscar Hammerstein II attempted, but gave up and Hammerstein told Lerner, Pygmalion had no subplot.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Arthur Schwartz\",\n        \"Howard Dietz\",\n        \"Richard Rodgers\",\n        \"Oscar Hammerstein II\",\n        \"Lerner\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Arthur Schwartz\",\n            \"relation\": \"and\",\n            \"tail\": \"Howard Dietz\"\n        },\n        {\n            \"head\": \"Howard Dietz\",\n            \"relation\": \"and\",\n            \"tail\": \"Richard Rodgers\"\n        },\n        {\n            \"head\": \"Richard Rodgers\",\n            \"relation\": \"and\",\n            \"tail\": \"Oscar Hammerstein II\"\n        },\n        {\n            \"head\": \"Arthur Schwartz\",\n            \"relation\": \"and\",\n            \"tail\": \"Oscar Hammerstein II\"\n        },\n        {\n            \"head\": \"Oscar Hammerstein II\",\n            \"relation\": \"told\",\n            \"tail\": \"Lerner\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Arthur Schwartz\",\n        \"Howard Dietz\",\n        \"Richard Rodgers\",\n        \"Oscar Hammerstein II\",\n        \"Lerner\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Arthur Schwartz\",\n            \"relation\": \"and\",\n            \"tail\": \"Howard Dietz\"\n        },\n        {\n            \"head\": \"Howard Dietz\",\n            \"relation\": \"and\",\n            \"tail\": \"Richard Rodgers\"\n        },\n        {\n            \"head\": \"Richard Rodgers\",\n            \"relation\": \"and\",\n            \"tail\": \"Oscar Hammerstein II\"\n        },\n        {\n            \"head\": \"Oscar Hammerstein II\",\n            \"relation\": \"told\",\n            \"tail\": \"Lerner\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "Arthur Schwartz",
@@ -1966,11 +1987,6 @@
             "tail": "Oscar Hammerstein II"
           },
           {
-            "head": "Arthur Schwartz",
-            "relation": "and",
-            "tail": "Oscar Hammerstein II"
-          },
-          {
             "head": "Oscar Hammerstein II",
             "relation": "told",
             "tail": "Lerner"
@@ -1983,9 +1999,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.2,
-        "relation_coverage": 0.25,
-        "total_score": 0.6074999999999999
+        "relation_correctness": 0.25,
+        "relation_coverage": 1.0,
+        "total_score": 0.7375
       }
     },
     {
@@ -2040,8 +2056,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.6,
-        "total_score": 0.8733333333333333
+        "relation_coverage": 1.0,
+        "total_score": 0.9333333333333333
       }
     },
     {
@@ -2096,8 +2112,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.16666666666666666,
         "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.2,
-        "total_score": 0.505
+        "relation_coverage": 0.25,
+        "total_score": 0.5125000000000001
       }
     },
     {
@@ -2152,8 +2168,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.4,
-        "total_score": 0.6766666666666667
+        "relation_coverage": 0.6666666666666666,
+        "total_score": 0.7166666666666667
       }
     },
     {
@@ -2274,8 +2290,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.8571428571428571,
-        "relation_coverage": 0.8571428571428571,
-        "total_score": 0.8285714285714285
+        "relation_coverage": 0.75,
+        "total_score": 0.8125
       }
     },
     {
@@ -2356,8 +2372,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.9090909090909091,
-        "total_score": 0.9863636363636363
+        "relation_coverage": 1.0,
+        "total_score": 1.0
       }
     },
     {
@@ -2447,16 +2463,17 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_coverage": 1.0,
+        "total_score": 0.65
       }
     },
     {
       "text": "A minute later, Bitar produced a good double save, first from Kazuyoshi Miura's header and then blocked a Takagi follow-up shot.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Bitar\",\n        \"Kazuyoshi Miura\",\n        \"Takagi\",\n        \"header\",\n        \"follow-up shot\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"produced\",\n            \"tail\": \"a good double save\"\n        },\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"blocked\",\n            \"tail\": \"a Takagi follow-up shot\"\n        },\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"blocked\",\n            \"tail\": \"from Kazuyoshi Miura's header\"\n        },\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"blocked\",\n            \"tail\": \"from Takagi's shot\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Bitar\",\n        \"good double save\",\n        \"Kazuyoshi Miura\",\n        \"Takagi\",\n        \"header\",\n        \"follow-up shot\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"produced\",\n            \"tail\": \"a good double save\"\n        },\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"blocked\",\n            \"tail\": \"a Takagi follow-up shot\"\n        },\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"blocked\",\n            \"tail\": \"from a Kazuyoshi Miura's header\"\n        },\n        {\n            \"head\": \"Bitar\",\n            \"relation\": \"blocked\",\n            \"tail\": \"from a Takagi follow-up shot\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "Bitar",
+          "good double save",
           "Kazuyoshi Miura",
           "Takagi",
           "header",
@@ -2476,12 +2493,12 @@
           {
             "head": "Bitar",
             "relation": "blocked",
-            "tail": "from Kazuyoshi Miura's header"
+            "tail": "from a Kazuyoshi Miura's header"
           },
           {
             "head": "Bitar",
             "relation": "blocked",
-            "tail": "from Takagi's shot"
+            "tail": "from a Takagi follow-up shot"
           }
         ]
       },
@@ -2492,21 +2509,19 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.75,
-        "relation_coverage": 0.75,
-        "total_score": 0.7749999999999999
+        "relation_coverage": 1.0,
+        "total_score": 0.8125
       }
     },
     {
       "text": "Takuya Takagi headed the winner in the 88th minute of the group C game after goalkeeper Salem Bitar spoiled a mistake-free display by allowing the ball to slip under his body.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Takuya Takagi\",\n        \"group C game\",\n        \"goalkeeper Salem Bitar\",\n        \"missed a mistake\",\n        \"slip\",\n        \"body\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Takuya Takagi\",\n            \"relation\": \"headed\",\n            \"tail\": \"the winner in the 88th minute of the group C game\"\n        },\n        {\n            \"head\": \"Takuya Takagi\",\n            \"relation\": \"after\",\n            \"tail\": \"goalkeeper Salem Bitar\"\n        },\n        {\n            \"head\": \"Takuya Takagi\",\n            \"relation\": \"spoiled\",\n            \"tail\": \"a mistake-free display\"\n        },\n        {\n            \"head\": \"Takuya Takagi\",\n            \"relation\": \"allowing\",\n            \"tail\": \"the ball to slip under his body\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"Takuya Takagi\",\n        \"group C game\",\n        \"goalkeeper Salem Bitar\",\n        \"missed a mistake-free display\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"Takuya Takagi\",\n            \"relation\": \"headed\",\n            \"tail\": \"the winner in the 88th minute of the group C game\"\n        },\n        {\n            \"head\": \"goalkeeper Salem Bitar\",\n            \"relation\": \"spoiled\",\n            \"tail\": \"a mistake-free display\"\n        },\n        {\n            \"head\": \"Takuya Takagi\",\n            \"relation\": \"allowed\",\n            \"tail\": \"the ball to slip under his body\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "Takuya Takagi",
           "group C game",
           "goalkeeper Salem Bitar",
-          "missed a mistake",
-          "slip",
-          "body"
+          "missed a mistake-free display"
         ],
         "relations": [
           {
@@ -2515,18 +2530,13 @@
             "tail": "the winner in the 88th minute of the group C game"
           },
           {
-            "head": "Takuya Takagi",
-            "relation": "after",
-            "tail": "goalkeeper Salem Bitar"
-          },
-          {
-            "head": "Takuya Takagi",
+            "head": "goalkeeper Salem Bitar",
             "relation": "spoiled",
             "tail": "a mistake-free display"
           },
           {
             "head": "Takuya Takagi",
-            "relation": "allowing",
+            "relation": "allowed",
             "tail": "the ball to slip under his body"
           }
         ]
@@ -2535,11 +2545,11 @@
         "structure": 1.0,
         "entity_dedup": 1.0,
         "relation_dedup": 1.0,
-        "entity_grounding": 0.8333333333333334,
-        "relation_grounding": 0.25,
-        "relation_correctness": 0.25,
-        "relation_coverage": 0.2,
-        "total_score": 0.5258333333333335
+        "entity_grounding": 0.75,
+        "relation_grounding": 0.0,
+        "relation_correctness": 0.3333333333333333,
+        "relation_coverage": 1.0,
+        "total_score": 0.6416666666666667
       }
     },
     {
@@ -2700,13 +2710,13 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.5714285714285714,
-        "relation_coverage": 0.5714285714285714,
-        "total_score": 0.6857142857142857
+        "relation_coverage": 0.5,
+        "total_score": 0.6749999999999999
       }
     },
     {
       "text": "She was a candidate for the McGillicuddy Serious Party in the 1993 New Zealand general election, for the Aotearoa Legalise Cannabis Party in the 1996 New Zealand general election and for McGillicuddy Serious again in the 1999 New Zealand general election.",
-      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"She\",\n        \"McGillicuddy Serious Party\",\n        \"1993 New Zealand general election\",\n        \"Aotearoa Legalise Cannabis Party\",\n        \"1996 New Zealand general election\",\n        \"McGillicuddy Serious\",\n        \"1999 New Zealand general election\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious Party\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"Aotearoa Legalise Cannabis Party\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious Party\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious Party\"\n        }\n    ]\n}\n```\n",
+      "predicted_raw": "```json\n{\n    \"entities\": [\n        \"She\",\n        \"McGillicuddy Serious Party\",\n        \"1993 New Zealand general election\",\n        \"Aotearoa Legalise Cannabis Party\",\n        \"1996 New Zealand general election\",\n        \"McGillicuddy Serious\",\n        \"1999 New Zealand general election\"\n    ],\n    \"relations\": [\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious Party\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"Aotearoa Legalise Cannabis Party\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious Party\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious\"\n        },\n        {\n            \"head\": \"She\",\n            \"relation\": \"was a candidate for\",\n            \"tail\": \"McGillicuddy Serious Party\"\n        }\n    ]\n}\n```\n",
       "predicted_parsed": {
         "entities": [
           "She",
@@ -2746,6 +2756,11 @@
           {
             "head": "She",
             "relation": "was a candidate for",
+            "tail": "McGillicuddy Serious"
+          },
+          {
+            "head": "She",
+            "relation": "was a candidate for",
             "tail": "McGillicuddy Serious Party"
           }
         ]
@@ -2753,12 +2768,12 @@
       "reward": {
         "structure": 1.0,
         "entity_dedup": 1.0,
-        "relation_dedup": 0.5,
+        "relation_dedup": 0.42857142857142855,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.5,
-        "total_score": 0.8749999999999999
+        "relation_coverage": 1.0,
+        "total_score": 0.9428571428571428
       }
     },
     {
@@ -2829,8 +2844,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
         "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.16666666666666666,
-        "total_score": 0.55
+        "relation_coverage": 0.25,
+        "total_score": 0.5625
       }
     },
     {
@@ -2925,8 +2940,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.75,
-        "relation_coverage": 0.75,
-        "total_score": 0.7749999999999999
+        "relation_coverage": 1.0,
+        "total_score": 0.8125
       }
     },
     {
@@ -2975,8 +2990,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.8,
         "relation_correctness": 0.6,
-        "relation_coverage": 0.75,
-        "total_score": 0.8025
+        "relation_coverage": 0.5,
+        "total_score": 0.765
       }
     },
     {
@@ -3169,8 +3184,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.25,
-        "relation_coverage": 0.2,
-        "total_score": 0.5675
+        "relation_coverage": 0.25,
+        "total_score": 0.575
       }
     },
     {
@@ -3300,8 +3315,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.2857142857142857,
-        "total_score": 0.6761904761904761
+        "relation_coverage": 1.0,
+        "total_score": 0.7833333333333333
       }
     },
     {
@@ -3413,8 +3428,8 @@
         "entity_grounding": 0.9,
         "relation_grounding": 0.0,
         "relation_correctness": 0.2857142857142857,
-        "relation_coverage": 0.2222222222222222,
-        "total_score": 0.5233333333333334
+        "relation_coverage": 1.0,
+        "total_score": 0.64
       }
     },
     {
@@ -3456,8 +3471,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.2857142857142857,
-        "total_score": 0.6761904761904761
+        "relation_coverage": 1.0,
+        "total_score": 0.7833333333333333
       }
     },
     {
