@@ -19,7 +19,7 @@ class HFExtractor(Extractor):
     tokenizer: object
     content_as_list: bool
     prompt_variant: PromptVariant
-    max_new_tokens: int = 512
+    max_new_tokens: int = 1024
 
     def extract_batch(self, texts: list[str]) -> list[ExtractionResult]:
         prompts = [

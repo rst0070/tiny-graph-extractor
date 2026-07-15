@@ -45,7 +45,7 @@ class DeBERTaNLIScorer(NLIScorer):
             .eval()
         )
 
-    def score(self, premise: str, hypothesis: str) -> float:
+    def score_yes_no(self, premise: str, hypothesis: str) -> tuple[float, float]:
         prompt = self._INSTRUCTION_TEMPLATE.format(text_a=premise, text_b=hypothesis)
         inputs = self._tokenizer(
             prompt,
@@ -55,8 +55,12 @@ class DeBERTaNLIScorer(NLIScorer):
 
         with torch.no_grad():
             logits = self._model(**inputs).logits
-        # Index 1 == "Yes" == consistent. Index 0 would give the opposite score.
-        return torch.softmax(logits, dim=-1)[0, 1].item()
+        probs = torch.softmax(logits, dim=-1)
+        # Index 1 == "Yes" == consistent, index 0 == "No" == inconsistent.
+        return probs[0, 1].item(), probs[0, 0].item()
+
+    def score(self, premise: str, hypothesis: str) -> float:
+        return self.score_yes_no(premise, hypothesis)[0]
 
 
 def verbalize_triplet(t: Triplet) -> str:

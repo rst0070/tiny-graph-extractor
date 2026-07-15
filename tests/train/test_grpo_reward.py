@@ -10,8 +10,11 @@ class FakeNLIScorer(NLIScorer):
     def __init__(self, default: float = 1.0):
         self._default = default
 
+    def score_yes_no(self, premise: str, hypothesis: str) -> tuple[float, float]:
+        return self._default, 1.0 - self._default
+
     def score(self, premise: str, hypothesis: str) -> float:
-        return self._default
+        return self.score_yes_no(premise, hypothesis)[0]
 
 
 def _pred() -> Graph:
