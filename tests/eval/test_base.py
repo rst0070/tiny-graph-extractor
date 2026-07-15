@@ -32,9 +32,12 @@ class FakeNLIScorer(NLIScorer):
         self._default = default
         self.calls: list[tuple[str, str]] = []
 
-    def score(self, premise: str, hypothesis: str) -> float:
+    def score_yes_no(self, premise: str, hypothesis: str) -> tuple[float, float]:
         self.calls.append((premise, hypothesis))
-        return self._default
+        return self._default, 1.0 - self._default
+
+    def score(self, premise: str, hypothesis: str) -> float:
+        return self.score_yes_no(premise, hypothesis)[0]
 
 
 def test_run_inference_batches_and_preserves_order():

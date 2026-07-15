@@ -13,9 +13,9 @@ class NLIScorer(ABC):
         as 1 - yes, so a multi-label or miscalibrated head stays visible.
         """
 
+    @abstractmethod
     def score(self, premise: str, hypothesis: str) -> float:
         """Consistency score: the yes-class probability."""
-        return self.score_yes_no(premise, hypothesis)[0]
 
 
 @dataclass(frozen=True, slots=True)

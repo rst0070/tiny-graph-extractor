@@ -24,9 +24,13 @@ class FakeNLIScorer(NLIScorer):
         self._default = default
         self.calls: list[tuple[str, str]] = []
 
-    def score(self, premise: str, hypothesis: str) -> float:
+    def score_yes_no(self, premise: str, hypothesis: str) -> tuple[float, float]:
         self.calls.append((premise, hypothesis))
-        return self._scores.get((premise, hypothesis), self._default)
+        yes = self._scores.get((premise, hypothesis), self._default)
+        return yes, 1.0 - yes
+
+    def score(self, premise: str, hypothesis: str) -> float:
+        return self.score_yes_no(premise, hypothesis)[0]
 
 
 # --- r_structure ---
