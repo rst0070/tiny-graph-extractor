@@ -34,12 +34,13 @@ eval-0.8-schema-examples:
 	  -m script.run_evaluation \
 	  --predictions outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.jsonl \
 	  --method pretrained:Qwen3.5-0.8B:schema_examples:testset \
-	  --output outputs/eval/qwen3.5-0.8b-pretrained-schema-examples-testset.json
+	  --gold-file data/testset.json \
+	  --output data/result/schema-examples_qwen3.5-0.8b-pretrained.json
 
 ADAPTER_ROOT ?= outputs/qwen3.5-0.8b-grpo
 CONFIG_VERSION ?= 1
 ADAPTER_STEP ?= step_2000
-PROMPT_VARIANT ?= schema
+PROMPT_VARIANT ?= schema_examples
 eval-grpo:
 	python \
 	  -m script.run_inference \
