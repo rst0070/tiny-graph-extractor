@@ -2,7 +2,6 @@
   "method": "finetuned:grpo:schema:testset",
   "n_examples": 75,
   "n_parse_failures": 4,
-  "mean_reward": 0.617356318681319,
   "component_means": {
     "structure": 0.9851045667947076,
     "entity_dedup": 0.9978202548625085,
@@ -10,7 +9,7 @@
     "entity_grounding": 0.9937187225919618,
     "relation_grounding": 0.833199195171026,
     "relation_correctness": 0.4869466800804829,
-    "relation_coverage": 0.3956763893383612
+    "relation_coverage": 0.6115638274088977
   },
   "items": [
     {
@@ -112,8 +111,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.6,
         "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.84
+        "relation_coverage": 1.0,
+        "total_score": 0.89
       }
     },
     {
@@ -253,8 +252,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 1.0,
-        "total_score": 1.0
+        "relation_coverage": 0.75,
+        "total_score": 0.9624999999999999
       }
     },
     {
@@ -305,8 +304,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.8,
         "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.86
+        "relation_coverage": 1.0,
+        "total_score": 0.91
       }
     },
     {
@@ -415,8 +414,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.88
+        "relation_coverage": 0.8,
+        "total_score": 0.9
       }
     },
     {
@@ -482,8 +481,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.4,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.6900000000000001
+        "relation_coverage": 0.5,
+        "total_score": 0.715
       }
     },
     {
@@ -518,8 +517,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_coverage": 1.0,
+        "total_score": 0.65
       }
     },
     {
@@ -558,8 +557,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.25,
-        "total_score": 0.6541666666666667
+        "relation_coverage": 1.0,
+        "total_score": 0.7666666666666667
       }
     },
     {
@@ -656,8 +655,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.75,
-        "total_score": 0.8625
+        "relation_coverage": 1.0,
+        "total_score": 0.9
       }
     },
     {
@@ -759,8 +758,8 @@
         "entity_grounding": 0.9230769230769231,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.9423076923076923
+        "relation_coverage": 1.0,
+        "total_score": 0.9923076923076923
       }
     },
     {
@@ -821,8 +820,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
         "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.36363636363636365,
-        "total_score": 0.7462121212121212
+        "relation_coverage": 1.0,
+        "total_score": 0.8416666666666667
       }
     },
     {
@@ -865,8 +864,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.375,
-        "total_score": 0.8729166666666667
+        "relation_coverage": 1.0,
+        "total_score": 0.9666666666666667
       }
     },
     {
@@ -905,8 +904,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.25,
-        "total_score": 0.6541666666666667
+        "relation_coverage": 1.0,
+        "total_score": 0.7666666666666667
       }
     },
     {
@@ -1103,8 +1102,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.5,
-        "total_score": 0.75
+        "relation_coverage": 1.0,
+        "total_score": 0.8250000000000001
       }
     },
     {
@@ -1157,8 +1156,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.4,
         "relation_correctness": 0.4,
-        "relation_coverage": 0.25,
-        "total_score": 0.6175
+        "relation_coverage": 1.0,
+        "total_score": 0.7300000000000001
       }
     },
     {
@@ -1215,8 +1214,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.2857142857142857,
-        "total_score": 0.6595238095238095
+        "relation_coverage": 1.0,
+        "total_score": 0.7666666666666667
       }
     },
     {
@@ -1270,8 +1269,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.5,
-        "total_score": 0.6416666666666666
+        "relation_coverage": 1.0,
+        "total_score": 0.7166666666666667
       }
     },
     {
@@ -1321,8 +1320,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.4,
-        "relation_coverage": 0.4,
-        "total_score": 0.7
+        "relation_coverage": 1.0,
+        "total_score": 0.79
       }
     },
     {
@@ -1378,8 +1377,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.8333333333333334,
-        "relation_coverage": 0.8333333333333334,
-        "total_score": 0.8999999999999999
+        "relation_coverage": 1.0,
+        "total_score": 0.9249999999999999
       }
     },
     {
@@ -1579,8 +1578,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.6,
-        "total_score": 0.8233333333333333
+        "relation_coverage": 1.0,
+        "total_score": 0.8833333333333333
       }
     },
     {
@@ -1636,8 +1635,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.5,
-        "total_score": 0.7
+        "relation_coverage": 1.0,
+        "total_score": 0.775
       }
     },
     {
@@ -1681,8 +1680,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.25,
-        "relation_coverage": 0.25,
-        "total_score": 0.625
+        "relation_coverage": 0.3333333333333333,
+        "total_score": 0.6375000000000001
       }
     },
     {
@@ -1738,8 +1737,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.6666666666666667
+        "relation_coverage": 0.4,
+        "total_score": 0.6766666666666667
       }
     },
     {
@@ -1785,8 +1784,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.7250000000000001
+        "relation_coverage": 0.4,
+        "total_score": 0.7350000000000001
       }
     },
     {
@@ -1847,8 +1846,8 @@
         "entity_grounding": 0.9166666666666666,
         "relation_grounding": 1.0,
         "relation_correctness": 0.8333333333333334,
-        "relation_coverage": 0.45454545454545453,
-        "total_score": 0.8515151515151516
+        "relation_coverage": 1.0,
+        "total_score": 0.9333333333333335
       }
     },
     {
@@ -1926,8 +1925,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.25,
-        "relation_coverage": 0.2,
-        "total_score": 0.5675
+        "relation_coverage": 0.5,
+        "total_score": 0.6124999999999999
       }
     },
     {
@@ -2121,8 +2120,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.6,
-        "relation_coverage": 0.6,
-        "total_score": 0.7999999999999999
+        "relation_coverage": 1.0,
+        "total_score": 0.86
       }
     },
     {
@@ -2264,8 +2263,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.4,
-        "relation_coverage": 0.2857142857142857,
-        "total_score": 0.6228571428571429
+        "relation_coverage": 0.2222222222222222,
+        "total_score": 0.6133333333333334
       }
     },
     {
@@ -2405,8 +2404,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.9090909090909091,
-        "total_score": 0.9863636363636363
+        "relation_coverage": 1.0,
+        "total_score": 1.0
       }
     },
     {
@@ -2501,8 +2500,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.2857142857142857,
-        "relation_coverage": 0.15384615384615385,
-        "total_score": 0.615934065934066
+        "relation_coverage": 1.0,
+        "total_score": 0.7428571428571429
       }
     },
     {
@@ -2541,8 +2540,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.75,
-        "total_score": 0.9624999999999999
+        "relation_coverage": 1.0,
+        "total_score": 1.0
       }
     },
     {
@@ -2598,8 +2597,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
         "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.6000000000000001
+        "relation_coverage": 1.0,
+        "total_score": 0.7000000000000001
       }
     },
     {
@@ -2633,8 +2632,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.25,
-        "total_score": 0.6625
+        "relation_coverage": 1.0,
+        "total_score": 0.775
       }
     },
     {
@@ -2689,8 +2688,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.8333333333333334,
         "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.2,
-        "total_score": 0.5716666666666668
+        "relation_coverage": 0.5,
+        "total_score": 0.6166666666666667
       }
     },
     {
@@ -2726,8 +2725,8 @@
         "entity_grounding": 0.8571428571428571,
         "relation_grounding": 1.0,
         "relation_correctness": 0.5,
-        "relation_coverage": 0.16666666666666666,
-        "total_score": 0.6857142857142858
+        "relation_coverage": 1.0,
+        "total_score": 0.8107142857142858
       }
     },
     {
@@ -2845,8 +2844,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.8333333333333334,
-        "total_score": 0.9464285714285714
+        "relation_coverage": 1.0,
+        "total_score": 0.9714285714285714
       }
     },
     {
@@ -2965,8 +2964,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
         "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.16666666666666666,
-        "total_score": 0.5833333333333334
+        "relation_coverage": 0.25,
+        "total_score": 0.5958333333333333
       }
     },
     {
@@ -3051,8 +3050,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
         "relation_correctness": 1.0,
-        "relation_coverage": 0.5,
-        "total_score": 0.825
+        "relation_coverage": 1.0,
+        "total_score": 0.9
       }
     },
     {
@@ -3272,8 +3271,8 @@
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
         "relation_correctness": 0.75,
-        "relation_coverage": 0.75,
-        "total_score": 0.825
+        "relation_coverage": 1.0,
+        "total_score": 0.8624999999999999
       }
     },
     {
