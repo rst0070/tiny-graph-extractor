@@ -1,5 +1,8 @@
 install:
-	pip install -r requirements.txt
+	pip install ".[train]"
+
+install-test:
+	pip install --extra-index-url https://download.pytorch.org/whl/cpu ".[test]"
 
 train-grpo:
 	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.2.yaml
