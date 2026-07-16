@@ -1,8 +1,8 @@
 FROM nvcr.io/nvidia/pytorch:26.03-py3
 
 RUN apt-get update
-COPY ./requirements.txt /app/requirements.txt
-RUN pip install -r /app/requirements.txt
+WORKDIR /app
+COPY ./pyproject.toml /app/pyproject.toml
+RUN pip install ".[train]"
 
 COPY ./ /app/
-WORKDIR /app

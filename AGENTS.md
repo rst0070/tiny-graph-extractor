@@ -39,7 +39,15 @@ which tiers were exercised.
 
 ## Dev loop
 
-- `make install` -- install dependencies.
+Dependencies are declared in `pyproject.toml` and installed with plain pip
+via optional-dependency groups, split by use case: **core** (shared runtime
+libs for inference/eval), **train** (GPU training stack: unsloth + wandb),
+and **test** (CPU torch + pytest).
+
+- `make install` -- install core + training deps (`pip install ".[train]"`).
+- `make install-test` -- install core + test deps with the CPU torch wheel
+  (`pip install --extra-index-url https://download.pytorch.org/whl/cpu ".[test]"`);
+  this mirrors what CI runs.
 - `make test` -- run the test suite.
 - `pre-commit run --all-files` (ruff + ruff-format, see
   `.pre-commit-config.yaml`) -- required before pushing; CI enforces it.
