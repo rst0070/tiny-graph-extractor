@@ -10,7 +10,6 @@ from src.reward.reward import (
     r_relation_dedup,
     r_relation_grounding,
     r_structure,
-    ramp_score,
     verbalize_triplet,
 )
 from src.reward.type import NLIScorer, RewardWeights
@@ -182,22 +181,7 @@ def test_relation_grounding_vacuous_on_empty_relations():
     assert r_relation_grounding(Graph(entities=["A"], relations=[])) == 1.0
 
 
-# --- ramp_score ---
-
-
-def test_ramp_score_is_exactly_zero_and_one_at_the_edges():
-    w = RewardWeights(accept_ramp_lo=0.15, accept_ramp_hi=0.5)
-    assert ramp_score(0.0, w) == 0.0
-    assert ramp_score(0.15, w) == 0.0
-    assert ramp_score(0.5, w) == 1.0
-    assert ramp_score(0.97, w) == 1.0
-
-
-def test_ramp_score_is_linear_between_the_edges():
-    w = RewardWeights(accept_ramp_lo=0.2, accept_ramp_hi=0.6)
-    assert ramp_score(0.3, w) == pytest.approx(0.25)
-    assert ramp_score(0.4, w) == pytest.approx(0.5)
-    assert ramp_score(0.5, w) == pytest.approx(0.75)
+# --- RewardWeights ramp edges ---
 
 
 def test_ramp_edges_must_be_strictly_ordered():

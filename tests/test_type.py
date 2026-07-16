@@ -1,3 +1,5 @@
+import pytest
+
 from src.type import Graph, Triplet
 from src.util import extract_json
 
@@ -10,6 +12,14 @@ def test_triplet_is_value_equal_and_hashable():
     assert a == b
     s = {a, b, c}
     assert len(s) == 2
+
+
+def test_triplet_confidence_score_returns_value_or_raises_when_unscored():
+    scored = Triplet(head="A", relation="r", tail="B", confidence=0.9)
+    assert scored.confidence_score == 0.9
+
+    with pytest.raises(ValueError, match="confidence"):
+        _ = Triplet(head="A", relation="r", tail="B").confidence_score
 
 
 def test_triplet_confidence_is_excluded_from_equality_and_hash():

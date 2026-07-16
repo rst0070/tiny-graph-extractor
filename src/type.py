@@ -15,6 +15,16 @@ class Triplet:
     # F1 and dedup. Never serialized.
     confidence: float | None = field(default=None, compare=False)
 
+    @property
+    def confidence_score(self) -> float:
+        """Confidence with the unscored case rejected: None means the scoring
+        pass was skipped -- a programming error, not a zero score."""
+        if self.confidence is None:
+            raise ValueError(
+                f"relation has no confidence: {self.head} -- {self.relation} -> {self.tail}"
+            )
+        return self.confidence
+
 
 @dataclass(slots=True)
 class Graph:

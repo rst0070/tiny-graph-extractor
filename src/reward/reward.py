@@ -10,6 +10,7 @@ from transformers import (
 
 from src.reward.type import NLIScorer, RewardScore, RewardWeights
 from src.type import Graph, Triplet
+from src.util import ramp
 
 
 class DeBERTaNLIScorer(NLIScorer):
@@ -68,17 +69,6 @@ class DeBERTaNLIScorer(NLIScorer):
 
 def verbalize_triplet(t: Triplet) -> str:
     return f"{t.head} {t.relation} {t.tail}"
-
-
-def ramp_score(s: float, weights: RewardWeights) -> float:
-    """Acceptance credit in [0, 1] for an NLI score: a clipped linear ramp
-    over [accept_ramp_lo, accept_ramp_hi].
-
-    Saturating at the upper edge leaves no gradient toward inflating an
-    already-confident NLI score.
-    """
-    lo, hi = weights.accept_ramp_lo, weights.accept_ramp_hi
-    return min(max((s - lo) / (hi - lo), 0.0), 1.0)
 
 
 def _normalize(s: str) -> str:
@@ -158,21 +148,23 @@ def r_relation_grounding(pred: Graph) -> float:
     return grounded / len(pred.relations)
 
 
-def _coordinate(entities: list[str]) -> str:
-    if len(entities) == 2:
-        return f"{entities[0]} and {entities[1]}"
-    return ", ".join(entities[:-1]) + f", and {entities[-1]}"
-
-
-def _first_appearance_unique(values: list[str]) -> list[str]:
+def _group_entities_text(entities: list[str]) -> str | None:
+    """Coordinated text ("A and B"; "A, B, and C") over the normalized-unique
+    entities, kept in first-appearance order so the sentence follows the
+    source text's ordering; None when fewer than two distinct entities remain
+    (nothing to coordinate)."""
     seen: set[str] = set()
-    out: list[str] = []
-    for v in values:
-        key = _normalize(v)
+    unique: list[str] = []
+    for e in entities:
+        key = _normalize(e)
         if key not in seen:
             seen.add(key)
-            out.append(v)
-    return out
+            unique.append(e)
+    if len(unique) < 2:
+        return None
+    if len(unique) == 2:
+        return f"{unique[0]} and {unique[1]}"
+    return ", ".join(unique[:-1]) + f", and {unique[-1]}"
 
 
 def apply_confidence_score(pred: Graph, source_text: str, nli: NLIScorer) -> Graph:
@@ -199,21 +191,21 @@ def apply_confidence_score(pred: Graph, source_text: str, nli: NLIScorer) -> Gra
         group_by_head_rel[(_normalize(r.head), _normalize(r.relation))].append(i)
 
     for indices in group_by_rel_tail.values():
-        heads = _first_appearance_unique([pred.relations[i].head for i in indices])
-        if len(heads) < 2:
+        heads_text = _group_entities_text([pred.relations[i].head for i in indices])
+        if heads_text is None:
             continue
         first = pred.relations[indices[0]]
-        hypothesis = f"{_coordinate(heads)} {first.relation} {first.tail}"
+        hypothesis = f"{heads_text} {first.relation} {first.tail}"
         group_confidence = nli.score(source_text, hypothesis)
         for i in indices:
             confidences[i] = max(confidences[i], group_confidence)
 
     for indices in group_by_head_rel.values():
-        tails = _first_appearance_unique([pred.relations[i].tail for i in indices])
-        if len(tails) < 2:
+        tails_text = _group_entities_text([pred.relations[i].tail for i in indices])
+        if tails_text is None:
             continue
         first = pred.relations[indices[0]]
-        hypothesis = f"{first.head} {first.relation} {_coordinate(tails)}"
+        hypothesis = f"{first.head} {first.relation} {tails_text}"
         group_confidence = nli.score(source_text, hypothesis)
         for i in indices:
             confidences[i] = max(confidences[i], group_confidence)
@@ -222,27 +214,18 @@ def apply_confidence_score(pred: Graph, source_text: str, nli: NLIScorer) -> Gra
     return Graph(entities=pred.entities, relations=relations)
 
 
-def _confidence_of(t: Triplet) -> float:
-    """None means the scoring pass was skipped -- a programming error, not a
-    zero score; fail loudly instead of silently zeroing the reward."""
-    if t.confidence is None:
-        raise ValueError(
-            "relation has no confidence; run apply_confidence_score first: "
-            f"{t.head} -- {t.relation} -> {t.tail}"
-        )
-    return t.confidence
-
-
 def r_relation_correctness(pred: Graph, weights: RewardWeights) -> float:
     """Are the relations right? Mean acceptance credit of relation
     confidences; empty -> 0.0, not vacuous 1.0. Ramped rather than
     hard-thresholded so borderline triplets earn a gradient instead of a
-    per-rollout coin flip."""
+    per-rollout coin flip, while saturation at accept_ramp_hi leaves no
+    gradient toward inflating an already-confident score."""
     if not pred.relations:
         return 0.0
-    return sum(ramp_score(_confidence_of(r), weights) for r in pred.relations) / len(
-        pred.relations
-    )
+    return sum(
+        ramp(r.confidence_score, weights.accept_ramp_lo, weights.accept_ramp_hi)
+        for r in pred.relations
+    ) / len(pred.relations)
 
 
 def r_relation_coverage(
@@ -260,7 +243,10 @@ def r_relation_coverage(
     best: dict[tuple[str, str, str], float] = {}
     for r in pred.relations:
         key = (_normalize(r.head), _normalize(r.relation), _normalize(r.tail))
-        best[key] = max(best.get(key, 0.0), ramp_score(_confidence_of(r), weights))
+        credit = ramp(
+            r.confidence_score, weights.accept_ramp_lo, weights.accept_ramp_hi
+        )
+        best[key] = max(best.get(key, 0.0), credit)
     return min(sum(best.values()) / n_expected_relations, 1.0)
 
 
