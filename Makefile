@@ -8,7 +8,7 @@ install-experiment:
 	pip install ".[experiment]"
 
 train-grpo:
-	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.2.yaml
+	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.3.yaml
 
 eval-0.8:
 	python \

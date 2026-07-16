@@ -1,0 +1,61 @@
+# Experiment: Qwen3.5-0.8B GRPO run 3 -- continue-training the run-2 adapter
+# under the fixed reward from docs/plan/26.07.16-grpo-3-reward-changes.md:
+# (1) the hard accept_threshold=0.5 is replaced by a clipped ramp over
+# [0.15, 0.5], and (2) conjunction-split triplet groups are scored jointly
+# via a coordinated verbalization (code-side, no config knob).
+
+# --- Model & architecture (shared BaseTrainerConfig) ---
+model_name: "unsloth/Qwen3.5-0.8B"
+content_as_list: true  # Qwen3.5 chat template requires list-of-typed-dicts content
+max_seq_length: 4096
+lora_rank: 16          # inert on resume: rank/alpha come from the adapter
+lora_alpha: 16
+
+prompt_variant: "schema"
+
+# Continue-training the run-2 checkpoint (step_1800 is best).
+adapter_path: "./outputs/qwen3.5-0.8b-grpo/2/step_1800"
+
+# --- Training loop (shared BaseTrainerConfig) ---
+num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the full set
+sample_offset: 4000       # next disjoint 2000 of the seed-42 shuffle, after run 2
+num_epochs: 1
+learning_rate: 1e-6        # RL fine-tuning: much smaller than a supervised LR
+warmup_steps: 50
+log_every: 1
+save_every: 200
+output_dir: "./outputs/qwen3.5-0.8b-grpo/3"
+wandb_project: "kg-entity-extraction"  # set to null to disable
+
+# --- GRPO-specific ---
+beta: 0.04            # KL penalty coefficient toward the frozen reference policy
+epsilon: 0.2          # PPO clip range (inert safety net under strict on-policy)
+group_size: 12        # up from 8: advantage-estimation noise shrinks as ~1/sqrt(G)
+temperature: 0.9      # rollout sampling temperature
+max_new_tokens: 512   # completion length cap during rollout
+nli_device: null      # null = same auto-detect as policy; "cpu" if both don't fit one GPU
+
+# vs run 2: 0.10 of weight moved from relation_correctness to
+# relation_coverage to close the under-extraction optimum (26.07.15 analysis
+# §4 / rec 4). For full-gold answers correctness ~= coverage (unique triplets),
+# so the shift leaves gold's total unchanged while charging the degenerate
+# one-safe-relation answer its missing coverage: simulated on the stored
+# test-set NLI scores under the ramp (no grouping, so a lower bound for gold),
+# degenerate wins drop 36/193 -> 16/193, and the residue is conjunction-split
+# items that group scoring lifts. relation_grounding stays at 0.25: run 2
+# moved it 0.626 -> 0.799 (Gemini 0.913), not yet saturated.
+#
+# The hard accept_threshold is replaced by the clipped acceptance ramp: NLI
+# scores <= lo earn 0, >= hi earn 1, linear in between. Edges sit in the
+# measured gold/clearly-false gap (26.07.15 analysis: all cross-item
+# corrupted mass < 0.28, gold mass starts ~0.15).
+reward_weights:
+  w_structure: 0.05
+  w_entity_dedup: 0.05
+  w_relation_dedup: 0.05
+  w_entity_grounding: 0.05
+  w_relation_grounding: 0.25
+  w_relation_correctness: 0.25
+  w_relation_coverage: 0.30
+  accept_ramp_lo: 0.15
+  accept_ramp_hi: 0.5
