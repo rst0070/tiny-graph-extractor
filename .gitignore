@@ -5,3 +5,4 @@ wandb/
 unsloth_compiled_cache/
 .env
 .DS_Store
+*.egg-info/
