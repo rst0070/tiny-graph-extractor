@@ -1,0 +1,1324 @@
+{
+ "negatives": {
+  "cross-item": [
+   {
+    "item": 58,
+    "hypothesis": "Kostiuk were first to discover Bob Dole",
+    "gold_yes": 0.23160947859287262,
+    "plain": 0.006663472391664982,
+    "true-that": 0.0076155755668878555
+   },
+   {
+    "item": 39,
+    "hypothesis": "Love discovered unobserved latent variables",
+    "gold_yes": 0.5742401480674744,
+    "plain": 0.017884517088532448,
+    "true-that": 0.011564481072127819
+   },
+   {
+    "item": 29,
+    "hypothesis": "The Beast also known as Buell",
+    "gold_yes": 0.6164469122886658,
+    "plain": 0.022678978741168976,
+    "true-that": 0.03405459225177765
+   },
+   {
+    "item": 190,
+    "hypothesis": "Hamilton as a visiting professor at Michael Dukakis",
+    "gold_yes": 0.6388465166091919,
+    "plain": 0.008594458922743797,
+    "true-that": 0.010902322828769684
+   },
+   {
+    "item": 148,
+    "hypothesis": "Virtual Insanity was named United States",
+    "gold_yes": 0.7195966839790344,
+    "plain": 0.013101737014949322,
+    "true-that": 0.015919039025902748
+   },
+   {
+    "item": 24,
+    "hypothesis": "word alignment was used in Tropicália movement",
+    "gold_yes": 0.8276761770248413,
+    "plain": 0.011491053737699986,
+    "true-that": 0.012829956598579884
+   },
+   {
+    "item": 161,
+    "hypothesis": "Franks Wild Years released by Symphony No. 9",
+    "gold_yes": 0.39716431498527527,
+    "plain": 0.00756096513941884,
+    "true-that": 0.008976152166724205
+   },
+   {
+    "item": 113,
+    "hypothesis": "Johnson-Laird is a Fellow of Golden Globe for Best Actor",
+    "gold_yes": 0.8000981211662292,
+    "plain": 0.0074250828474760056,
+    "true-that": 0.008209514431655407
+   },
+   {
+    "item": 6,
+    "hypothesis": "Nobel Prize is awarded annually in fields including Apple",
+    "gold_yes": 0.7505684494972229,
+    "plain": 0.017016969621181488,
+    "true-that": 0.02355608530342579
+   },
+   {
+    "item": 6,
+    "hypothesis": "Nobel Prize was established by Hong Kong",
+    "gold_yes": 0.7815285921096802,
+    "plain": 0.007923444733023643,
+    "true-that": 0.008199496194720268
+   },
+   {
+    "item": 26,
+    "hypothesis": "The Moviegoer won Paris",
+    "gold_yes": 0.767347514629364,
+    "plain": 0.03724323958158493,
+    "true-that": 0.10540354251861572
+   },
+   {
+    "item": 56,
+    "hypothesis": "Middle Assyrian Empire is a period of the history of Rudolf Klement",
+    "gold_yes": 0.3590366840362549,
+    "plain": 0.009542691521346569,
+    "true-that": 0.012410524301230907
+   },
+   {
+    "item": 62,
+    "hypothesis": "Alferov worked on California",
+    "gold_yes": 0.365241140127182,
+    "plain": 0.029259389266371727,
+    "true-that": 0.047712359577417374
+   },
+   {
+    "item": 134,
+    "hypothesis": "A Fire Upon the Deep sharing it with Chicago blues",
+    "gold_yes": 0.32839444279670715,
+    "plain": 0.009025149047374725,
+    "true-that": 0.010798555798828602
+   },
+   {
+    "item": 165,
+    "hypothesis": "Blinker appearing to sign contracts for Assyria",
+    "gold_yes": 0.21110524237155914,
+    "plain": 0.01919785514473915,
+    "true-that": 0.03579864650964737
+   },
+   {
+    "item": 5,
+    "hypothesis": "Angkor Wat is a temple complex in Ingrid van Houten-Groeneveld",
+    "gold_yes": 0.8426682353019714,
+    "plain": 0.014368181116878986,
+    "true-that": 0.016667015850543976
+   },
+   {
+    "item": 151,
+    "hypothesis": "The Rolling Stones performed classic blues songs from conflict zones",
+    "gold_yes": 0.5402657389640808,
+    "plain": 0.015683503821492195,
+    "true-that": 0.021607177332043648
+   },
+   {
+    "item": 52,
+    "hypothesis": "Levin was re-elected in Luke Littler",
+    "gold_yes": 0.695618748664856,
+    "plain": 0.02815183810889721,
+    "true-that": 0.034172095358371735
+   },
+   {
+    "item": 182,
+    "hypothesis": "Reform Party of the United States of America candidate EPFL",
+    "gold_yes": 0.8100708723068237,
+    "plain": 0.07309675216674805,
+    "true-that": 0.14527428150177002
+   },
+   {
+    "item": 198,
+    "hypothesis": "Agent Orange manufactured primarily by Physics",
+    "gold_yes": 0.22888708114624023,
+    "plain": 0.028014829382300377,
+    "true-that": 0.038482364267110825
+   },
+   {
+    "item": 113,
+    "hypothesis": "Johnson-Laird is a Fellow of Osman I",
+    "gold_yes": 0.694757878780365,
+    "plain": 0.009699664078652859,
+    "true-that": 0.014433852396905422
+   },
+   {
+    "item": 57,
+    "hypothesis": "Lycée Louis-le-Grand part of Venezuela",
+    "gold_yes": 0.806242048740387,
+    "plain": 0.01792781800031662,
+    "true-that": 0.034624941647052765
+   },
+   {
+    "item": 119,
+    "hypothesis": "Terry Winograd spreading the news about Málaga",
+    "gold_yes": 0.3349570035934448,
+    "plain": 0.027399912476539612,
+    "true-that": 0.042735207825899124
+   },
+   {
+    "item": 161,
+    "hypothesis": "Rain Dogs released by Democratic Republic of Congo",
+    "gold_yes": 0.4339349567890167,
+    "plain": 0.008242261596024036,
+    "true-that": 0.010119294747710228
+   },
+   {
+    "item": 73,
+    "hypothesis": "Taj Mahal is a mausoleum located in American Academy of Arts and Sciences",
+    "gold_yes": 0.7738267779350281,
+    "plain": 0.010351423174142838,
+    "true-that": 0.01146039366722107
+   },
+   {
+    "item": 1,
+    "hypothesis": "Socrates was the teacher of Chicago blues",
+    "gold_yes": 0.6783334612846375,
+    "plain": 0.008154219947755337,
+    "true-that": 0.00705334497615695
+   },
+   {
+    "item": 43,
+    "hypothesis": "Baron Cohen has received oxygen",
+    "gold_yes": 0.8350037336349487,
+    "plain": 0.27921703457832336,
+    "true-that": 0.2839798629283905
+   },
+   {
+    "item": 198,
+    "hypothesis": "Herbicide Orange more commonly referred to as American Philosophical Society",
+    "gold_yes": 0.7442331314086914,
+    "plain": 0.01063026674091816,
+    "true-that": 0.015221179462969303
+   },
+   {
+    "item": 85,
+    "hypothesis": "Wilbur Wright made the first successful powered airplane flight in Prussian Landtag",
+    "gold_yes": 0.13101279735565186,
+    "plain": 0.009841405786573887,
+    "true-that": 0.009564529173076153
+   },
+   {
+    "item": 42,
+    "hypothesis": "ARIA Award for Best Female Artist for Brian Stokes Mitchell",
+    "gold_yes": 0.6418761014938354,
+    "plain": 0.0076260045170784,
+    "true-that": 0.008252395316958427
+   },
+   {
+    "item": 55,
+    "hypothesis": "Shalala has been elected to Alberta oil sands",
+    "gold_yes": 0.7141801714897156,
+    "plain": 0.007272093556821346,
+    "true-that": 0.0082746222615242
+   },
+   {
+    "item": 85,
+    "hypothesis": "Wright Brothers made the first successful powered airplane flight in Rudolf Klement",
+    "gold_yes": 0.7016556859016418,
+    "plain": 0.014255675487220287,
+    "true-that": 0.016412081196904182
+   },
+   {
+    "item": 26,
+    "hypothesis": "Walker Percy 's Java",
+    "gold_yes": 0.2448391616344452,
+    "plain": 0.01903536356985569,
+    "true-that": 0.030174413695931435
+   },
+   {
+    "item": 96,
+    "hypothesis": "Chris Tang Ping-keung is the Director of Laurence Olivier Award for Best Costume Design",
+    "gold_yes": 0.9258449673652649,
+    "plain": 0.007165186572819948,
+    "true-that": 0.007578524760901928
+   },
+   {
+    "item": 27,
+    "hypothesis": "Ubangi-Shari now Tenzing Norgay",
+    "gold_yes": 0.7198439836502075,
+    "plain": 0.015948332846164703,
+    "true-that": 0.020658908411860466
+   },
+   {
+    "item": 89,
+    "hypothesis": "2026 FIFA World Cup in The Runaways",
+    "gold_yes": 0.13885363936424255,
+    "plain": 0.009071769192814827,
+    "true-that": 0.011005590669810772
+   },
+   {
+    "item": 86,
+    "hypothesis": "Strait of Gibraltar connects Bonn",
+    "gold_yes": 0.4564601182937622,
+    "plain": 0.012748489156365395,
+    "true-that": 0.01805773377418518
+   },
+   {
+    "item": 166,
+    "hypothesis": "Adrian Ilie moved from Chicago blues",
+    "gold_yes": 0.7322185635566711,
+    "plain": 0.012522023171186447,
+    "true-that": 0.01562357135117054
+   },
+   {
+    "item": 70,
+    "hypothesis": "Mount Everest was first summited by In Sorte Diaboli",
+    "gold_yes": 0.45417913794517517,
+    "plain": 0.012473172508180141,
+    "true-that": 0.013911520130932331
+   },
+   {
+    "item": 8,
+    "hypothesis": "Boeing 747 was introduced to service with Tibet",
+    "gold_yes": 0.8215709924697876,
+    "plain": 0.01624615676701069,
+    "true-that": 0.02887958474457264
+   },
+   {
+    "item": 121,
+    "hypothesis": "VTK consists of several interpreted interface layers including The Collective Consciousness Society",
+    "gold_yes": 0.4905281662940979,
+    "plain": 0.011040710844099522,
+    "true-that": 0.013579410500824451
+   },
+   {
+    "item": 146,
+    "hypothesis": "Emperor 's Baxter",
+    "gold_yes": 0.7168445587158203,
+    "plain": 0.027334677055478096,
+    "true-that": 0.03177656605839729
+   },
+   {
+    "item": 36,
+    "hypothesis": "Norman Whitfield with CCS",
+    "gold_yes": 0.43583664298057556,
+    "plain": 0.021365616470575333,
+    "true-that": 0.030741481110453606
+   },
+   {
+    "item": 96,
+    "hypothesis": "bamboo scaffolding has become a symbol of the identity conflict between Matthew Perry",
+    "gold_yes": 0.7187814712524414,
+    "plain": 0.011534455232322216,
+    "true-that": 0.015236753970384598
+   },
+   {
+    "item": 19,
+    "hypothesis": "Thrun published a textbook entitled Al Arabiya",
+    "gold_yes": 0.5439003109931946,
+    "plain": 0.013947732746601105,
+    "true-that": 0.011436917819082737
+   },
+   {
+    "item": 150,
+    "hypothesis": "The Smashing Pumpkins ' Assyria",
+    "gold_yes": 0.841438889503479,
+    "plain": 0.02757827378809452,
+    "true-that": 0.043932829052209854
+   },
+   {
+    "item": 76,
+    "hypothesis": "Sahara Desert spans countries including Patti Smith",
+    "gold_yes": 0.7939550876617432,
+    "plain": 0.011649788357317448,
+    "true-that": 0.012131662108004093
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III conquered as far as Douglas Fairbanks",
+    "gold_yes": 0.6151680946350098,
+    "plain": 0.01168746780604124,
+    "true-that": 0.017009960487484932
+   },
+   {
+    "item": 173,
+    "hypothesis": "Aung San Suu Kyi was born in Randy Quaid",
+    "gold_yes": 0.7828720808029175,
+    "plain": 0.009965149685740471,
+    "true-that": 0.012873658910393715
+   },
+   {
+    "item": 90,
+    "hypothesis": "Michel Aoun said in an interview with programmable logic controllers",
+    "gold_yes": 0.8062950968742371,
+    "plain": 0.008208955638110638,
+    "true-that": 0.008723375387489796
+   },
+   {
+    "item": 155,
+    "hypothesis": "Lester Flatt were introduced by allied coalition",
+    "gold_yes": 0.4407219886779785,
+    "plain": 0.0484321266412735,
+    "true-that": 0.037178412079811096
+   },
+   {
+    "item": 50,
+    "hypothesis": "New Zealand First had an agreement to support Jack Kerouac",
+    "gold_yes": 0.8700103759765625,
+    "plain": 0.007572759874165058,
+    "true-that": 0.012367768213152885
+   },
+   {
+    "item": 199,
+    "hypothesis": "Caruso sang at such venues as Chains",
+    "gold_yes": 0.8173955678939819,
+    "plain": 0.019033603370189667,
+    "true-that": 0.02386058121919632
+   },
+   {
+    "item": 16,
+    "hypothesis": "expectation-maximization (EM) algorithm is an iterative method to find Wildrose Party",
+    "gold_yes": 0.6271292567253113,
+    "plain": 0.009160532616078854,
+    "true-that": 0.015555677935481071
+   },
+   {
+    "item": 9,
+    "hypothesis": "Battle of Waterloo was fought in British Academy of Film and Television Arts Awards",
+    "gold_yes": 0.9005056619644165,
+    "plain": 0.009460586123168468,
+    "true-that": 0.010082322172820568
+   },
+   {
+    "item": 185,
+    "hypothesis": "Liebknecht continued Ben Linus",
+    "gold_yes": 0.9249728918075562,
+    "plain": 0.010184845887124538,
+    "true-that": 0.01594707742333412
+   },
+   {
+    "item": 60,
+    "hypothesis": "Vital-IT infrastructure is distributed to Cognitive Science Society",
+    "gold_yes": 0.5106043815612793,
+    "plain": 0.012488406151533127,
+    "true-that": 0.01421476062387228
+   },
+   {
+    "item": 75,
+    "hypothesis": "Confucius teachings became the foundation of National Bucharest",
+    "gold_yes": 0.8004067540168762,
+    "plain": 0.014083555899560452,
+    "true-that": 0.02158445678651333
+   },
+   {
+    "item": 19,
+    "hypothesis": "Thrun published a textbook entitled Probabilistic Robotics together with Seoul",
+    "gold_yes": 0.275520920753479,
+    "plain": 0.019459029659628868,
+    "true-that": 0.03503639996051788
+   },
+   {
+    "item": 28,
+    "hypothesis": "Quartet in Autumn was nominated for Federal Reserve",
+    "gold_yes": 0.7072284817695618,
+    "plain": 0.014617428183555603,
+    "true-that": 0.02270274981856346
+   },
+   {
+    "item": 119,
+    "hypothesis": "resolution uniform proof procedure approach had been the mainstay of Red Sea",
+    "gold_yes": 0.643288254737854,
+    "plain": 0.014882422052323818,
+    "true-that": 0.02013910375535488
+   },
+   {
+    "item": 179,
+    "hypothesis": "Massachusetts Governor National Bucharest",
+    "gold_yes": 0.675715446472168,
+    "plain": 0.012244020588696003,
+    "true-that": 0.020234668627381325
+   },
+   {
+    "item": 91,
+    "hypothesis": "IOF (Tax on Financial Transactions) was collected on literary criticism",
+    "gold_yes": 0.44993314146995544,
+    "plain": 0.007688961457461119,
+    "true-that": 0.008639026433229446
+   },
+   {
+    "item": 43,
+    "hypothesis": "Baron Cohen has received a nomination for Michel Foucault",
+    "gold_yes": 0.8338208794593811,
+    "plain": 0.008583123795688152,
+    "true-that": 0.009749261662364006
+   },
+   {
+    "item": 94,
+    "hypothesis": "Shota Takeda is a pitcher for circulatory system",
+    "gold_yes": 0.7201930284500122,
+    "plain": 0.1260172724723816,
+    "true-that": 0.16591164469718933
+   },
+   {
+    "item": 88,
+    "hypothesis": "Mr. G stabbed and killed another man he had never met in a restaurant in UK",
+    "gold_yes": 0.9471163749694824,
+    "plain": 0.03152075037360191,
+    "true-that": 0.07891308516263962
+   },
+   {
+    "item": 55,
+    "hypothesis": "Shalala has been elected to ChatGPT",
+    "gold_yes": 0.6353640556335449,
+    "plain": 0.010827574878931046,
+    "true-that": 0.012158343568444252
+   },
+   {
+    "item": 188,
+    "hypothesis": "Frank Drake discussed Ben Linus",
+    "gold_yes": 0.697640061378479,
+    "plain": 0.007291126996278763,
+    "true-that": 0.01044264156371355
+   },
+   {
+    "item": 71,
+    "hypothesis": "Georges Braque co-founded Sandworms of Dune",
+    "gold_yes": 0.18532198667526245,
+    "plain": 0.01040266826748848,
+    "true-that": 0.010126553475856781
+   },
+   {
+    "item": 193,
+    "hypothesis": "thunderstorms have also been observed on the planets of In the Nightside Eclipse",
+    "gold_yes": 0.3480008542537689,
+    "plain": 0.02789015881717205,
+    "true-that": 0.02950776368379593
+   }
+  ],
+  "within-item": [
+   {
+    "item": 197,
+    "hypothesis": "uranium had been named after the planet Pluto",
+    "gold_yes": 0.8490573167800903,
+    "plain": 0.029831456020474434,
+    "true-that": 0.09969060122966766
+   },
+   {
+    "item": 118,
+    "hypothesis": "NtechLab was admitted to the official testing of NIST",
+    "gold_yes": 0.7184648513793945,
+    "plain": 0.5320744514465332,
+    "true-that": 0.8087788224220276
+   },
+   {
+    "item": 20,
+    "hypothesis": "multinomial logistic regression generalizes logistic regression to logistic regression",
+    "gold_yes": 0.8834019303321838,
+    "plain": 0.09748572111129761,
+    "true-that": 0.1740008443593979
+   },
+   {
+    "item": 152,
+    "hypothesis": "Take That in Bros",
+    "gold_yes": 0.7466288805007935,
+    "plain": 0.04993261769413948,
+    "true-that": 0.06713628023862839
+   },
+   {
+    "item": 21,
+    "hypothesis": "experts attended Association for the Advancement of Artificial Intelligence (AAAI)",
+    "gold_yes": 0.9048232436180115,
+    "plain": 0.7199503779411316,
+    "true-that": 0.8974193930625916
+   },
+   {
+    "item": 130,
+    "hypothesis": "Crichton critiquing Kurt Vonnegut",
+    "gold_yes": 0.42608070373535156,
+    "plain": 0.4592982530593872,
+    "true-that": 0.6985741257667542
+   },
+   {
+    "item": 134,
+    "hypothesis": "A Fire Upon the Deep sharing it with Hugo Award for Best Novel",
+    "gold_yes": 0.32839444279670715,
+    "plain": 0.10489887744188309,
+    "true-that": 0.28582820296287537
+   },
+   {
+    "item": 60,
+    "hypothesis": "Vital-IT infrastructure is distributed to EPFL",
+    "gold_yes": 0.5705108642578125,
+    "plain": 0.3984101414680481,
+    "true-that": 0.5273694396018982
+   },
+   {
+    "item": 133,
+    "hypothesis": "McEntire starred with Alec Baldwin",
+    "gold_yes": 0.6644780039787292,
+    "plain": 0.7506589889526367,
+    "true-that": 0.8800404667854309
+   },
+   {
+    "item": 27,
+    "hypothesis": "Ubangi-Shari now Republic of the Congo",
+    "gold_yes": 0.7198439836502075,
+    "plain": 0.06141131371259689,
+    "true-that": 0.13268718123435974
+   },
+   {
+    "item": 26,
+    "hypothesis": "The Moviegoer won The Moviegoer",
+    "gold_yes": 0.767347514629364,
+    "plain": 0.11613088101148605,
+    "true-that": 0.23550882935523987
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III bringing under Assyrian control East Mediterranean",
+    "gold_yes": 0.4313018023967743,
+    "plain": 0.32075420022010803,
+    "true-that": 0.5523903965950012
+   },
+   {
+    "item": 86,
+    "hypothesis": "Strait of Gibraltar separates Mediterranean Sea",
+    "gold_yes": 0.4452265501022339,
+    "plain": 0.11146491020917892,
+    "true-that": 0.2662027180194855
+   },
+   {
+    "item": 193,
+    "hypothesis": "thunderstorms have also been observed on the planets of Venus",
+    "gold_yes": 0.5901825428009033,
+    "plain": 0.1894395500421524,
+    "true-that": 0.2998819053173065
+   },
+   {
+    "item": 93,
+    "hypothesis": "VfB Stuttgart with a home win against Bundesliga",
+    "gold_yes": 0.4127138555049896,
+    "plain": 0.14718246459960938,
+    "true-that": 0.29977384209632874
+   },
+   {
+    "item": 180,
+    "hypothesis": "NKVD carried out the killings of Ignace Poretsky",
+    "gold_yes": 0.5817760825157166,
+    "plain": 0.546271562576294,
+    "true-that": 0.794609010219574
+   },
+   {
+    "item": 55,
+    "hypothesis": "Shalala has been elected to National Academy of Medicine",
+    "gold_yes": 0.6353640556335449,
+    "plain": 0.7141813635826111,
+    "true-that": 0.8653987646102905
+   },
+   {
+    "item": 128,
+    "hypothesis": "Andy Warhol was commissioned to produce work based on Santa Maria delle Grazie",
+    "gold_yes": 0.9098764061927795,
+    "plain": 0.18464989960193634,
+    "true-that": 0.4693838059902191
+   },
+   {
+    "item": 41,
+    "hypothesis": "Academy Award for Best Adapted Screenplay for Academy Award for Best Adapted Screenplay",
+    "gold_yes": 0.17096848785877228,
+    "plain": 0.16698309779167175,
+    "true-that": 0.29952797293663025
+   },
+   {
+    "item": 183,
+    "hypothesis": "National formed a minority government with confidence-and-supply support from United Future",
+    "gold_yes": 0.2536068856716156,
+    "plain": 0.2787415683269501,
+    "true-that": 0.5432748794555664
+   },
+   {
+    "item": 163,
+    "hypothesis": "Campese will be up against Australia",
+    "gold_yes": 0.8047460913658142,
+    "plain": 0.23688888549804688,
+    "true-that": 0.377432644367218
+   },
+   {
+    "item": 48,
+    "hypothesis": "Nader Jokhadar headed into the goal of Ammar Awad",
+    "gold_yes": 0.3690439462661743,
+    "plain": 0.017100851982831955,
+    "true-that": 0.031831443309783936
+   },
+   {
+    "item": 88,
+    "hypothesis": "Wonju Police Station arrested Gangwon Province",
+    "gold_yes": 0.944756269454956,
+    "plain": 0.32185009121894836,
+    "true-that": 0.4487106204032898
+   },
+   {
+    "item": 46,
+    "hypothesis": "Bitar produced a good double save from Takagi",
+    "gold_yes": 0.05833517387509346,
+    "plain": 0.06267271935939789,
+    "true-that": 0.14109648764133453
+   },
+   {
+    "item": 1,
+    "hypothesis": "Plato was the teacher of Athenian government",
+    "gold_yes": 0.466063529253006,
+    "plain": 0.029035627841949463,
+    "true-that": 0.035642631351947784
+   },
+   {
+    "item": 67,
+    "hypothesis": "Beethoven composed Bonn",
+    "gold_yes": 0.5131577253341675,
+    "plain": 0.04689854383468628,
+    "true-that": 0.08963218331336975
+   },
+   {
+    "item": 62,
+    "hypothesis": "Alferov worked on Gallium arsenide",
+    "gold_yes": 0.365241140127182,
+    "plain": 0.45902228355407715,
+    "true-that": 0.7667633891105652
+   },
+   {
+    "item": 14,
+    "hypothesis": "Ebola epidemic caused by Uganda",
+    "gold_yes": 0.9077584743499756,
+    "plain": 0.20409077405929565,
+    "true-that": 0.5206624865531921
+   },
+   {
+    "item": 99,
+    "hypothesis": "Trump said he would fire Federal Reserve",
+    "gold_yes": 0.6113107800483704,
+    "plain": 0.0986139327287674,
+    "true-that": 0.21235305070877075
+   },
+   {
+    "item": 114,
+    "hypothesis": "B.M.S. College of Engineering in Bangalore University",
+    "gold_yes": 0.870356559753418,
+    "plain": 0.605887770652771,
+    "true-that": 0.7874809503555298
+   },
+   {
+    "item": 32,
+    "hypothesis": "Lucien Carr introduced Ginsberg to Lucien Carr",
+    "gold_yes": 0.5473052859306335,
+    "plain": 0.06043214350938797,
+    "true-that": 0.11943439394235611
+   },
+   {
+    "item": 11,
+    "hypothesis": "Hannah Hampton are up against Rory McIlroy",
+    "gold_yes": 0.1272992342710495,
+    "plain": 0.13571089506149292,
+    "true-that": 0.17672422528266907
+   },
+   {
+    "item": 199,
+    "hypothesis": "Teatro Colón in Metropolitan Opera",
+    "gold_yes": 0.8980303406715393,
+    "plain": 0.0974365845322609,
+    "true-that": 0.24199514091014862
+   },
+   {
+    "item": 5,
+    "hypothesis": "Angkor Wat is dedicated to Suryavarman II",
+    "gold_yes": 0.8490374684333801,
+    "plain": 0.047996580600738525,
+    "true-that": 0.09461134672164917
+   },
+   {
+    "item": 181,
+    "hypothesis": "Rajiv Gandhi were assassinated in Rajiv Gandhi",
+    "gold_yes": 0.40865474939346313,
+    "plain": 0.0706000104546547,
+    "true-that": 0.14275023341178894
+   },
+   {
+    "item": 126,
+    "hypothesis": "Orwell produced Nineteen Eighty-Four",
+    "gold_yes": 0.5926505923271179,
+    "plain": 0.4007106125354767,
+    "true-that": 0.7832879424095154
+   },
+   {
+    "item": 175,
+    "hypothesis": "al-Qaeda-linked fighters in al-Qaeda-linked fighters",
+    "gold_yes": 0.693869948387146,
+    "plain": 0.2326885312795639,
+    "true-that": 0.41239458322525024
+   },
+   {
+    "item": 127,
+    "hypothesis": "British Academy of Film and Television Arts awarded The Sacrifice",
+    "gold_yes": 0.6101049780845642,
+    "plain": 0.389335036277771,
+    "true-that": 0.7434372305870056
+   },
+   {
+    "item": 174,
+    "hypothesis": "Congregation of Christian Brothers in Dublin",
+    "gold_yes": 0.3643513023853302,
+    "plain": 0.3941848874092102,
+    "true-that": 0.5301617980003357
+   },
+   {
+    "item": 72,
+    "hypothesis": "International Space Station is a collaborative project between Earth",
+    "gold_yes": 0.2786722481250763,
+    "plain": 0.09343355894088745,
+    "true-that": 0.17396557331085205
+   }
+  ]
+ },
+ "gold_variants": {
+  "gold-low": [
+   {
+    "item": 119,
+    "hypothesis": "Terry Winograd spreading the news about SHRDLU",
+    "stored_yes": 0.3349570035934448,
+    "plain": 0.33495691418647766,
+    "period": 0.29023686051368713,
+    "quoted-entities": 0.435806542634964,
+    "true-that": 0.5547392964363098
+   },
+   {
+    "item": 138,
+    "hypothesis": "Gabriela Mistral won top prize for Sonetos de la Muerte",
+    "stored_yes": 0.41478845477104187,
+    "plain": 0.41478782892227173,
+    "period": 0.3743780553340912,
+    "quoted-entities": 0.39396417140960693,
+    "true-that": 0.74113529920578
+   },
+   {
+    "item": 11,
+    "hypothesis": "Hannah Hampton are up against Rory McIlroy",
+    "stored_yes": 0.13571086525917053,
+    "plain": 0.13571089506149292,
+    "period": 0.12618693709373474,
+    "quoted-entities": 0.12721331417560577,
+    "true-that": 0.17672422528266907
+   },
+   {
+    "item": 180,
+    "hypothesis": "NKVD carried out the killings of Leon Trotsky",
+    "stored_yes": 0.42092815041542053,
+    "plain": 0.42092829942703247,
+    "period": 0.35775893926620483,
+    "quoted-entities": 0.46198195219039917,
+    "true-that": 0.7044292092323303
+   },
+   {
+    "item": 62,
+    "hypothesis": "Alferov worked on Aluminium arsenide",
+    "stored_yes": 0.365241140127182,
+    "plain": 0.36524108052253723,
+    "period": 0.32998335361480713,
+    "quoted-entities": 0.33451640605926514,
+    "true-that": 0.6896538734436035
+   },
+   {
+    "item": 44,
+    "hypothesis": "Steve Bach from United States",
+    "stored_yes": 0.41203629970550537,
+    "plain": 0.412036269903183,
+    "period": 0.35003289580345154,
+    "quoted-entities": 0.49296170473098755,
+    "true-that": 0.60147625207901
+   },
+   {
+    "item": 129,
+    "hypothesis": "Barry Lyndon written by Stanley Kubrick",
+    "stored_yes": 0.16205011308193207,
+    "plain": 0.16205044090747833,
+    "period": 0.15696316957473755,
+    "quoted-entities": 0.18764716386795044,
+    "true-that": 0.5421673655509949
+   },
+   {
+    "item": 46,
+    "hypothesis": "Bitar produced a good double save from Kazuyoshi Miura",
+    "stored_yes": 0.05833517387509346,
+    "plain": 0.05833515152335167,
+    "period": 0.05444798991084099,
+    "quoted-entities": 0.06944175064563751,
+    "true-that": 0.10233242809772491
+   },
+   {
+    "item": 125,
+    "hypothesis": "Hoffman Reynolds Hays reviewing the Arkham House collection Skull-Face and Others in The New York Times Book Review",
+    "stored_yes": 0.49670320749282837,
+    "plain": 0.49670353531837463,
+    "period": 0.45376747846603394,
+    "quoted-entities": 0.5051404237747192,
+    "true-that": 0.7314849495887756
+   },
+   {
+    "item": 19,
+    "hypothesis": "Thrun published a textbook entitled Probabilistic Robotics together with Wolfram Burgard",
+    "stored_yes": 0.2583785653114319,
+    "plain": 0.25837793946266174,
+    "period": 0.26260945200920105,
+    "quoted-entities": 0.2557229995727539,
+    "true-that": 0.6189311742782593
+   },
+   {
+    "item": 62,
+    "hypothesis": "Alferov worked on Gallium arsenide",
+    "stored_yes": 0.4590226411819458,
+    "plain": 0.45902228355407715,
+    "period": 0.39880749583244324,
+    "quoted-entities": 0.2896246016025543,
+    "true-that": 0.7667633891105652
+   },
+   {
+    "item": 161,
+    "hypothesis": "Swordfishtrombones released by Island Records",
+    "stored_yes": 0.45209935307502747,
+    "plain": 0.45209914445877075,
+    "period": 0.4240511357784271,
+    "quoted-entities": 0.5120259523391724,
+    "true-that": 0.6456027030944824
+   },
+   {
+    "item": 110,
+    "hypothesis": "Linear predictive coding was first proposed by Fumitada Itakura",
+    "stored_yes": 0.38209769129753113,
+    "plain": 0.38209769129753113,
+    "period": 0.3565595746040344,
+    "quoted-entities": 0.4329347312450409,
+    "true-that": 0.6691021919250488
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III bringing under Assyrian control Philistia",
+    "stored_yes": 0.3617822825908661,
+    "plain": 0.3617827594280243,
+    "period": 0.32726460695266724,
+    "quoted-entities": 0.40763500332832336,
+    "true-that": 0.5792136192321777
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III bringing under Assyrian control Greeks of Cyprus",
+    "stored_yes": 0.454590380191803,
+    "plain": 0.45459043979644775,
+    "period": 0.4378819167613983,
+    "quoted-entities": 0.4737716019153595,
+    "true-that": 0.6670779585838318
+   },
+   {
+    "item": 72,
+    "hypothesis": "International Space Station is a collaborative project between JAXA",
+    "stored_yes": 0.25624728202819824,
+    "plain": 0.256247341632843,
+    "period": 0.2254321426153183,
+    "quoted-entities": 0.23959210515022278,
+    "true-that": 0.43216606974601746
+   },
+   {
+    "item": 119,
+    "hypothesis": "Gerry Sussman casting doubt on resolution uniform proof procedure approach",
+    "stored_yes": 0.3331848978996277,
+    "plain": 0.33318477869033813,
+    "period": 0.28697988390922546,
+    "quoted-entities": 0.34450793266296387,
+    "true-that": 0.5249807834625244
+   },
+   {
+    "item": 145,
+    "hypothesis": "Tropicália movement a dissident musical movement during Brazilian dictatorship",
+    "stored_yes": 0.44503700733184814,
+    "plain": 0.4450371265411377,
+    "period": 0.40865790843963623,
+    "quoted-entities": 0.46006181836128235,
+    "true-that": 0.6799658536911011
+   },
+   {
+    "item": 36,
+    "hypothesis": "Norman Whitfield with The Temptations",
+    "stored_yes": 0.43583664298057556,
+    "plain": 0.43583613634109497,
+    "period": 0.3446964621543884,
+    "quoted-entities": 0.48638081550598145,
+    "true-that": 0.6127322912216187
+   },
+   {
+    "item": 183,
+    "hypothesis": "National formed a minority government with confidence-and-supply support from ACT New Zealand",
+    "stored_yes": 0.46985167264938354,
+    "plain": 0.46985188126564026,
+    "period": 0.43600016832351685,
+    "quoted-entities": 0.460875540971756,
+    "true-that": 0.7356091737747192
+   },
+   {
+    "item": 44,
+    "hypothesis": "John Serry Sr. from United States",
+    "stored_yes": 0.3216243088245392,
+    "plain": 0.32162466645240784,
+    "period": 0.27478840947151184,
+    "quoted-entities": 0.4264867603778839,
+    "true-that": 0.5977519154548645
+   },
+   {
+    "item": 177,
+    "hypothesis": "United Conservative Party formed from a merger of Progressive Conservative Association of Alberta",
+    "stored_yes": 0.2856166660785675,
+    "plain": 0.28561657667160034,
+    "period": 0.23835724592208862,
+    "quoted-entities": 0.2803492248058319,
+    "true-that": 0.5888494849205017
+   },
+   {
+    "item": 38,
+    "hypothesis": "The Corries have kept vibrant and fresh Scottish folk",
+    "stored_yes": 0.4645668864250183,
+    "plain": 0.46456754207611084,
+    "period": 0.4016176462173462,
+    "quoted-entities": 0.45736202597618103,
+    "true-that": 0.667186975479126
+   },
+   {
+    "item": 164,
+    "hypothesis": "Valentin Stefan are the newcomers for the European group eight clash in Macedonia",
+    "stored_yes": 0.19899900257587433,
+    "plain": 0.19899915158748627,
+    "period": 0.18107034265995026,
+    "quoted-entities": 0.20323947072029114,
+    "true-that": 0.30711111426353455
+   },
+   {
+    "item": 165,
+    "hypothesis": "Blinker appearing to sign contracts for Wednesday",
+    "stored_yes": 0.2915743589401245,
+    "plain": 0.2915748357772827,
+    "period": 0.25591838359832764,
+    "quoted-entities": 0.30054590106010437,
+    "true-that": 0.48252344131469727
+   },
+   {
+    "item": 38,
+    "hypothesis": "Jackie Leven have kept vibrant and fresh Scottish folk",
+    "stored_yes": 0.298810750246048,
+    "plain": 0.2988101840019226,
+    "period": 0.2575826048851013,
+    "quoted-entities": 0.32421085238456726,
+    "true-that": 0.4428592026233673
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III bringing under Assyrian control Kingdom of Judah",
+    "stored_yes": 0.4237477779388428,
+    "plain": 0.4237481355667114,
+    "period": 0.40024736523628235,
+    "quoted-entities": 0.4348576068878174,
+    "true-that": 0.6648991107940674
+   },
+   {
+    "item": 72,
+    "hypothesis": "International Space Station is a collaborative project between CSA",
+    "stored_yes": 0.18654294312000275,
+    "plain": 0.1865430474281311,
+    "period": 0.16023193299770355,
+    "quoted-entities": 0.2630572021007538,
+    "true-that": 0.33704638481140137
+   },
+   {
+    "item": 3,
+    "hypothesis": "Eduardo Saverin were students at Harvard University",
+    "stored_yes": 0.19169577956199646,
+    "plain": 0.19169549643993378,
+    "period": 0.17647050321102142,
+    "quoted-entities": 0.21780669689178467,
+    "true-that": 0.33872804045677185
+   },
+   {
+    "item": 181,
+    "hypothesis": "Indira Gandhi were assassinated in India",
+    "stored_yes": 0.39255931973457336,
+    "plain": 0.3925597667694092,
+    "period": 0.34842649102211,
+    "quoted-entities": 0.4605002999305725,
+    "true-that": 0.625156581401825
+   },
+   {
+    "item": 141,
+    "hypothesis": "Remment Koolhaas was born to Selinde Pietertje Roosenburg",
+    "stored_yes": 0.4492427110671997,
+    "plain": 0.4492425322532654,
+    "period": 0.4334507882595062,
+    "quoted-entities": 0.5132543444633484,
+    "true-that": 0.7715720534324646
+   },
+   {
+    "item": 56,
+    "hypothesis": "Neo-Assyrian Empire is a period of the history of Assyria",
+    "stored_yes": 0.4844673275947571,
+    "plain": 0.4844680726528168,
+    "period": 0.47376134991645813,
+    "quoted-entities": 0.39756086468696594,
+    "true-that": 0.5257612466812134
+   },
+   {
+    "item": 161,
+    "hypothesis": "Rain Dogs released by Island Records",
+    "stored_yes": 0.4339349567890167,
+    "plain": 0.4339345395565033,
+    "period": 0.39268121123313904,
+    "quoted-entities": 0.4849049150943756,
+    "true-that": 0.639118492603302
+   },
+   {
+    "item": 196,
+    "hypothesis": "J. G. M. Ramsey reported a conference between Hanging Maw",
+    "stored_yes": 0.1569928377866745,
+    "plain": 0.15699289739131927,
+    "period": 0.1462792158126831,
+    "quoted-entities": 0.18584436178207397,
+    "true-that": 0.3900747001171112
+   },
+   {
+    "item": 164,
+    "hypothesis": "Viorel Ion are the newcomers for the European group eight clash in Macedonia",
+    "stored_yes": 0.2271007001399994,
+    "plain": 0.22710035741329193,
+    "period": 0.2098717838525772,
+    "quoted-entities": 0.2624177634716034,
+    "true-that": 0.3923023045063019
+   },
+   {
+    "item": 126,
+    "hypothesis": "Orwell produced poetry",
+    "stored_yes": 0.4223553240299225,
+    "plain": 0.4223548173904419,
+    "period": 0.4063361883163452,
+    "quoted-entities": 0.40286755561828613,
+    "true-that": 0.734907865524292
+   },
+   {
+    "item": 183,
+    "hypothesis": "National formed a minority government with confidence-and-supply support from United Future",
+    "stored_yes": 0.2787414491176605,
+    "plain": 0.2787415683269501,
+    "period": 0.25459805130958557,
+    "quoted-entities": 0.2799704372882843,
+    "true-that": 0.5432748794555664
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III bringing under Assyrian control Samaria",
+    "stored_yes": 0.3340603709220886,
+    "plain": 0.33406034111976624,
+    "period": 0.3099656105041504,
+    "quoted-entities": 0.47197067737579346,
+    "true-that": 0.5735722184181213
+   },
+   {
+    "item": 181,
+    "hypothesis": "Rajiv Gandhi were assassinated in India",
+    "stored_yes": 0.40865474939346313,
+    "plain": 0.4086548984050751,
+    "period": 0.3566693365573883,
+    "quoted-entities": 0.45488691329956055,
+    "true-that": 0.6101730465888977
+   },
+   {
+    "item": 195,
+    "hypothesis": "Aesculapius son of Coronis",
+    "stored_yes": 0.3231583535671234,
+    "plain": 0.3231578767299652,
+    "period": 0.2717416286468506,
+    "quoted-entities": 0.3213365077972412,
+    "true-that": 0.5270676016807556
+   }
+  ],
+  "gold-high": [
+   {
+    "item": 55,
+    "hypothesis": "Shalala has been elected to National Academy of Medicine",
+    "stored_yes": 0.7141801714897156,
+    "plain": 0.7141813635826111,
+    "period": 0.6768878102302551,
+    "quoted-entities": 0.6840350031852722,
+    "true-that": 0.8653987646102905
+   },
+   {
+    "item": 33,
+    "hypothesis": "Brian Herbert published two sequels along with Kevin J. Anderson",
+    "stored_yes": 0.8506402969360352,
+    "plain": 0.8506402969360352,
+    "period": 0.8148089647293091,
+    "quoted-entities": 0.7956479787826538,
+    "true-that": 0.9275524616241455
+   },
+   {
+    "item": 163,
+    "hypothesis": "Campese will be up against Rob Andrew",
+    "stored_yes": 0.8047460913658142,
+    "plain": 0.8047460317611694,
+    "period": 0.738527238368988,
+    "quoted-entities": 0.6876811981201172,
+    "true-that": 0.8214278221130371
+   },
+   {
+    "item": 146,
+    "hypothesis": "Dimmu Borgir 's In Sorte Diaboli",
+    "stored_yes": 0.8287543058395386,
+    "plain": 0.8287543654441833,
+    "period": 0.7798335552215576,
+    "quoted-entities": 0.8606400489807129,
+    "true-that": 0.8028476238250732
+   },
+   {
+    "item": 19,
+    "hypothesis": "Thrun published a textbook entitled Probabilistic Robotics",
+    "stored_yes": 0.5439003109931946,
+    "plain": 0.5439002513885498,
+    "period": 0.4886569380760193,
+    "quoted-entities": 0.4231407642364502,
+    "true-that": 0.828945517539978
+   },
+   {
+    "item": 76,
+    "hypothesis": "Sahara Desert spans countries including Mali",
+    "stored_yes": 0.7394309043884277,
+    "plain": 0.7394312024116516,
+    "period": 0.6799684762954712,
+    "quoted-entities": 0.6580169200897217,
+    "true-that": 0.8703369498252869
+   },
+   {
+    "item": 190,
+    "hypothesis": "Hamilton spent nine months with Xavantina-Cachimbo Expedition",
+    "stored_yes": 0.5098443031311035,
+    "plain": 0.509844183921814,
+    "period": 0.45788782835006714,
+    "quoted-entities": 0.4439239203929901,
+    "true-that": 0.7370617985725403
+   },
+   {
+    "item": 6,
+    "hypothesis": "Nobel Prize was established by Alfred Nobel",
+    "stored_yes": 0.7815285921096802,
+    "plain": 0.7815284132957458,
+    "period": 0.731244683265686,
+    "quoted-entities": 0.6810196042060852,
+    "true-that": 0.8908856511116028
+   },
+   {
+    "item": 186,
+    "hypothesis": "Alan Hodgkin received Nobel Prize",
+    "stored_yes": 0.7249659895896912,
+    "plain": 0.7249654531478882,
+    "period": 0.6509071588516235,
+    "quoted-entities": 0.6403708457946777,
+    "true-that": 0.8586261868476868
+   },
+   {
+    "item": 88,
+    "hypothesis": "Mr. G stabbed and killed another man he had never met in a restaurant in Myeongnyun-dong",
+    "stored_yes": 0.9468764662742615,
+    "plain": 0.9468764662742615,
+    "period": 0.941529393196106,
+    "quoted-entities": 0.9372426867485046,
+    "true-that": 0.9359649419784546
+   },
+   {
+    "item": 43,
+    "hypothesis": "Baron Cohen has received a nomination for Academy Award for Best Adapted Screenplay",
+    "stored_yes": 0.8338208794593811,
+    "plain": 0.8338211178779602,
+    "period": 0.8023576140403748,
+    "quoted-entities": 0.8119416236877441,
+    "true-that": 0.9202959537506104
+   },
+   {
+    "item": 42,
+    "hypothesis": "Tina Arena won ARIA Award for Best Female Artist",
+    "stored_yes": 0.8321292996406555,
+    "plain": 0.8321292996406555,
+    "period": 0.7773487567901611,
+    "quoted-entities": 0.7502274513244629,
+    "true-that": 0.8936322331428528
+   },
+   {
+    "item": 175,
+    "hypothesis": "al-Qaeda-linked fighters in Yemen",
+    "stored_yes": 0.693869948387146,
+    "plain": 0.6938698291778564,
+    "period": 0.659375011920929,
+    "quoted-entities": 0.7478510737419128,
+    "true-that": 0.6353219747543335
+   },
+   {
+    "item": 199,
+    "hypothesis": "Caruso appeared most often at Metropolitan Opera",
+    "stored_yes": 0.8660162091255188,
+    "plain": 0.8660163283348083,
+    "period": 0.8336117267608643,
+    "quoted-entities": 0.8416962027549744,
+    "true-that": 0.9037517309188843
+   },
+   {
+    "item": 86,
+    "hypothesis": "Strait of Gibraltar connects the Atlantic Ocean to Mediterranean Sea",
+    "stored_yes": 0.7899967432022095,
+    "plain": 0.7899965643882751,
+    "period": 0.7642793655395508,
+    "quoted-entities": 0.6878935694694519,
+    "true-that": 0.9256088733673096
+   },
+   {
+    "item": 73,
+    "hypothesis": "Taj Mahal is a mausoleum located in India",
+    "stored_yes": 0.8135822415351868,
+    "plain": 0.8135821223258972,
+    "period": 0.7691676020622253,
+    "quoted-entities": 0.7648850679397583,
+    "true-that": 0.9199106097221375
+   },
+   {
+    "item": 66,
+    "hypothesis": "Milutin Milankovic Medal has been awarded by European Geophysical Society",
+    "stored_yes": 0.5027976632118225,
+    "plain": 0.5027979612350464,
+    "period": 0.4600706696510315,
+    "quoted-entities": 0.4713248312473297,
+    "true-that": 0.7539045214653015
+   },
+   {
+    "item": 178,
+    "hypothesis": "Tiglath-Pileser III conquered as far as East Mediterranean",
+    "stored_yes": 0.6151680946350098,
+    "plain": 0.6151681542396545,
+    "period": 0.5734252333641052,
+    "quoted-entities": 0.592030942440033,
+    "true-that": 0.8303712606430054
+   },
+   {
+    "item": 165,
+    "hypothesis": "FIFA slapped a worldwide ban on Blinker",
+    "stored_yes": 0.6388369202613831,
+    "plain": 0.6388365626335144,
+    "period": 0.5638160109519958,
+    "quoted-entities": 0.6240389347076416,
+    "true-that": 0.7531257271766663
+   },
+   {
+    "item": 45,
+    "hypothesis": "Posible has been used as a theme song for 2005 Southeast Asian Games",
+    "stored_yes": 0.5744326114654541,
+    "plain": 0.5744327902793884,
+    "period": 0.5249547362327576,
+    "quoted-entities": 0.5780048966407776,
+    "true-that": 0.7734223008155823
+   }
+  ]
+ }
+}
