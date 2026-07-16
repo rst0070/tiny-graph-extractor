@@ -1,5 +1,5 @@
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TypedDict
 
 
@@ -8,6 +8,12 @@ class Triplet:
     head: str
     relation: str
     tail: str
+
+    # NLI entailment probability against the source text, set by
+    # reward.apply_confidence_score; compare=False keeps equality/hashing
+    # purely structural so scored and unscored triplets match in set-based
+    # F1 and dedup. Never serialized.
+    confidence: float | None = field(default=None, compare=False)
 
 
 @dataclass(slots=True)

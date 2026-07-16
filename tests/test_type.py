@@ -12,6 +12,26 @@ def test_triplet_is_value_equal_and_hashable():
     assert len(s) == 2
 
 
+def test_triplet_confidence_is_excluded_from_equality_and_hash():
+    """Set-based matching (F1, dedup) must treat a scored triplet and its
+    unscored twin as the same triplet."""
+    scored = Triplet(head="A", relation="r", tail="B", confidence=0.9)
+    unscored = Triplet(head="A", relation="r", tail="B")
+
+    assert scored == unscored
+    assert scored in {unscored}
+    assert len({scored, unscored}) == 1
+
+
+def test_triplet_confidence_is_never_serialized():
+    g = Graph(
+        entities=["A", "B"],
+        relations=[Triplet(head="A", relation="r", tail="B", confidence=0.9)],
+    )
+    assert "confidence" not in g.to_json()
+    assert "confidence" not in g.to_response()
+
+
 def test_graph_from_rebel_parses_single_triplet():
     rebel = "<triplet> Apple <subj> Steve Jobs <obj> founded by"
     g = Graph.from_rebel(rebel)
