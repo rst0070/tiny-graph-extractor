@@ -1,7 +1,7 @@
 import pytest
 
 from src.type import Graph, Triplet
-from src.util import compute_f1, extract_json
+from src.util import compute_f1, extract_json, ramp
 
 
 def _graph(entities, relations):
@@ -103,3 +103,16 @@ def test_extract_json_ignores_chatter_around_fence():
     )
 
     assert extract_json(raw) == '{"entities": ["Apple"], "relations": []}'
+
+
+def test_ramp_is_exactly_zero_and_one_at_the_edges():
+    assert ramp(0.0, 0.15, 0.5) == 0.0
+    assert ramp(0.15, 0.15, 0.5) == 0.0
+    assert ramp(0.5, 0.15, 0.5) == 1.0
+    assert ramp(0.97, 0.15, 0.5) == 1.0
+
+
+def test_ramp_is_linear_between_the_edges():
+    assert ramp(0.3, 0.2, 0.6) == pytest.approx(0.25)
+    assert ramp(0.4, 0.2, 0.6) == pytest.approx(0.5)
+    assert ramp(0.5, 0.2, 0.6) == pytest.approx(0.75)

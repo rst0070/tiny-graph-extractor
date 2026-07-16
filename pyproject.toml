@@ -25,6 +25,12 @@ test = [
     "torch",
     "pytest",
 ]
+# Notebooks and plotting for offline analysis of experiment outputs.
+experiment = [
+    "matplotlib",
+    "numpy",
+    "jupyter",
+]
 
 # Dependency-only project: install groups without packaging the src tree.
 [tool.setuptools]

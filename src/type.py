@@ -1,5 +1,5 @@
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TypedDict
 
 
@@ -8,6 +8,22 @@ class Triplet:
     head: str
     relation: str
     tail: str
+
+    # NLI entailment probability against the source text, set by
+    # reward.apply_confidence_score; compare=False keeps equality/hashing
+    # purely structural so scored and unscored triplets match in set-based
+    # F1 and dedup. Never serialized.
+    confidence: float | None = field(default=None, compare=False)
+
+    @property
+    def confidence_score(self) -> float:
+        """Confidence with the unscored case rejected: None means the scoring
+        pass was skipped -- a programming error, not a zero score."""
+        if self.confidence is None:
+            raise ValueError(
+                f"relation has no confidence: {self.head} -- {self.relation} -> {self.tail}"
+            )
+        return self.confidence
 
 
 @dataclass(slots=True)

@@ -21,6 +21,11 @@ def extract_json(text: str) -> str:
     return text
 
 
+def ramp(x: float, lo: float, hi: float) -> float:
+    """Clipped linear ramp: 0 at/below lo, 1 at/above hi, linear between."""
+    return min(max((x - lo) / (hi - lo), 0.0), 1.0)
+
+
 def _set_f1(predicted: set, gold: set) -> F1Metrics:
     """
     Precision / recall / F1 between two sets.

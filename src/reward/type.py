@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 
 class NLIScorer(ABC):
@@ -62,4 +62,18 @@ class RewardWeights(BaseModel):
     w_relation_correctness: float = 0.35
     w_relation_coverage: float = 0.15
 
-    accept_threshold: float = 0.5
+    # NLI acceptance-ramp edges (see util.ramp), sited in the measured
+    # gap between gold and clearly-false triplet scores -- a hard cut at 0.5
+    # sat inside the gold mass and rejected 35% of gold relations
+    # (docs/plan/26.07.16-grpo-3-reward-changes.md).
+    accept_ramp_lo: float = 0.15
+    accept_ramp_hi: float = 0.5
+
+    @model_validator(mode="after")
+    def _ramp_edges_ordered(self) -> "RewardWeights":
+        if not self.accept_ramp_lo < self.accept_ramp_hi:
+            raise ValueError(
+                "accept_ramp_lo must be strictly below accept_ramp_hi, got "
+                f"[{self.accept_ramp_lo}, {self.accept_ramp_hi}]"
+            )
+        return self

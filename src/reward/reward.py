@@ -1,3 +1,6 @@
+from collections import defaultdict
+from dataclasses import replace
+
 import torch
 from transformers import (
     AutoConfig,
@@ -7,6 +10,7 @@ from transformers import (
 
 from src.reward.type import NLIScorer, RewardScore, RewardWeights
 from src.type import Graph, Triplet
+from src.util import ramp
 
 
 class DeBERTaNLIScorer(NLIScorer):
@@ -144,43 +148,106 @@ def r_relation_grounding(pred: Graph) -> float:
     return grounded / len(pred.relations)
 
 
-def per_triplet_nli_scores(
-    pred: Graph, source_text: str, nli: NLIScorer
-) -> list[float]:
-    """NLI entailment probability per relation; each triple is scored once and
-    the result list is shared by r_relation_correctness and r_relation_coverage."""
-    return [nli.score(source_text, verbalize_triplet(r)) for r in pred.relations]
+def _group_entities_text(entities: list[str]) -> str | None:
+    """Coordinated text ("A and B"; "A, B, and C") over the normalized-unique
+    entities, kept in first-appearance order so the sentence follows the
+    source text's ordering; None when fewer than two distinct entities remain
+    (nothing to coordinate)."""
+    seen: set[str] = set()
+    unique: list[str] = []
+    for e in entities:
+        key = _normalize(e)
+        if key not in seen:
+            seen.add(key)
+            unique.append(e)
+    if len(unique) < 2:
+        return None
+    if len(unique) == 2:
+        return f"{unique[0]} and {unique[1]}"
+    return ", ".join(unique[:-1]) + f", and {unique[-1]}"
 
 
-def r_relation_correctness(nli_scores: list[float], weights: RewardWeights) -> float:
-    """Are the relations right? Fraction clearing accept_threshold; empty ->
-    0.0, not vacuous 1.0. Thresholded 0/1 rather than a mean so there is no
-    gradient toward inflating the NLI model's scores."""
-    if not nli_scores:
+def apply_confidence_score(pred: Graph, source_text: str, nli: NLIScorer) -> Graph:
+    """Graph whose relations carry their NLI entailment probability as
+    `confidence`; the input graph is not mutated.
+
+    Conjunction-split triplets (data/README.md rule 3, detected as relations
+    sharing a normalized (relation, tail) or (head, relation)) verbalize to
+    ungrammatical fragments the NLI rejects ("Chloe Kelly are up against Luke
+    Littler"), so each group is also scored as the coordinated sentence the
+    source actually asserts ("Chloe Kelly and Hannah Hampton are up against
+    ...") and members are lifted to max(individual, group). The max fails
+    safe both ways: gold splits inherit the grammatical coordinated score,
+    while a hallucinated member makes the coordinated sentence false and
+    gains nothing over its own score.
+    """
+    group_by_rel_tail: dict[tuple[str, str], list[int]] = defaultdict(list)
+    group_by_head_rel: dict[tuple[str, str], list[int]] = defaultdict(list)
+
+    confidences: list[float] = []
+    for i, r in enumerate(pred.relations):
+        confidences.append(nli.score(source_text, verbalize_triplet(r)))
+        group_by_rel_tail[(_normalize(r.relation), _normalize(r.tail))].append(i)
+        group_by_head_rel[(_normalize(r.head), _normalize(r.relation))].append(i)
+
+    for indices in group_by_rel_tail.values():
+        heads_text = _group_entities_text([pred.relations[i].head for i in indices])
+        if heads_text is None:
+            continue
+        first = pred.relations[indices[0]]
+        hypothesis = f"{heads_text} {first.relation} {first.tail}"
+        group_confidence = nli.score(source_text, hypothesis)
+        for i in indices:
+            confidences[i] = max(confidences[i], group_confidence)
+
+    for indices in group_by_head_rel.values():
+        tails_text = _group_entities_text([pred.relations[i].tail for i in indices])
+        if tails_text is None:
+            continue
+        first = pred.relations[indices[0]]
+        hypothesis = f"{first.head} {first.relation} {tails_text}"
+        group_confidence = nli.score(source_text, hypothesis)
+        for i in indices:
+            confidences[i] = max(confidences[i], group_confidence)
+
+    relations = [replace(r, confidence=c) for r, c in zip(pred.relations, confidences)]
+    return Graph(entities=pred.entities, relations=relations)
+
+
+def r_relation_correctness(pred: Graph, weights: RewardWeights) -> float:
+    """Are the relations right? Mean acceptance credit of relation
+    confidences; empty -> 0.0, not vacuous 1.0. Ramped rather than
+    hard-thresholded so borderline triplets earn a gradient instead of a
+    per-rollout coin flip, while saturation at accept_ramp_hi leaves no
+    gradient toward inflating an already-confident score."""
+    if not pred.relations:
         return 0.0
-    n_accepted = sum(1 for s in nli_scores if s > weights.accept_threshold)
-    return n_accepted / len(nli_scores)
+    return sum(
+        ramp(r.confidence_score, weights.accept_ramp_lo, weights.accept_ramp_hi)
+        for r in pred.relations
+    ) / len(pred.relations)
 
 
 def r_relation_coverage(
     pred: Graph,
-    nli_scores: list[float],
     n_expected_relations: int,
     weights: RewardWeights,
 ) -> float:
     """Did the model find enough relations? Anti-collapse counterweight to
-    r_relation_correctness's precision: unique accepted triplets over the
-    expected count, saturating at 1.0 (the target is a minimum, not exact).
-    Zero expected relations is vacuously 1.0; junk emitted anyway is charged
-    by correctness."""
+    r_relation_correctness's precision: acceptance credit of unique triplets
+    against the expected count, saturating at 1.0 (the target is a minimum,
+    not exact; duplicates cannot fill it). Zero expected relations is
+    vacuously 1.0; junk emitted anyway is charged by correctness."""
     if n_expected_relations <= 0:
         return 1.0
-    accepted = {
-        (_normalize(r.head), _normalize(r.relation), _normalize(r.tail))
-        for r, s in zip(pred.relations, nli_scores)
-        if s > weights.accept_threshold
-    }
-    return min(len(accepted) / n_expected_relations, 1.0)
+    best: dict[tuple[str, str, str], float] = {}
+    for r in pred.relations:
+        key = (_normalize(r.head), _normalize(r.relation), _normalize(r.tail))
+        credit = ramp(
+            r.confidence_score, weights.accept_ramp_lo, weights.accept_ramp_hi
+        )
+        best[key] = max(best.get(key, 0.0), credit)
+    return min(sum(best.values()) / n_expected_relations, 1.0)
 
 
 def compute_reward(
@@ -208,14 +275,14 @@ def compute_reward(
     w = weights or RewardWeights()
     if n_expected_relations is None:
         n_expected_relations = max(len(pred.entities) - 1, 1)
-    nli_scores = per_triplet_nli_scores(pred, source_text, nli)
+    pred = apply_confidence_score(pred, source_text, nli)
 
     entity_dedup = r_entity_dedup(pred)
     relation_dedup = r_relation_dedup(pred)
     entity_grounding = r_entity_grounding(pred, source_text)
     relation_grounding = r_relation_grounding(pred)
-    relation_correctness = r_relation_correctness(nli_scores, w)
-    relation_coverage = r_relation_coverage(pred, nli_scores, n_expected_relations, w)
+    relation_correctness = r_relation_correctness(pred, w)
+    relation_coverage = r_relation_coverage(pred, n_expected_relations, w)
 
     total = (
         w.w_structure * structure
