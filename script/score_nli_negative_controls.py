@@ -211,9 +211,7 @@ def main():
             )
     for kind, scored in results["gold_variants"].items():
         for vname in VERBALIZATIONS:
-            summarize(
-                f"{kind} [{vname}]", [e[vname] for e in scored], args.threshold
-            )
+            summarize(f"{kind} [{vname}]", [e[vname] for e in scored], args.threshold)
 
 
 if __name__ == "__main__":
