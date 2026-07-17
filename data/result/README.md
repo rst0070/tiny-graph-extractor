@@ -19,6 +19,7 @@ For prompt details see `src/prompt.py`.
 | `schema_qwen3.5-0.8b-pretrained.json` | `unsloth/Qwen3.5-0.8B` | Base model, no fine-tuning. |
 | `schema_qwen3.5-0.8b-grpo-1-step_2000.json` | GRPO run 1, step 2000 | LoRA adapter from `config/qwen3.5-0.8b-grpo.1.yaml`. |
 | `schema_qwen3.5-0.8b-grpo-2-step_1800.json` | GRPO run 2, step 1800 | LoRA adapter from `config/qwen3.5-0.8b-grpo.2.yaml`. |
+| `schema_qwen3.5-0.8b-grpo-3-step_2000.json` | GRPO run 3, step 2000 | LoRA adapter from `config/qwen3.5-0.8b-grpo.3.yaml`; first run trained with the ramp-based reward (`docs/plan/26.07.16-grpo-3-reward-changes.md`). |
 
 All Qwen rows are **LoRA adapter on a 4-bit quantized base**: the base model
 is loaded through Unsloth with `load_in_4bit=True` (see
@@ -60,18 +61,18 @@ heuristic from the model's own entity list.
 Component means over successfully parsed outputs (`component_means` in each
 file), schema prompt, 200 test examples:
 
-| | Gemini 2.5 Flash Lite | Qwen3.5-0.8B pretrained | GRPO 1 (step 2000) | GRPO 2 (step 1800) |
-|---|---|---|---|---|
-| structure | 1.000 | 0.968 | 0.982 | 0.990 |
-| entity_dedup | 1.000 | 0.990 | 0.996 | 0.998 |
-| relation_dedup | 0.999 | 0.962 | 0.974 | 0.981 |
-| entity_grounding | 0.989 | 0.989 | 0.993 | 0.992 |
-| relation_grounding | 0.913 | 0.671 | 0.626 | 0.799 |
-| relation_correctness | 0.869 | 0.631 | 0.670 | 0.680 |
-| relation_coverage | 0.939 | 0.729 | 0.769 | 0.756 |
-| **weighted total (parsed only)** | **0.935** | **0.788** | **0.807** | **0.827** |
-| mean total incl. -1.0 sentinels | 0.858 | 0.422 | 0.581 | 0.663 |
-| parse failures / 200 | 8 | 41 | 25 | 18 |
+| | Gemini 2.5 Flash Lite | Qwen3.5-0.8B pretrained | GRPO 1 (step 2000) | GRPO 2 (step 1800) | GRPO 3 (step 2000) |
+|---|---|---|---|---|---|
+| structure | 1.000 | 0.968 | 0.982 | 0.990 | 0.989 |
+| entity_dedup | 1.000 | 0.990 | 0.996 | 0.998 | 0.994 |
+| relation_dedup | 0.999 | 0.962 | 0.974 | 0.981 | 0.982 |
+| entity_grounding | 0.989 | 0.989 | 0.993 | 0.992 | 0.991 |
+| relation_grounding | 0.913 | 0.671 | 0.626 | 0.799 | 0.874 |
+| relation_correctness | 0.869 | 0.631 | 0.670 | 0.680 | 0.699 |
+| relation_coverage | 0.939 | 0.729 | 0.769 | 0.756 | 0.808 |
+| **weighted total (parsed only)** | **0.935** | **0.788** | **0.807** | **0.827** | **0.849** |
+| mean total incl. -1.0 sentinels | 0.858 | 0.422 | 0.581 | 0.663 | 0.775 |
+| parse failures / 200 | 8 | 41 | 25 | 18 | 8 |
 
 ### Reading the table
 
@@ -80,10 +81,20 @@ file), schema prompt, 200 test examples:
   failure counts differ. The bottom two rows put failures back in view.
 - "Mean total incl. sentinels" is the quantity GRPO actually optimizes; the
   large pretrained -> GRPO gains there come substantially from fewer parse
-  failures (41 -> 25 -> 18), on top of moderate relation-quality gains.
+  failures (41 -> 25 -> 18 -> 8), on top of moderate relation-quality gains.
+  GRPO 3 matches Gemini on parse reliability.
 - The dedup/grounding/structure components are near-saturated for every
   model; the separating components are `relation_grounding`,
   `relation_correctness`, and `relation_coverage`.
+- **The reward has a ceiling below 1.0.** The gold answers themselves score
+  a mean `relation_correctness` of **0.885** under this reward (per-relation
+  NLI scores in `data/testset_nli_scores.json`), putting the weighted-total
+  ceiling for a perfect extractor at roughly **0.93–0.94**. Gemini (0.935)
+  is effectively at that ceiling, so scores should be read as distance to
+  the ~0.93 band, not to 1.0.
+- With n=200 items, run-to-run differences in mean total below roughly
+  **±0.09** (95% paired CI) are within eval noise. The GRPO 2 -> 3 gain
+  (+0.113 paired) clears that bar; GRPO 1 -> 2 (+0.084) did not.
 
 ## Reproducing
 
