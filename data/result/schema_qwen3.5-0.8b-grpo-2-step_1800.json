@@ -8,8 +8,8 @@
     "relation_dedup": 0.9807675348765063,
     "entity_grounding": 0.9919787934897825,
     "relation_grounding": 0.7989784638063988,
-    "relation_correctness": 0.4756809480710582,
-    "relation_coverage": 0.5803996307147566
+    "relation_correctness": 0.6799658951390772,
+    "relation_coverage": 0.7562983966626325
   },
   "items": [
     {
@@ -110,9 +110,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6,
-        "relation_correctness": 0.8,
+        "relation_correctness": 0.9806079864501953,
         "relation_coverage": 1.0,
-        "total_score": 0.89
+        "total_score": 0.9532127952575683
       }
     },
     {
@@ -155,9 +155,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.75,
-        "relation_coverage": 0.75,
-        "total_score": 0.875
+        "relation_correctness": 0.7742634053741183,
+        "relation_coverage": 0.7742634053741183,
+        "total_score": 0.8871317026870591
       }
     },
     {
@@ -212,9 +212,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.35303606873466853,
+        "relation_coverage": 0.2118216412408011,
+        "total_score": 0.6553358702432541
       }
     },
     {
@@ -303,9 +303,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8,
-        "relation_correctness": 0.8,
+        "relation_correctness": 0.9086708341326032,
         "relation_coverage": 1.0,
-        "total_score": 0.91
+        "total_score": 0.9480347919464112
       }
     },
     {
@@ -361,9 +361,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.14285714285714285,
-        "total_score": 0.5797619047619048
+        "relation_correctness": 0.912195759160178,
+        "relation_coverage": 0.7818820792801526,
+        "total_score": 0.9365508275980852
       }
     },
     {
@@ -413,9 +413,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.88
+        "relation_correctness": 0.9447825806481497,
+        "relation_coverage": 0.7873188172067914,
+        "total_score": 0.9487717258078712
       }
     },
     {
@@ -480,9 +480,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.4,
-        "relation_coverage": 0.5,
-        "total_score": 0.715
+        "relation_correctness": 0.4814181889806474,
+        "relation_coverage": 0.6017727362258093,
+        "total_score": 0.758762276577098
       }
     },
     {
@@ -520,9 +520,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.3333333333333333,
+        "relation_correctness": 0.6031040237063453,
         "relation_coverage": 1.0,
-        "total_score": 0.7666666666666667
+        "total_score": 0.8610864082972208
       }
     },
     {
@@ -578,9 +578,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.07221793702670508,
+        "relation_coverage": 0.054163452770028805,
+        "total_score": 0.533400795874851
       }
     },
     {
@@ -800,9 +800,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.48
+        "relation_correctness": 0.37753728457859587,
+        "relation_coverage": 0.6292288076309931,
+        "total_score": 0.7065223707471575
       }
     },
     {
@@ -903,9 +903,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.16312179678962346,
+        "relation_coverage": 0.16312179678962346,
+        "total_score": 0.5815608983948117
       }
     },
     {
@@ -948,9 +948,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.7502853189195906,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.9125998616218567
       }
     },
     {
@@ -1002,9 +1002,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.4,
-        "relation_correctness": 0.4,
+        "relation_correctness": 0.8579341513769968,
         "relation_coverage": 1.0,
-        "total_score": 0.7300000000000001
+        "total_score": 0.8902769529819489
       }
     },
     {
@@ -1060,9 +1060,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.3333333333333333,
+        "relation_correctness": 0.4146633659090315,
         "relation_coverage": 1.0,
-        "total_score": 0.7666666666666667
+        "total_score": 0.795132178068161
       }
     },
     {
@@ -1115,9 +1115,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.3333333333333333,
+        "relation_correctness": 0.5935370879513877,
         "relation_coverage": 1.0,
-        "total_score": 0.7166666666666667
+        "total_score": 0.8077379807829858
       }
     },
     {
@@ -1166,9 +1166,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.4,
+        "relation_correctness": 0.4159918444497245,
         "relation_coverage": 1.0,
-        "total_score": 0.79
+        "total_score": 0.7955971455574036
       }
     },
     {
@@ -1262,9 +1262,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.22081986495426723,
+        "relation_coverage": 0.33122979743140085,
+        "total_score": 0.6269714223487037
       }
     },
     {
@@ -1348,9 +1348,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.4204379745892116,
+        "relation_coverage": 0.8408759491784232,
+        "total_score": 0.7732846834829876
       }
     },
     {
@@ -1495,9 +1495,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.5626625745069412,
         "relation_coverage": 1.0,
-        "total_score": 0.775
+        "total_score": 0.7969319010774295
       }
     },
     {
@@ -1545,9 +1545,9 @@
         "relation_dedup": 0.8,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.4,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.67
+        "relation_correctness": 0.6363438112395151,
+        "relation_coverage": 0.7272396853991919,
+        "total_score": 0.811806286743709
       }
     },
     {
@@ -1711,9 +1711,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.9166666666666666,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.8333333333333334,
+        "relation_correctness": 0.910563812369392,
         "relation_coverage": 1.0,
-        "total_score": 0.9333333333333335
+        "total_score": 0.9603640009959539
       }
     },
     {
@@ -1790,9 +1790,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.25,
-        "relation_coverage": 0.5,
-        "total_score": 0.6124999999999999
+        "relation_correctness": 0.6165671476296016,
+        "relation_coverage": 1.0,
+        "total_score": 0.8157985016703606
       }
     },
     {
@@ -1846,9 +1846,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.2661342933064415,
+        "relation_coverage": 1.0,
+        "total_score": 0.7431470026572545
       }
     },
     {
@@ -1934,9 +1934,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.49090909090909085
+        "relation_correctness": 0.0543362924030849,
+        "relation_coverage": 0.04980826803616115,
+        "total_score": 0.5173980334555948
       }
     },
     {
@@ -1985,9 +1985,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.6,
+        "relation_correctness": 0.8714583601270404,
         "relation_coverage": 1.0,
-        "total_score": 0.86
+        "total_score": 0.9550104260444642
       }
     },
     {
@@ -2030,9 +2030,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.75,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.5,
-        "total_score": 0.725
+        "relation_correctness": 0.8796514102390834,
+        "relation_coverage": 0.8796514102390834,
+        "total_score": 0.9148257051195416
       }
     },
     {
@@ -2075,9 +2075,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.12223199435642788,
+        "relation_coverage": 0.16297599247523717,
+        "total_score": 0.5672275968960353
       }
     },
     {
@@ -2128,9 +2128,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.4,
-        "relation_coverage": 0.2222222222222222,
-        "total_score": 0.6133333333333334
+        "relation_correctness": 0.8121660607201713,
+        "relation_coverage": 0.45120336706676184,
+        "total_score": 0.7919386263120742
       }
     },
     {
@@ -2187,9 +2187,9 @@
         "relation_dedup": 0.8333333333333334,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.7666666666666666
+        "relation_correctness": 0.7823746715273175,
+        "relation_coverage": 0.410472003240434,
+        "total_score": 0.8187352688539595
       }
     },
     {
@@ -2371,9 +2371,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.9272837383406503,
         "relation_coverage": 1.0,
-        "total_score": 0.775
+        "total_score": 0.9245493084192277
       }
     },
     {
@@ -2427,9 +2427,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8333333333333334,
-        "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.5,
-        "total_score": 0.6166666666666667
+        "relation_correctness": 0.3859111141590845,
+        "relation_coverage": 1.0,
+        "total_score": 0.768402223289013
       }
     },
     {
@@ -2484,9 +2484,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.8571428571428571,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.48571428571428577
+        "relation_correctness": 0.0031713247299194496,
+        "relation_coverage": 0.0023784935474395873,
+        "total_score": 0.48718102340187347
       }
     },
     {
@@ -2604,9 +2604,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.25,
-        "total_score": 0.5958333333333333
+        "relation_correctness": 0.5371638309387934,
+        "relation_coverage": 0.8057457464081901,
+        "total_score": 0.8088692027898061
       }
     },
     {
@@ -2655,9 +2655,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.6165854249681747,
+        "relation_coverage": 0.6165854249681747,
+        "total_score": 0.8082927124840873
       }
     },
     {
@@ -2747,9 +2747,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.16666666666666666,
-        "total_score": 0.5833333333333334
+        "relation_correctness": 0.451327030147825,
+        "relation_coverage": 0.451327030147825,
+        "total_score": 0.7256635150739125
       }
     },
     {
@@ -2876,9 +2876,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.75,
+        "relation_correctness": 0.801320018512862,
         "relation_coverage": 1.0,
-        "total_score": 0.8624999999999999
+        "total_score": 0.8804620064795018
       }
     },
     {
@@ -2922,9 +2922,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.3633202527250563,
+        "relation_coverage": 0.3633202527250563,
+        "total_score": 0.681660126362528
       }
     },
     {
@@ -3000,9 +3000,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.8333333333333333
+        "relation_correctness": 1.0,
+        "relation_coverage": 1.0,
+        "total_score": 1.0
       }
     },
     {
@@ -3072,9 +3072,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.7723145144326347,
+        "relation_coverage": 0.7723145144326347,
+        "total_score": 0.8861572572163173
       }
     },
     {
@@ -3173,9 +3173,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.7120175617081779,
+        "relation_coverage": 0.7120175617081779,
+        "total_score": 0.8560087808540889
       }
     },
     {
@@ -3225,9 +3225,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6,
-        "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.84
+        "relation_correctness": 0.9498337507247925,
+        "relation_coverage": 0.7915281256039938,
+        "total_score": 0.9111710315942765
       }
     },
     {
@@ -3277,9 +3277,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.4,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.6900000000000001
+        "relation_correctness": 1.0,
+        "relation_coverage": 0.8333333333333334,
+        "total_score": 0.975
       }
     },
     {
@@ -3377,9 +3377,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8333333333333334,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.6,
-        "total_score": 0.7483333333333334
+        "relation_correctness": 0.8917936994915917,
+        "relation_coverage": 1.0,
+        "total_score": 0.9454611281553905
       }
     },
     {
@@ -3491,9 +3491,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8333333333333334,
-        "relation_correctness": 0.6666666666666666,
+        "relation_correctness": 0.7188974562145415,
         "relation_coverage": 1.0,
-        "total_score": 0.8666666666666667
+        "total_score": 0.8849474430084229
       }
     },
     {
@@ -3741,9 +3741,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.5,
-        "total_score": 0.75
+        "relation_correctness": 0.920898016010012,
+        "relation_coverage": 0.920898016010012,
+        "total_score": 0.960449008005006
       }
     },
     {
@@ -3802,9 +3802,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5714285714285714,
+        "relation_correctness": 0.7877769080960021,
         "relation_coverage": 1.0,
-        "total_score": 0.85
+        "total_score": 0.9257219178336008
       }
     },
     {
@@ -4061,9 +4061,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.8333333333333334,
         "relation_grounding": 0.75,
-        "relation_correctness": 0.25,
-        "relation_coverage": 0.16666666666666666,
-        "total_score": 0.5708333333333334
+        "relation_correctness": 0.681267866066524,
+        "relation_coverage": 0.4541785773776827,
+        "total_score": 0.7649038730632692
       }
     },
     {
@@ -4113,9 +4113,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.9687014818191528,
+        "relation_coverage": 0.8072512348492941,
+        "total_score": 0.9601332038640975
       }
     },
     {
@@ -4179,9 +4179,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.875,
-        "relation_correctness": 0.125,
-        "relation_coverage": 0.2,
-        "total_score": 0.56125
+        "relation_correctness": 0.38114603502409794,
+        "relation_coverage": 0.6098336560385567,
+        "total_score": 0.7123761606642177
       }
     },
     {
@@ -4240,9 +4240,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.04362437129020692,
+        "relation_coverage": 0.04362437129020692,
+        "total_score": 0.5218121856451035
       }
     },
     {
@@ -4330,9 +4330,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.6201354009764535,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.8670473903417587
       }
     },
     {
@@ -4464,9 +4464,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.16666666666666666,
-        "relation_correctness": 0.6666666666666666,
+        "relation_correctness": 1.0,
         "relation_coverage": 1.0,
-        "total_score": 0.8
+        "total_score": 0.9166666666666666
       }
     },
     {
@@ -4520,9 +4520,9 @@
         "relation_dedup": 0.8,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8,
-        "relation_correctness": 0.8,
-        "relation_coverage": 0.6,
-        "total_score": 0.8209090909090909
+        "relation_correctness": 0.9428836107254028,
+        "relation_coverage": 0.7428836107254029,
+        "total_score": 0.8923508962717923
       }
     },
     {
@@ -4566,9 +4566,9 @@
         "relation_dedup": 0.75,
         "entity_grounding": 0.8333333333333334,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.4083333333333334
+        "relation_correctness": 0.47465313971042633,
+        "relation_coverage": 1.0,
+        "total_score": 0.7244619322319826
       }
     },
     {
@@ -4627,9 +4627,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.8951231439908346,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.9632931003967921
       }
     },
     {
@@ -4666,9 +4666,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
-        "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.5,
-        "total_score": 0.6583333333333333
+        "relation_correctness": 0.706865492321196,
+        "relation_coverage": 1.0,
+        "total_score": 0.8640695889790853
       }
     },
     {
@@ -4723,9 +4723,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.8571428571428571,
         "relation_grounding": 0.16666666666666666,
-        "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.6190476190476191
+        "relation_correctness": 0.5105672209035782,
+        "relation_coverage": 1.0,
+        "total_score": 0.7310794796972048
       }
     },
     {
@@ -4814,9 +4814,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.725
+        "relation_correctness": 0.7207999186856406,
+        "relation_coverage": 0.9610665582475209,
+        "total_score": 0.8464399552771024
       }
     },
     {
@@ -4880,9 +4880,9 @@
         "relation_dedup": 0.75,
         "entity_grounding": 1.0,
         "relation_grounding": 0.75,
-        "relation_correctness": 0.375,
+        "relation_correctness": 0.6791713663509914,
         "relation_coverage": 1.0,
-        "total_score": 0.7312500000000001
+        "total_score": 0.837709978222847
       }
     },
     {
@@ -4941,9 +4941,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.7292877095086234,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.9052506983280182
       }
     },
     {
@@ -4974,9 +4974,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.7349145582744053,
         "relation_coverage": 1.0,
-        "total_score": 0.775
+        "total_score": 0.8572200953960419
       }
     },
     {
@@ -5043,9 +5043,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.7322656054581915,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.9062929619103671
       }
     },
     {
@@ -5076,9 +5076,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.5,
-        "total_score": 0.75
+        "relation_correctness": 0.8701310157775879,
+        "relation_coverage": 0.8701310157775879,
+        "total_score": 0.935065507888794
       }
     },
     {
@@ -5162,9 +5162,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8,
-        "relation_correctness": 0.4,
-        "relation_coverage": 0.5,
-        "total_score": 0.695
+        "relation_correctness": 0.8868834972381592,
+        "relation_coverage": 1.0,
+        "total_score": 0.9404092240333558
       }
     },
     {
@@ -5268,9 +5268,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.8333333333333334,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.6,
-        "relation_coverage": 0.75,
-        "total_score": 0.8058333333333334
+        "relation_correctness": 0.7034721119063242,
+        "relation_coverage": 0.8793401398829053,
+        "total_score": 0.8614495934829827
       }
     },
     {
@@ -5394,9 +5394,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.4444444444444444,
-        "relation_correctness": 0.6666666666666666,
+        "relation_correctness": 0.7208208630955409,
         "relation_coverage": 1.0,
-        "total_score": 0.8166666666666667
+        "total_score": 0.8356206354167727
       }
     },
     {
@@ -5446,9 +5446,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8,
-        "relation_correctness": 0.2,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.6000000000000001
+        "relation_correctness": 0.5398657492228917,
+        "relation_coverage": 0.8997762487048194,
+        "total_score": 0.803919449533735
       }
     },
     {
@@ -5514,9 +5514,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.8,
+        "relation_correctness": 0.9864133596420288,
         "relation_coverage": 1.0,
-        "total_score": 0.93
+        "total_score": 0.9952446758747101
       }
     },
     {
@@ -5554,9 +5554,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
-        "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.5,
-        "total_score": 0.625
+        "relation_correctness": 0.6013025385992868,
+        "relation_coverage": 0.9019538078989302,
+        "total_score": 0.7790822930279233
       }
     },
     {
@@ -5663,9 +5663,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.25,
-        "relation_coverage": 0.23529411764705882,
-        "total_score": 0.6227941176470588
+        "relation_correctness": 0.5900237182421344,
+        "relation_coverage": 0.5553164406984794,
+        "total_score": 0.789805767489519
       }
     },
     {
@@ -5747,9 +5747,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.75,
-        "relation_coverage": 0.75,
-        "total_score": 0.875
+        "relation_correctness": 0.991747226033892,
+        "relation_coverage": 0.991747226033892,
+        "total_score": 0.995873613016946
       }
     },
     {
@@ -5816,9 +5816,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
+        "relation_correctness": 0.8246884346008301,
         "relation_coverage": 1.0,
-        "total_score": 0.65
+        "total_score": 0.9386409521102905
       }
     },
     {
@@ -5861,9 +5861,9 @@
         "relation_dedup": 0.75,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.475
+        "relation_correctness": 0.27180856040545875,
+        "relation_coverage": 0.42507043480873113,
+        "total_score": 0.6338935613632203
       }
     },
     {
@@ -5901,9 +5901,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.41553149904523584,
+        "relation_coverage": 0.41553149904523584,
+        "total_score": 0.7077657495226178
       }
     },
     {
@@ -5983,9 +5983,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.3,
-        "relation_coverage": 0.5,
-        "total_score": 0.6799999999999999
+        "relation_correctness": 0.5826568603515624,
+        "relation_coverage": 0.971094767252604,
+        "total_score": 0.8495941162109375
       }
     },
     {
@@ -6016,9 +6016,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.5,
-        "total_score": 0.75
+        "relation_correctness": 0.6372408100536892,
+        "relation_coverage": 0.6372408100536892,
+        "total_score": 0.8186204050268445
       }
     },
     {
@@ -6132,9 +6132,9 @@
         "relation_dedup": 0.9411764705882353,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.49411764705882355
+        "relation_correctness": 0.051520244914944446,
+        "relation_coverage": 0.2189610408885139,
+        "total_score": 0.5449938889123311
       }
     },
     {
@@ -6182,9 +6182,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.4,
-        "relation_coverage": 0.4,
-        "total_score": 0.7
+        "relation_correctness": 0.7763789687837873,
+        "relation_coverage": 0.7763789687837873,
+        "total_score": 0.8881894843918936
       }
     },
     {
@@ -6264,9 +6264,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.25,
-        "relation_correctness": 0.75,
+        "relation_correctness": 0.8540599005562919,
         "relation_coverage": 1.0,
-        "total_score": 0.8375
+        "total_score": 0.8739209651947022
       }
     },
     {
@@ -6392,9 +6392,9 @@
         "relation_dedup": 0.7368421052631579,
         "entity_grounding": 1.0,
         "relation_grounding": 0.9473684210526315,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.468421052631579
+        "relation_correctness": 0.2851572036743164,
+        "relation_coverage": 0.2930066859911359,
+        "total_score": 0.6121770768162601
       }
     },
     {
@@ -6472,9 +6472,9 @@
         "relation_dedup": 0.9,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.2,
-        "relation_coverage": 0.125,
-        "total_score": 0.57875
+        "relation_correctness": 0.40201636723109646,
+        "relation_coverage": 0.37752045903887066,
+        "total_score": 0.6873337973867143
       }
     },
     {
@@ -6517,9 +6517,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.25,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.6375000000000001
+        "relation_correctness": 0.6366400697401592,
+        "relation_coverage": 0.8488534263202122,
+        "total_score": 0.8501520383570875
       }
     },
     {
@@ -6561,9 +6561,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.75,
-        "relation_coverage": 0.75,
-        "total_score": 0.875
+        "relation_correctness": 0.751003480383328,
+        "relation_coverage": 0.751003480383328,
+        "total_score": 0.8755017401916639
       }
     },
     {
@@ -6631,9 +6631,9 @@
         "relation_dedup": 0.8333333333333334,
         "entity_grounding": 1.0,
         "relation_grounding": 0.16666666666666666,
-        "relation_correctness": 0.3333333333333333,
+        "relation_correctness": 0.7302836250691187,
         "relation_coverage": 1.0,
-        "total_score": 0.6666666666666666
+        "total_score": 0.8055992687741915
       }
     },
     {
@@ -6731,9 +6731,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.25,
-        "relation_coverage": 0.2,
-        "total_score": 0.6175
+        "relation_correctness": 0.39275550629411426,
+        "relation_coverage": 0.3142044050352914,
+        "total_score": 0.6845950879582337
       }
     },
     {
@@ -6771,9 +6771,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.2,
-        "total_score": 0.7050000000000001
+        "relation_correctness": 1.0,
+        "relation_coverage": 0.4,
+        "total_score": 0.9099999999999999
       }
     },
     {
@@ -6817,9 +6817,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.8333333333333334,
         "relation_grounding": 0.75,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.4583333333333334
+        "relation_correctness": 0.1678816569702966,
+        "relation_coverage": 0.3357633139405932,
+        "total_score": 0.5674564103640263
       }
     },
     {
@@ -6875,9 +6875,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8333333333333334,
-        "relation_correctness": 0.3333333333333333,
+        "relation_correctness": 0.7611684458596367,
         "relation_coverage": 1.0,
-        "total_score": 0.7500000000000001
+        "total_score": 0.8997422893842063
       }
     },
     {
@@ -6926,9 +6926,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.6,
+        "relation_correctness": 0.8832483291625977,
         "relation_coverage": 1.0,
-        "total_score": 0.86
+        "total_score": 0.9591369152069092
       }
     },
     {
@@ -6964,9 +6964,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
-        "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.5,
-        "total_score": 0.625
+        "relation_correctness": 0.5699420940308344,
+        "relation_coverage": 0.8549131410462516,
+        "total_score": 0.7610500374010631
       }
     },
     {
@@ -7075,9 +7075,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.9333333333333333,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.49333333333333335
+        "relation_correctness": 0.2011891177722386,
+        "relation_coverage": 0.7544591916458948,
+        "total_score": 0.676918403300501
       }
     },
     {
@@ -7127,9 +7127,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.8,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.88
+        "relation_correctness": 0.9639201334544591,
+        "relation_coverage": 0.8032667778787159,
+        "total_score": 0.957862063390868
       }
     },
     {
@@ -7201,9 +7201,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.0,
-        "relation_correctness": 0.3333333333333333,
-        "relation_coverage": 0.5,
-        "total_score": 0.5916666666666667
+        "relation_correctness": 0.37090189116341726,
+        "relation_coverage": 0.5563528367451259,
+        "total_score": 0.613268587418965
       }
     },
     {
@@ -7270,9 +7270,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.7777777777777778,
         "relation_grounding": 0.875,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.46527777777777785
+        "relation_correctness": 0.18856331067425863,
+        "relation_coverage": 0.37712662134851727,
+        "total_score": 0.5878439297160459
       }
     },
     {
@@ -7357,9 +7357,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.9090909090909091,
-        "relation_correctness": 0.18181818181818182,
-        "relation_coverage": 0.13333333333333333,
-        "total_score": 0.5745454545454546
+        "relation_correctness": 0.6908629405034054,
+        "relation_coverage": 0.5066328230358306,
+        "total_score": 0.8087060435406574
       }
     },
     {
@@ -7401,9 +7401,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.6666666666666666,
+        "relation_coverage": 0.5,
+        "total_score": 0.8083333333333332
       }
     },
     {
@@ -7497,9 +7497,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.2741295766262782,
+        "relation_coverage": 0.5482591532525564,
+        "total_score": 0.6781842248070808
       }
     },
     {
@@ -7562,9 +7562,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5714285714285714,
+        "relation_correctness": 0.8887714561150999,
         "relation_coverage": 1.0,
-        "total_score": 0.85
+        "total_score": 0.961070009640285
       }
     },
     {
@@ -7659,9 +7659,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.2,
+        "relation_correctness": 0.604408826146807,
         "relation_coverage": 1.0,
-        "total_score": 0.7033333333333333
+        "total_score": 0.8448764224847157
       }
     },
     {
@@ -7712,9 +7712,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.75,
+        "relation_correctness": 0.9298290056841714,
         "relation_coverage": 1.0,
-        "total_score": 0.9048076923076923
+        "total_score": 0.9677478442971523
       }
     },
     {
@@ -7781,9 +7781,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.625,
-        "relation_correctness": 0.5,
-        "relation_coverage": 0.8,
-        "total_score": 0.7575
+        "relation_correctness": 0.5902297794818878,
+        "relation_coverage": 0.9443676471710205,
+        "total_score": 0.8107355698943138
       }
     },
     {
@@ -7840,9 +7840,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.8764794781094505,
         "relation_coverage": 1.0,
-        "total_score": 0.7583333333333334
+        "total_score": 0.8901011506716411
       }
     },
     {
@@ -7939,9 +7939,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.2414776853152684,
+        "relation_coverage": 0.4829553706305368,
+        "total_score": 0.6569604954549244
       }
     },
     {
@@ -8002,9 +8002,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.14285714285714285,
-        "relation_correctness": 0.8571428571428571,
+        "relation_correctness": 0.9669666192969498,
         "relation_coverage": 1.0,
-        "total_score": 0.8642857142857143
+        "total_score": 0.9027240310396468
       }
     },
     {
@@ -8102,9 +8102,9 @@
         "relation_dedup": 0.8,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.2,
-        "relation_coverage": 0.5,
-        "total_score": 0.585
+        "relation_correctness": 0.22681926999773303,
+        "relation_coverage": 0.5335240874971663,
+        "total_score": 0.5994153576237816
       }
     },
     {
@@ -8157,9 +8157,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
-        "relation_correctness": 0.6666666666666666,
+        "relation_correctness": 0.8036334202403115,
         "relation_coverage": 1.0,
-        "total_score": 0.85
+        "total_score": 0.8979383637507757
       }
     },
     {
@@ -8246,9 +8246,9 @@
         "relation_dedup": 0.6666666666666666,
         "entity_grounding": 1.0,
         "relation_grounding": 0.5,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.6394763340552648,
         "relation_coverage": 1.0,
-        "total_score": 0.7416666666666667
+        "total_score": 0.7904833835860093
       }
     },
     {
@@ -8293,9 +8293,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.6704143711498807,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.8846450299024583
       }
     },
     {
@@ -8420,9 +8420,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.43333333333333335
+        "relation_correctness": 0.3297986047608512,
+        "relation_coverage": 0.3297986047608512,
+        "total_score": 0.598232635713759
       }
     },
     {
@@ -8477,9 +8477,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8333333333333334,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.4833333333333334
+        "relation_correctness": 0.24952288326762972,
+        "relation_coverage": 0.29942745992115566,
+        "total_score": 0.6155804614651771
       }
     },
     {
@@ -8577,9 +8577,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.7142857142857143,
-        "relation_correctness": 0.14285714285714285,
-        "relation_coverage": 0.3333333333333333,
-        "total_score": 0.5714285714285715
+        "relation_correctness": 0.6774841522683903,
+        "relation_coverage": 1.0,
+        "total_score": 0.8585480247225081
       }
     },
     {
@@ -8612,9 +8612,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.5,
+        "relation_correctness": 0.9093965121677944,
         "relation_coverage": 1.0,
-        "total_score": 0.8250000000000001
+        "total_score": 0.968288779258728
       }
     },
     {
@@ -8646,9 +8646,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 1.0,
+        "relation_coverage": 1.0,
+        "total_score": 1.0
       }
     },
     {
@@ -8715,9 +8715,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.125,
-        "relation_coverage": 0.14285714285714285,
-        "total_score": 0.5651785714285714
+        "relation_correctness": 0.4707584115011352,
+        "relation_coverage": 0.5380096131441545,
+        "total_score": 0.7454668859970205
       }
     },
     {
@@ -8756,9 +8756,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
-        "relation_correctness": 0.6666666666666666,
+        "relation_correctness": 0.8381749505088444,
         "relation_coverage": 1.0,
-        "total_score": 0.8166666666666667
+        "total_score": 0.8766945660114288
       }
     },
     {
@@ -8807,9 +8807,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.4813414897237505,
+        "relation_coverage": 0.3208943264825003,
+        "total_score": 0.7166036703756877
       }
     },
     {
@@ -8871,9 +8871,9 @@
         "relation_dedup": 0.8571428571428571,
         "entity_grounding": 1.0,
         "relation_grounding": 0.42857142857142855,
-        "relation_correctness": 0.8571428571428571,
+        "relation_correctness": 1.0,
         "relation_coverage": 1.0,
-        "total_score": 0.8785714285714286
+        "total_score": 0.9285714285714285
       }
     },
     {
@@ -8964,9 +8964,9 @@
         "relation_dedup": 0.6923076923076923,
         "entity_grounding": 1.0,
         "relation_grounding": 0.23076923076923078,
-        "relation_correctness": 0.7692307692307693,
+        "relation_correctness": 0.8461538461538461,
         "relation_coverage": 1.0,
-        "total_score": 0.8115384615384617
+        "total_score": 0.8384615384615385
       }
     },
     {
@@ -9028,9 +9028,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.8571428571428571,
-        "relation_correctness": 0.8571428571428571,
+        "relation_correctness": 0.9011608167570465,
         "relation_coverage": 1.0,
-        "total_score": 0.9357142857142858
+        "total_score": 0.951120571579252
       }
     },
     {
@@ -9086,9 +9086,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 0.875,
         "relation_grounding": 0.6666666666666666,
-        "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.5714285714285714,
-        "total_score": 0.7732142857142857
+        "relation_correctness": 0.7455328206221262,
+        "relation_coverage": 0.6390281319618225,
+        "total_score": 0.8109573736786841
       }
     },
     {
@@ -9137,9 +9137,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6,
-        "relation_correctness": 0.2,
-        "relation_coverage": 0.5,
-        "total_score": 0.605
+        "relation_correctness": 0.9439904349190847,
+        "relation_coverage": 1.0,
+        "total_score": 0.9403966522216797
       }
     },
     {
@@ -9170,9 +9170,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.34240349701472694,
+        "relation_coverage": 0.34240349701472694,
+        "total_score": 0.6712017485073635
       }
     },
     {
@@ -9334,9 +9334,9 @@
         "relation_dedup": 0.5555555555555556,
         "entity_grounding": 1.0,
         "relation_grounding": 0.4074074074074074,
-        "relation_correctness": 0.07407407407407407,
-        "relation_coverage": 0.5,
-        "total_score": 0.4972222222222223
+        "relation_correctness": 0.7475841688731362,
+        "relation_coverage": 1.0,
+        "total_score": 0.807950755401894
       }
     },
     {
@@ -9373,9 +9373,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.06104996374675207,
+        "relation_coverage": 0.0915749456201281,
+        "total_score": 0.5351037291543824
       }
     },
     {
@@ -9469,9 +9469,9 @@
         "relation_dedup": 0.8333333333333334,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.5,
-        "total_score": 0.6166666666666666
+        "relation_correctness": 0.33885667295683003,
+        "relation_coverage": 0.8270010565008438,
+        "total_score": 0.7259833273433504
       }
     },
     {
@@ -9549,9 +9549,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.22592924109527043,
+        "relation_coverage": 0.22592924109527043,
+        "total_score": 0.6129646205476352
       }
     },
     {
@@ -9612,9 +9612,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.0,
-        "relation_coverage": 0.0,
-        "total_score": 0.5
+        "relation_correctness": 0.1961919774814528,
+        "relation_coverage": 0.3433359605925424,
+        "total_score": 0.6201675862073899
       }
     },
     {
@@ -9669,9 +9669,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6,
-        "relation_correctness": 0.2,
-        "relation_coverage": 0.25,
-        "total_score": 0.5675
+        "relation_correctness": 0.4409696987697057,
+        "relation_coverage": 0.5512121234621321,
+        "total_score": 0.6970212130887168
       }
     },
     {
@@ -9726,9 +9726,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 1.0,
-        "relation_correctness": 0.16666666666666666,
-        "relation_coverage": 0.5,
-        "total_score": 0.6333333333333333
+        "relation_correctness": 0.7500878544080826,
+        "relation_coverage": 1.0,
+        "total_score": 0.9125307490428288
       }
     },
     {
@@ -9765,9 +9765,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.3333333333333333,
-        "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.7666666666666666
+        "relation_correctness": 0.774552101180667,
+        "relation_coverage": 0.774552101180667,
+        "total_score": 0.8206093839236668
       }
     },
     {
@@ -9822,9 +9822,9 @@
         "relation_dedup": 1.0,
         "entity_grounding": 1.0,
         "relation_grounding": 0.6666666666666666,
-        "relation_correctness": 0.6666666666666666,
-        "relation_coverage": 0.6666666666666666,
-        "total_score": 0.7999999999999999
+        "relation_correctness": 1.0,
+        "relation_coverage": 1.0,
+        "total_score": 0.9666666666666667
       }
     },
     {
