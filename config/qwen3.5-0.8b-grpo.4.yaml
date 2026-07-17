@@ -1,0 +1,62 @@
+# Experiment: Qwen3.5-0.8B GRPO run 4 -- continue-training the run-3 adapter
+# with 0.05 of weight moved from relation_grounding to relation_correctness
+# (docs/plan/26.07.17-grpo-4-reward-weights.md, candidate A). Reward code and
+# ramp are unchanged from run 3.
+
+# --- Model & architecture (shared BaseTrainerConfig) ---
+model_name: "unsloth/Qwen3.5-0.8B"
+content_as_list: true  # Qwen3.5 chat template requires list-of-typed-dicts content
+max_seq_length: 4096
+lora_rank: 16          # inert on resume: rank/alpha come from the adapter
+lora_alpha: 16
+
+prompt_variant: "schema"
+
+# Continue-training the run-3 checkpoint (step_2000 is best).
+adapter_path: "./outputs/qwen3.5-0.8b-grpo/3/step_2000"
+
+# --- Training loop (shared BaseTrainerConfig) ---
+num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the full set
+sample_offset: 6000       # next disjoint 2000 of the seed-42 shuffle, after run 3
+num_epochs: 1
+learning_rate: 1e-6        # RL fine-tuning: much smaller than a supervised LR
+warmup_steps: 50
+log_every: 1
+save_every: 200
+output_dir: "./outputs/qwen3.5-0.8b-grpo/4"
+wandb_project: "kg-entity-extraction"  # set to null to disable
+
+# --- GRPO-specific ---
+beta: 0.04            # KL penalty coefficient toward the frozen reference policy
+epsilon: 0.2          # PPO clip range (inert safety net under strict on-policy)
+group_size: 12        # advantage-estimation noise shrinks as ~1/sqrt(G)
+temperature: 0.9      # rollout sampling temperature
+max_new_tokens: 512   # completion length cap during rollout
+nli_device: null      # null = same auto-detect as policy; "cpu" if both don't fit one GPU
+
+# vs run 3: 0.05 of weight moved from relation_grounding to
+# relation_correctness (26.07.17 analysis §4, candidate A). Run 3 closed the
+# under-extraction optimum and overshot into junk over-extraction (pred/gold
+# ratio 2.0, correctness 0.150 below gold-achievable paired, all real model
+# error on CrossRE/news); correctness is now the binding constraint.
+# Grounding pays the weight because it is near saturation (0.874, Gemini
+# 0.913) and the resumed adapter already carries that behavior, so its
+# within-group variance -- the only thing GRPO can learn from -- is small.
+# Coverage stays at 0.30 to hold the anti-degenerate margin: simulated on
+# the stored test-set NLI scores (ungrouped, lower bound for gold), gold
+# beats the one-safe-relation answer 150/193 vs run 3's 152/193, while the
+# junk-relation dilution penalty rises 20%.
+#
+# The acceptance ramp is unchanged so the weight shift is attributable in
+# isolation; accept_ramp_lo: 0.2 is the held-back anti-junk knob (26.07.17
+# analysis §6) if relation counts keep climbing with flat correctness.
+reward_weights:
+  w_structure: 0.05
+  w_entity_dedup: 0.05
+  w_relation_dedup: 0.05
+  w_entity_grounding: 0.05
+  w_relation_grounding: 0.20
+  w_relation_correctness: 0.30
+  w_relation_coverage: 0.30
+  accept_ramp_lo: 0.15
+  accept_ramp_hi: 0.5
