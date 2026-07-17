@@ -19,7 +19,7 @@ For prompt details see `src/prompt.py`.
 | `schema_qwen3.5-0.8b-pretrained.json` | `unsloth/Qwen3.5-0.8B` | Base model, no fine-tuning. |
 | `schema_qwen3.5-0.8b-grpo-1-step_2000.json` | GRPO run 1, step 2000 | LoRA adapter from `config/qwen3.5-0.8b-grpo.1.yaml`. |
 | `schema_qwen3.5-0.8b-grpo-2-step_1800.json` | GRPO run 2, step 1800 | LoRA adapter from `config/qwen3.5-0.8b-grpo.2.yaml`. |
-| `schema_qwen3.5-0.8b-grpo-3-step_2000.json` | GRPO run 3, step 2000 | LoRA adapter; first run trained with the ramp-based reward (`docs/plan/26.07.16-grpo-3-reward-changes.md`). Config not yet committed. |
+| `schema_qwen3.5-0.8b-grpo-3-step_2000.json` | GRPO run 3, step 2000 | LoRA adapter from `config/qwen3.5-0.8b-grpo.3.yaml`; first run trained with the ramp-based reward (`docs/plan/26.07.16-grpo-3-reward-changes.md`). |
 
 All Qwen rows are **LoRA adapter on a 4-bit quantized base**: the base model
 is loaded through Unsloth with `load_in_4bit=True` (see
