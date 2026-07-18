@@ -8,7 +8,7 @@ install-experiment:
 	pip install ".[experiment]"
 
 train-grpo:
-	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.3.yaml
+	python -m src.train.grpo --config config/qwen3.5-0.8b-grpo.5.yaml
 
 eval-0.8:
 	python \
@@ -44,9 +44,9 @@ eval-0.8-schema-examples:
 	  --output data/result/schema_examples_qwen3.5-0.8b-pretrained.json
 
 ADAPTER_ROOT ?= outputs/qwen3.5-0.8b-grpo
-CONFIG_VERSION ?= 1
+CONFIG_VERSION ?= 4
 ADAPTER_STEP ?= step_2000
-PROMPT_VARIANT ?= schema_examples
+PROMPT_VARIANT ?= schema
 eval-grpo:
 	python \
 	  -m script.run_inference \
