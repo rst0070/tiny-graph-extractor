@@ -1,0 +1,63 @@
+# Experiment: Qwen3.5-0.8B GRPO run 5 -- continue-training the run-4 adapter
+# with the acceptance ramp's low edge raised 0.15 -> 0.20
+# (docs/plan/26.07.18-grpo-5-ramp-tightening.md). Reward weights and code
+# are unchanged from run 4.
+
+# --- Model & architecture (shared BaseTrainerConfig) ---
+model_name: "unsloth/Qwen3.5-0.8B"
+content_as_list: true  # Qwen3.5 chat template requires list-of-typed-dicts content
+max_seq_length: 4096
+lora_rank: 16          # inert on resume: rank/alpha come from the adapter
+lora_alpha: 16
+
+prompt_variant: "schema"
+
+# Continue-training the run-4 checkpoint (step_2000 is best).
+adapter_path: "./outputs/qwen3.5-0.8b-grpo/4/step_2000"
+
+# --- Training loop (shared BaseTrainerConfig) ---
+num_train_samples: 2000   # RL rollouts are slow; a subset of REBEL, not the full set
+sample_offset: 8000       # next disjoint 2000 of the seed-42 shuffle, after run 4
+num_epochs: 1
+learning_rate: 1e-6        # RL fine-tuning: much smaller than a supervised LR
+warmup_steps: 50
+log_every: 1
+save_every: 200
+output_dir: "./outputs/qwen3.5-0.8b-grpo/5"
+wandb_project: "kg-entity-extraction"  # set to null to disable
+
+# --- GRPO-specific ---
+beta: 0.04            # KL penalty coefficient toward the frozen reference policy
+epsilon: 0.2          # PPO clip range (inert safety net under strict on-policy)
+group_size: 12        # advantage-estimation noise shrinks as ~1/sqrt(G)
+temperature: 0.9      # rollout sampling temperature
+max_new_tokens: 512   # completion length cap during rollout
+nli_device: null      # null = same auto-detect as policy; "cpu" if both don't fit one GPU
+
+# vs run 4: accept_ramp_lo 0.15 -> 0.20, the single change, so it is
+# attributable in isolation (26.07.18 plan §4-5). Run 4's weight shift
+# delivered precision (correctness gap to gold-achievable 0.150 -> 0.118)
+# but over-extraction kept growing (pred/gold ratio 2.02 -> 2.13,
+# relation_dedup 0.982 -> 0.970): a floor-credit problem, not a weight
+# problem -- at lo 0.15 garbage-level relations (corrupted mass <= 0.279
+# per the 26.07.15 negative controls) still earn up to 0.37 credit on both
+# NLI components. Raising lo to 0.20 cuts that to 0.26 at -0.019 simulated
+# gold mean correctness, and the resumed adapter's relations in the
+# 0.15-0.20 confidence band flip from small-positive to zero credit --
+# exactly the gradient the run needs. Weights stay: grounding rose to 0.903
+# after its cut (saturation confirmed), and coverage 0.30 holds the
+# anti-degenerate margin (gold wins dip only 162 -> 157 of 168 simulated).
+#
+# Held-back knobs if run 5 misses (26.07.18 plan §6): w_relation_dedup
+# 0.05 -> 0.10 (from grounding) if duplicate spraying continues;
+# accept_ramp_lo 0.25 if relation counts still climb.
+reward_weights:
+  w_structure: 0.05
+  w_entity_dedup: 0.05
+  w_relation_dedup: 0.05
+  w_entity_grounding: 0.05
+  w_relation_grounding: 0.20
+  w_relation_correctness: 0.30
+  w_relation_coverage: 0.30
+  accept_ramp_lo: 0.20
+  accept_ramp_hi: 0.5
